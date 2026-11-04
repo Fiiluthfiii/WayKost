@@ -1,0 +1,49 @@
+{
+ "type": "FeatureCollection",
+ "name": "FASILITAS_titik",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Dermaga Desa Batu Menyan (contoh)",
+    "jenis": "Dermaga",
+    "keterangan": "Titik contoh, ganti dengan koordinat asli"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.1855,
+     -5.6125
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Balai Desa Batu Menyan (contoh)",
+    "jenis": "Kantor Desa"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.179,
+     -5.602
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "nama": "Pos Pantau (contoh)",
+    "jenis": "Pos"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.21,
+     -5.595
+    ]
+   }
+  }
+ ]
+}

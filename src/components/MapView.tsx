@@ -1,0 +1,593 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { DatasetMeta } from "@/lib/types";
+
+export type FocusRequest = { id: string; n: number } | null;
+type Props = { datasets: DatasetMeta[]; visible: Record<string, boolean>; focus: FocusRequest; basemap: "street" | "satellite" };
+
+// Peta dasar OpenStreetMap. Untuk produksi trafik tinggi, pakai penyedia tile sendiri
+// (MapTiler, Stadia, OpenFreeMap, dsb.) sesuai kebijakan tile OSM.
+function tileUrlFor(basemap: "street" | "satellite") {
+  return basemap === "street"
+    ? "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+    : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+}
+
+function styleFor(basemap: "street" | "satellite"): maplibregl.StyleSpecification {
+  return {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tiles: [tileUrlFor(basemap)],
+      tileSize: 256,
+      attribution: "© OpenStreetMap contributors",
+    },
+  },
+  layers: [{ id: "osm", type: "raster", source: "osm" }],
+  };
+}
+
+const DEFAULT_PIN = "#e53935";
+const DEFAULT_POLY = "#3b82f6";
+const DEFAULT_LINE = "#f57c00";
+const HEX = /^#[0-9a-f]{6}$/i;
+const PIN_IMG = "pinimg-";
+
+// ---------- Filter jenis geometri (Multi* ikut terbaca sebagai versi tunggalnya) ----------
+const F_POINT = ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false] as maplibregl.FilterSpecification;
+const F_LINE = ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false] as maplibregl.FilterSpecification;
+const F_POLY = ["match", ["geometry-type"], ["Polygon", "MultiPolygon"], true, false] as maplibregl.FilterSpecification;
+
+const layerIds = (id: string) => ({
+  polyFill: `poly-fill-${id}`,
+  polyLine: `poly-line-${id}`,
+  lineCase: `line-case-${id}`,
+  lineMain: `line-main-${id}`,
+  lineHit: `line-hit-${id}`,
+  pin: `pin-${id}`,
+});
+const ALL_KEYS = ["polyFill", "polyLine", "lineCase", "lineMain", "lineHit", "pin"] as const;
+
+// ---------- Ikon pin (digambar dengan canvas, satu gambar per warna) ----------
+function drawPin(color: string): ImageData | null {
+  const W = 60, H = 80;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.beginPath();
+  ctx.moveTo(30, 76);
+  ctx.bezierCurveTo(30, 76, 6, 50, 6, 30);
+  ctx.arc(30, 30, 24, Math.PI, 0, false);
+  ctx.bezierCurveTo(54, 50, 30, 76, 30, 76);
+  ctx.closePath();
+
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 6;
+  ctx.shadowOffsetY = 3;
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  ctx.shadowColor = "transparent";
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#ffffff";
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(30, 30, 9, 0, Math.PI * 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+
+  return ctx.getImageData(0, 0, W, H);
+}
+
+function addPinImage(map: maplibregl.Map, name: string, color: string) {
+  if (map.hasImage(name)) return;
+  const img = drawPin(color);
+  if (img) map.addImage(name, img, { pixelRatio: 2 });
+}
+
+function ensurePin(map: maplibregl.Map, color: string) {
+  addPinImage(map, PIN_IMG + color, color);
+}
+
+// ---------- Popup ----------
+const HIDDEN_KEYS = new Set([
+  "color", "status_color", "depth_min", "depth_max", "label", "status",
+]);
+
+function formatLength(m: number) {
+  return m >= 1000
+    ? `${(m / 1000).toLocaleString("id-ID", { maximumFractionDigits: 2 })} km`
+    : `${Math.round(m).toLocaleString("id-ID")} m`;
+}
+
+function humanKey(k: string) {
+  return k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function geometryIcon(type: string) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  if (type.includes("Point")) {
+    svg.innerHTML = '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>';
+  } else if (type.includes("Line")) {
+    svg.innerHTML = '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="m7.5 16.5 9-9"/>';
+  } else {
+    svg.innerHTML = '<path d="m5 5 12-1 3 8-7 8-9-4Z"/><path d="m5 5 8 5 7 2M13 10l-1 10"/>';
+  }
+  return svg;
+}
+
+function popupContent(
+  d: DatasetMeta,
+  props: Record<string, any>,
+  geomType: string,
+  at: [number, number]
+) {
+  const root = document.createElement("div");
+  root.className = "popup";
+
+  const propText = (...keys: string[]) => {
+    const key = keys.find((candidate) => props[candidate] !== undefined && props[candidate] !== null && String(props[candidate]).trim() !== "");
+    return key ? String(props[key]) : "";
+  };
+
+  const isTourism = /wisata/i.test(d.category) || /wisata/i.test(propText("jenis", "type", "kategori"));
+  if (isTourism) {
+    const header = document.createElement("div");
+    header.className = "tourism-popup-header";
+    const icon = document.createElement("span");
+    icon.className = "tourism-popup-icon";
+    icon.appendChild(geometryIcon(geomType));
+    const heading = document.createElement("div");
+    const title = document.createElement("strong");
+    title.className = "tourism-popup-title";
+    title.textContent = String(props._name || d.name);
+    const subtitle = document.createElement("div");
+    subtitle.className = "tourism-popup-subtitle";
+    subtitle.textContent = propText("jenis", "type", "kategori") || d.category;
+    heading.append(title, subtitle);
+    header.append(icon, heading);
+    root.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "tourism-popup-body";
+    const cards = document.createElement("div");
+    cards.className = "tourism-popup-cards";
+    const addMini = (label: string, value: string, tone: string) => {
+      if (!value) return;
+      const card = document.createElement("div");
+      card.className = `tourism-mini-card ${tone}`;
+      const caption = document.createElement("span");
+      caption.textContent = label;
+      const content = document.createElement("b");
+      content.textContent = value;
+      card.append(caption, content);
+      cards.appendChild(card);
+    };
+    addMini("Nama Destinasi:", String(props._name || d.name), "blue");
+    addMini("Jenis Wisata:", propText("jenis", "type", "kategori") || d.category, "green");
+    body.appendChild(cards);
+
+    const address = propText("alamat", "address", "lokasi", "location");
+    if (address) {
+      const addressCard = document.createElement("div");
+      addressCard.className = "tourism-address-card";
+      const label = document.createElement("b");
+      label.textContent = "⌖  ALAMAT LOKASI:";
+      const value = document.createElement("p");
+      value.textContent = address;
+      addressCard.append(label, value);
+      body.appendChild(addressCard);
+    }
+
+    const coordinateCard = document.createElement("div");
+    coordinateCard.className = "tourism-coordinate-card";
+    const coordinateLabel = document.createElement("span");
+    coordinateLabel.textContent = "Koordinat Presisi:";
+    const coordinateValue = document.createElement("b");
+    coordinateValue.textContent = `${at[1].toFixed(5)},  ${at[0].toFixed(5)}`;
+    coordinateCard.append(coordinateLabel, coordinateValue);
+    body.appendChild(coordinateCard);
+    root.appendChild(body);
+
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "tourism-route-button";
+    action.textContent = "⌁  Menuju Titik";
+    action.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
+    root.appendChild(action);
+    return root;
+  }
+
+  const kicker = document.createElement("div");
+  kicker.className = "popup-kicker";
+  kicker.textContent = d.category;
+  root.appendChild(kicker);
+
+  const title = document.createElement("strong");
+  title.className = "popup-title";
+  title.textContent = String(props._name || d.name);
+  root.appendChild(title);
+
+  if (props._name) {
+    const sub = document.createElement("div");
+    sub.className = "popup-sub";
+    sub.textContent = d.name;
+    root.appendChild(sub);
+  }
+
+  const line = (k: string, v: string) => {
+    const p = document.createElement("div");
+    p.className = "popup-row";
+    const key = document.createElement("span");
+    key.textContent = k;
+    key.className = "popup-key";
+    const value = document.createElement("span");
+    value.className = "popup-value";
+    value.textContent = v;
+    p.append(key, value);
+    root.appendChild(p);
+  };
+
+  if (props.label) {
+    line("Kedalaman", String(props.label));
+    if (props.status) {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.style.background = props.status_color || props.color || "#666";
+      badge.textContent = String(props.status);
+      const wrap = document.createElement("div");
+      wrap.className = "popup-row";
+      const key = document.createElement("span");
+      key.className = "popup-key";
+      key.textContent = "Status";
+      wrap.append(key, badge);
+      root.appendChild(wrap);
+    }
+  } else {
+    let shown = 0;
+    for (const [k, v] of Object.entries(props)) {
+      if (k.startsWith("_") || HIDDEN_KEYS.has(k)) continue;
+      if (v === null || v === undefined || String(v).trim() === "") continue;
+      if (shown >= 8) break;
+      line(humanKey(k), String(v));
+      shown++;
+    }
+  }
+
+  if (geomType.includes("Line") && Number(props._length_m) > 0) {
+    line("Panjang", formatLength(Number(props._length_m)));
+  }
+  if (geomType.includes("Point")) {
+    line("Koordinat", `${at[1].toFixed(5)}, ${at[0].toFixed(5)}`);
+  }
+  return root;
+}
+
+// ---------- Layer ----------
+function setVisibility(map: maplibregl.Map, id: string, show: boolean) {
+  const ids = layerIds(id);
+  for (const key of ALL_KEYS) {
+    if (map.getLayer(ids[key])) {
+      map.setLayoutProperty(ids[key], "visibility", show ? "visible" : "none");
+    }
+  }
+}
+
+/** Susun urutan tumpukan: poligon di bawah, garis di tengah, pin paling atas. */
+function restack(map: maplibregl.Map, order: string[]) {
+  const groups: (keyof ReturnType<typeof layerIds>)[][] = [
+    ["polyFill", "polyLine"],
+    ["lineCase", "lineMain", "lineHit"],
+    ["pin"],
+  ];
+  for (const group of groups) {
+    for (const id of order) {
+      const ids = layerIds(id);
+      for (const key of group) if (map.getLayer(ids[key])) map.moveLayer(ids[key]);
+    }
+  }
+}
+
+function addLayers(map: maplibregl.Map, d: DatasetMeta, data: any) {
+  const src = `src-${d.id}`;
+  const ids = layerIds(d.id);
+
+  // siapkan gambar pin untuk setiap warna yang dipakai titik
+  const feats: any[] = Array.isArray(data?.features) ? data.features : [];
+  const colors = new Set<string>([DEFAULT_PIN]);
+  for (const f of feats) {
+    const t = f?.geometry?.type;
+    const c = f?.properties?.color;
+    if ((t === "Point" || t === "MultiPoint") && typeof c === "string" && HEX.test(c)) {
+      colors.add(c.toLowerCase());
+    }
+  }
+  colors.forEach((c) => ensurePin(map, c));
+
+  map.addSource(src, { type: "geojson", data });
+
+  // Poligon
+  map.addLayer({
+    id: ids.polyFill,
+    type: "fill",
+    source: src,
+    filter: F_POLY,
+    paint: {
+      "fill-color": ["coalesce", ["get", "color"], DEFAULT_POLY] as maplibregl.ExpressionSpecification,
+      "fill-opacity": 0.6,
+    },
+  });
+  map.addLayer({
+    id: ids.polyLine,
+    type: "line",
+    source: src,
+    filter: F_POLY,
+    paint: { "line-color": "#ffffff", "line-width": 0.6, "line-opacity": 0.8 },
+  });
+
+  // Garis: casing putih di bawah, garis berwarna di atas, lapisan transparan lebar untuk area klik
+  const lineLayout: maplibregl.LineLayerSpecification["layout"] = { "line-cap": "round", "line-join": "round" };
+  map.addLayer({
+    id: ids.lineCase,
+    type: "line",
+    source: src,
+    filter: F_LINE,
+    layout: lineLayout,
+    paint: {
+      "line-color": "#ffffff",
+      "line-opacity": 0.9,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3, 14, 6, 18, 10] as maplibregl.ExpressionSpecification,
+    },
+  });
+  map.addLayer({
+    id: ids.lineMain,
+    type: "line",
+    source: src,
+    filter: F_LINE,
+    layout: lineLayout,
+    paint: {
+      "line-color": ["coalesce", ["get", "color"], DEFAULT_LINE] as maplibregl.ExpressionSpecification,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 14, 3.5, 18, 6] as maplibregl.ExpressionSpecification,
+    },
+  });
+  map.addLayer({
+    id: ids.lineHit,
+    type: "line",
+    source: src,
+    filter: F_LINE,
+    layout: lineLayout,
+    paint: { "line-color": "#000000", "line-opacity": 0.01, "line-width": 16 },
+  });
+
+  // Titik: pin
+  map.addLayer({
+    id: ids.pin,
+    type: "symbol",
+    source: src,
+    filter: F_POINT,
+    layout: {
+      "icon-image": [
+        "concat",
+        PIN_IMG,
+        ["downcase", ["to-string", ["coalesce", ["get", "color"], DEFAULT_PIN]]],
+      ] as maplibregl.ExpressionSpecification,
+      "icon-anchor": "bottom",
+      "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.7, 13, 1, 18, 1.25] as maplibregl.ExpressionSpecification,
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    },
+  });
+}
+
+export default function MapView({ datasets, visible, focus, basemap }: Props) {
+  const el = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const loaded = useRef<string[]>([]); // urutan layer yang sudah ditambahkan
+  const loading = useRef(new Set<string>());
+  const fitted = useRef(false);
+  const owners = useRef(new Map<string, DatasetMeta>()); // id layer interaktif -> dataset
+  const datasetsRef = useRef(datasets);
+  datasetsRef.current = datasets;
+  const visibleRef = useRef(visible);
+  visibleRef.current = visible;
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Buat peta sekali
+  useEffect(() => {
+    if (!el.current) return;
+    const map = new maplibregl.Map({
+      container: el.current,
+      style: styleFor(basemap),
+      center: [105.2, -5.6], // Teluk Lampung (akan di-zoom otomatis ke data)
+      zoom: 10.5,
+    });
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+
+    // Jaga-jaga: buat gambar pin yang belum sempat didaftarkan
+    map.on("styleimagemissing", (e) => {
+      if (!e.id.startsWith(PIN_IMG)) return;
+      const c = e.id.slice(PIN_IMG.length);
+      addPinImage(map, e.id, HEX.test(c) ? c : DEFAULT_PIN);
+    });
+
+    const hover = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-tip" });
+    let clickPopup: maplibregl.Popup | null = null;
+
+    // Cari fitur di bawah kursor; pin diprioritaskan di atas garis, garis di atas poligon.
+    const pick = (pt: maplibregl.Point) => {
+      const layers = [...owners.current.keys()].filter((id) => map.getLayer(id));
+      if (!layers.length) return null;
+      const feats = map.queryRenderedFeatures(
+        [[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]],
+        { layers }
+      );
+      if (!feats.length) return null;
+      const rank = (id: string) => (id.startsWith("pin-") ? 0 : id.startsWith("line-hit-") ? 1 : 2);
+      const best = [...feats].sort((a, b) => rank(a.layer.id) - rank(b.layer.id))[0];
+      const ds = owners.current.get(best.layer.id);
+      return ds ? { f: best, ds } : null;
+    };
+
+    map.on("mousemove", (e) => {
+      const hit = pick(e.point);
+      map.getCanvas().style.cursor = hit ? "pointer" : "";
+      if (!hit) return hover.remove();
+      const t = hit.f.geometry.type;
+      if (t !== "Point" && t !== "LineString" && t !== "MultiLineString") return hover.remove();
+      const p = hit.f.properties ?? {};
+      let at: maplibregl.LngLatLike = e.lngLat;
+      if (t === "Point") {
+        const c = (hit.f.geometry as GeoJSON.Point).coordinates;
+        at = [c[0], c[1]];
+      }
+      hover
+        .setOffset(t === "Point" ? [0, -34] : [0, -8])
+        .setLngLat(at)
+        .setText(String(p._name || hit.ds.name))
+        .addTo(map);
+    });
+    map.on("mouseout", () => hover.remove());
+
+    map.on("click", (e) => {
+      const hit = pick(e.point);
+      clickPopup?.remove();
+      hover.remove();
+      if (!hit) return;
+      const g = hit.f.geometry;
+      let at: [number, number] = [e.lngLat.lng, e.lngLat.lat];
+      if (g.type === "Point") {
+        const c = g.coordinates;
+        at = [c[0], c[1]];
+      }
+      clickPopup = new maplibregl.Popup({
+        maxWidth: "360px",
+        offset: g.type === "Point" ? [0, -34] : 8,
+      })
+        .setLngLat(at)
+        .setDOMContent(popupContent(hit.ds, (hit.f.properties ?? {}) as Record<string, any>, g.type, at))
+        .addTo(map);
+    });
+
+    const resizeMap = () => map.resize();
+    const focusCoordinate = (event: Event) => {
+      const at = (event as CustomEvent<{ at?: [number, number] }>).detail?.at;
+      if (at) map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 15), duration: 700 });
+    };
+    map.on("load", () => { map.resize(); setReady(true); });
+    window.addEventListener("resize", resizeMap);
+    window.addEventListener("map-focus-coordinate", focusCoordinate);
+    mapRef.current = map;
+    const ownersRef = owners.current;
+    const loadedRef = loaded.current;
+    const loadingRef = loading.current;
+    return () => {
+      hover.remove();
+      clickPopup?.remove();
+      map.remove();
+      window.removeEventListener("resize", resizeMap);
+      window.removeEventListener("map-focus-coordinate", focusCoordinate);
+      mapRef.current = null;
+      loadedRef.length = 0;
+      loadingRef.clear();
+      ownersRef.clear();
+      fitted.current = false;
+      setReady(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const source = map.getSource("osm");
+    if (source && "setTiles" in source) {
+      (source as maplibregl.RasterTileSource).setTiles([tileUrlFor(basemap)]);
+      map.triggerRepaint();
+    }
+  }, [basemap]);
+
+  // Zoom awal ke gabungan semua layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || fitted.current) return;
+    const boxes = datasets.map((d) => d.bbox).filter((b): b is [number, number, number, number] => !!b);
+    if (!boxes.length) return;
+    const b = boxes.reduce((a, c) => [
+      Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[2], c[2]), Math.max(a[3], c[3]),
+    ]);
+    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 50, duration: 0, maxZoom: 15 });
+    fitted.current = true;
+  }, [datasets, ready]);
+
+  // Zoom ke satu layer (tombol di sidebar)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !focus) return;
+    const d = datasetsRef.current.find((x) => x.id === focus.id);
+    if (!d?.bbox) return;
+    map.fitBounds([[d.bbox[0], d.bbox[1]], [d.bbox[2], d.bbox[3]]], {
+      padding: 60,
+      duration: 700,
+      maxZoom: 16,
+    });
+  }, [focus, ready]);
+
+  // Muat layer saat pertama kali dicentang, lalu cukup tampil/sembunyikan
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+
+    datasets.forEach(async (d) => {
+      const show = visible[d.id] !== false;
+      if (loaded.current.includes(d.id)) return setVisibility(map, d.id, show);
+      if (!show || loading.current.has(d.id)) return;
+
+      loading.current.add(d.id);
+      try {
+        const res = await fetch(`/api/datasets/${d.id}/geojson`);
+        if (!res.ok) throw new Error(`Gagal memuat layer "${d.name}" (${res.status}).`);
+        const data = await res.json();
+        if (mapRef.current !== map) return; // peta sudah dibuang
+        addLayers(map, d, data);
+        const ids = layerIds(d.id);
+        for (const k of ["polyFill", "lineHit", "pin"] as const) owners.current.set(ids[k], d);
+        loaded.current.push(d.id);
+        // pertahankan urutan sesuai daftar dataset
+        loaded.current.sort(
+          (a, b) =>
+            datasetsRef.current.findIndex((x) => x.id === a) -
+            datasetsRef.current.findIndex((x) => x.id === b)
+        );
+        restack(map, loaded.current);
+        setVisibility(map, d.id, visibleRef.current[d.id] !== false);
+        setError(null);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Gagal memuat layer.");
+      } finally {
+        loading.current.delete(d.id);
+      }
+    });
+  }, [datasets, visible, ready]);
+
+  return (
+    <div className="map-wrap">
+      <div ref={el} className="map" />
+      {error && <div className="map-error">{error}</div>}
+    </div>
+  );
+}

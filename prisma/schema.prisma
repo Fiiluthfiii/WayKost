@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  datasets     Dataset[]
+}
+
+// Satu baris = satu file GeoJSON yang diupload admin (satu layer di peta).
+model Dataset {
+  id           String   @id @default(cuid())
+  name         String
+  category     String   @default("BATIMETRI")
+  description  String?
+  geojson      Json // FeatureCollection (MultiPolygon, WGS84) hasil pemrosesan
+  legend       Json? // [{ label, color, status }]
+  bbox         Json? // [minLon, minLat, maxLon, maxLat]
+  featureCount Int
+  isActive     Boolean  @default(true) // true = tampil untuk warga
+  uploadedById String?
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isActive])
+}
