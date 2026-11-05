@@ -6,7 +6,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { DatasetMeta } from "@/lib/types";
 
 export type FocusRequest = { id: string; n: number } | null;
-type Props = { datasets: DatasetMeta[]; visible: Record<string, boolean>; focus: FocusRequest; basemap: "street" | "satellite" };
+type Props = { datasets: DatasetMeta[]; visible: Record<string, boolean>; focus: FocusRequest; basemap: "street" | "satellite"; center?: [number, number] };
 
 // Peta dasar OpenStreetMap. Untuk produksi trafik tinggi, pakai penyedia tile sendiri
 // (MapTiler, Stadia, OpenFreeMap, dsb.) sesuai kebijakan tile OSM.
@@ -393,7 +393,7 @@ function addLayers(map: maplibregl.Map, d: DatasetMeta, data: any) {
   });
 }
 
-export default function MapView({ datasets, visible, focus, basemap }: Props) {
+export default function MapView({ datasets, visible, focus, basemap, center = [105.2, -5.6] }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const loaded = useRef<string[]>([]); // urutan layer yang sudah ditambahkan
@@ -413,7 +413,7 @@ export default function MapView({ datasets, visible, focus, basemap }: Props) {
     const map = new maplibregl.Map({
       container: el.current,
       style: styleFor(basemap),
-      center: [105.2, -5.6], // Teluk Lampung (akan di-zoom otomatis ke data)
+      center, // posisi awal peta
       zoom: 10.5,
     });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
