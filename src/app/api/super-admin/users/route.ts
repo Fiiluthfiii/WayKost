@@ -3,7 +3,6 @@ import bcrypt from "bcryptjs";
 import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireSuperAdmin } from "@/lib/session";
-import { recordActivity } from "@/lib/activity";
 
 export async function GET() {
   try {
@@ -48,20 +47,27 @@ export async function POST(req: Request) {
 
   try {
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await prisma.user.create({
-      data: { name, email, institution, role, passwordHash },
-      select: { id: true, name: true, email: true, institution: true, role: true, createdAt: true },
-    });
-    await recordActivity({
-      action: "USER_CREATED",
-      entity: "User",
-      entityId: user.id,
-      actorId: actor.id,
-      details: { email: user.email, role: user.role },
+    const user = await prisma.$transaction(async (tx) => {
+      const created = await tx.user.create({
+        data: { name, email, institution, role, passwordHash },
+        select: { id: true, name: true, email: true, institution: true, role: true, createdAt: true },
+      });
+      await tx.activityLog.create({
+        data: {
+          action: "USER_CREATED",
+          entity: "User",
+          entityId: created.id,
+          actorId: actor.id,
+          details: { email: created.email, role: created.role },
+        },
+      });
+      return created;
     });
     return NextResponse.json(user, { status: 201 });
   } catch (error) {
     console.error("Error creating user:", error);
-    return NextResponse.json({ error: "Email sudah digunakan atau akun gagal dibuat." }, { status: 409 });
+    const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+    if (code === "P2002") return NextResponse.json({ error: "Email sudah digunakan. Gunakan email lain." }, { status: 409 });
+    return NextResponse.json({ error: "Akun gagal disimpan. Periksa koneksi database dan log server." }, { status: 500 });
   }
 }
