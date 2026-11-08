@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/session";
+import { getCurrentUser } from "@/lib/session";
+import { recordActivity } from "@/lib/activity";
 import { MAX_UPLOAD_BYTES } from "@/lib/config";
 import { GeoJSONError, processGeoJSON } from "@/lib/geojson";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Tidak diizinkan." }, { status: 401 });
   const datasets = await prisma.dataset.findMany({
     orderBy: { createdAt: "desc" },
     select: {
@@ -47,7 +50,8 @@ export async function POST(req: Request) {
 
   try {
     const result = processGeoJSON(raw, { color });
-    const session = await getSession();
+    const user = await getCurrentUser();
+    if (!user) return NextResponse.json({ error: "Sesi admin tidak valid." }, { status: 401 });
     const ds = await prisma.dataset.create({
       data: {
         name,
@@ -57,10 +61,11 @@ export async function POST(req: Request) {
         legend: result.legend as unknown as Prisma.InputJsonValue,
         bbox: result.bbox as unknown as Prisma.InputJsonValue,
         featureCount: result.featureCount,
-        uploadedById: session?.sub,
+        uploadedById: user.id,
       },
       select: { id: true, name: true, featureCount: true },
     });
+    await recordActivity({ action: "DATASET_CREATED", entity: "Dataset", entityId: ds.id, actorId: user.id, details: { name, featureCount: result.featureCount } });
     return NextResponse.json(
       { ...ds, typeCounts: result.typeCounts, sourceCrs: result.sourceCrs, warnings: result.warnings },
       { status: 201 }

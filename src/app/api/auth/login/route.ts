@@ -14,8 +14,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Email atau kata sandi salah." }, { status: 401 });
   }
 
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(COOKIE, await createToken(user.id, user.email), {
+  const res = NextResponse.json({ ok: true, role: user.role });
+  res.cookies.set(COOKIE, await createToken(user.id, user.email, user.role), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

@@ -166,12 +166,18 @@ function parseDepth(props: Record<string, any>): [number, number] | null {
   const a = num(props.depth_min);
   const b = num(props.depth_max);
   if (Number.isFinite(a) && Number.isFinite(b)) return [a, b];
-  const raw = props.KEDALAMAN ?? props.kedalaman;
+  const raw = props.KEDALAMAN ?? props.kedalaman ?? props.KLASIFIKAS ?? props.klasifikas;
   if (typeof raw === "string") {
-    const m = raw.replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)-(\d+(?:[.,]\d+)?)$/);
+    // Mendukung format seperti "23,53 - 26,21 meter" dari ekspor ArcGIS/QGIS.
+    const m = raw.match(/(\d+(?:[.,]\d+)?)[^\d]+(\d+(?:[.,]\d+)?)/);
     if (m) return [num(m[1]), num(m[2])];
   }
   return null;
+}
+
+function featureColor(props: Record<string, any>): string | null {
+  // Beberapa exporter GeoJSON memakai "fill" atau "status_color", bukan "color".
+  return normalizeColor(props.color) ?? normalizeColor(props.fill) ?? normalizeColor(props.status_color);
 }
 
 const NAME_KEYS = ["nama", "name", "judul", "title", "namobj", "nama_objek", "nm_objek"];
@@ -343,16 +349,18 @@ export function processGeoJSON(raw: any, opts: ProcessOptions = {}): ProcessResu
       const rank = depthMaxes.indexOf(hi);
       const idx = n <= 1 ? 0 : Math.round((rank / (n - 1)) * (DEPTH_RAMP.length - 1));
       const rule = STATUS_RULES.find((r) => hi <= r.maxDepth) ?? STATUS_RULES[STATUS_RULES.length - 1];
+      const sourceColor = featureColor(it.props);
       Object.assign(it.props, {
         depth_min: lo,
         depth_max: hi,
         label: `${fmt(lo)} - ${fmt(hi)} m`,
-        color: normalizeColor(DEPTH_RAMP[idx]) ?? DEFAULT_COLOR,
+        // Pertahankan warna tematik dari file; gunakan ramp internal hanya jika file tidak memilikinya.
+        color: sourceColor ?? normalizeColor(DEPTH_RAMP[idx]) ?? DEFAULT_COLOR,
         status: rule.status,
-        status_color: normalizeColor(rule.color) ?? DEFAULT_COLOR,
+        status_color: normalizeColor(it.props.status_color) ?? normalizeColor(rule.color) ?? DEFAULT_COLOR,
       });
     } else if (it.kind === "polygon") {
-      it.props.color = normalizeColor(it.props.color) ?? DEFAULT_COLOR;
+      it.props.color = featureColor(it.props) ?? DEFAULT_COLOR;
     } else {
       const fallback = it.kind === "point" ? DEFAULT_POINT_COLOR : DEFAULT_LINE_COLOR;
       // warna pilihan admin > warna di atribut file > warna bawaan

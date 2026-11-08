@@ -1,5 +1,6 @@
 import AdminClient from "@/components/AdminClient";
 import { prisma } from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/session";
 import { kindsOf, type LegendItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,7 @@ function depthRangeOf(geojson: unknown) {
 }
 
 export default async function AdminPage() {
+  const user = await getCurrentUser();
   const rows = await prisma.dataset.findMany({
     orderBy: { createdAt: "desc" },
     select: {
@@ -35,6 +37,6 @@ export default async function AdminPage() {
     depthMax: depthRangeOf(geojson).max,
   }));
   return (
-    <AdminClient datasets={datasets} />
+    <AdminClient datasets={datasets} superAdmin={user?.role === "SUPER_ADMIN"} user={user!} />
   );
 }

@@ -328,7 +328,7 @@ function addLayers(map: maplibregl.Map, d: DatasetMeta, data: any) {
     filter: F_POLY,
     paint: {
       "fill-color": ["coalesce", ["get", "color"], DEFAULT_POLY] as maplibregl.ExpressionSpecification,
-      "fill-opacity": 0.6,
+      "fill-opacity": ["coalesce", ["get", "fill-opacity"], 0.6] as maplibregl.ExpressionSpecification,
     },
   });
   map.addLayer({

@@ -19,7 +19,8 @@ export default function LoginPage() {
       body: JSON.stringify({ email: fd.get("email"), password: fd.get("password") }),
     });
     if (res.ok) {
-      router.push("/admin");
+      const json = await res.json();
+      router.push(json.role === "SUPER_ADMIN" ? "/super-admin" : "/admin");
       router.refresh();
     } else {
       const json = await res.json().catch(() => ({}));

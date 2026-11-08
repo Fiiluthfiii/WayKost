@@ -9,8 +9,8 @@ function secret() {
   return new TextEncoder().encode(s);
 }
 
-export async function createToken(userId: string, email: string) {
-  return new SignJWT({ email })
+export async function createToken(userId: string, email: string, role: "ADMIN" | "SUPER_ADMIN") {
+  return new SignJWT({ email, role })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(userId)
     .setIssuedAt()
@@ -21,7 +21,7 @@ export async function createToken(userId: string, email: string) {
 export async function verifyToken(token: string) {
   try {
     const { payload } = await jwtVerify(token, secret());
-    return payload as { sub: string; email: string };
+    return payload as { sub: string; email: string; role?: "ADMIN" | "SUPER_ADMIN" };
   } catch {
     return null;
   }
