@@ -175,6 +175,66 @@ function popupContent(
     return key ? String(props[key]) : "";
   };
 
+  const isPier = /dermaga/i.test(`${d.name} ${d.category} ${propText("jenis", "type", "kategori")}`);
+  if (isPier && geomType.includes("Point")) {
+    const title = String(props._name || d.name);
+    const subtitle = propText("jenis_layanan", "layanan", "unit", "subkategori");
+    const status = propText("status", "operasional", "jam_operasional", "jam_buka");
+    const depth = propText("kedalaman", "depth", "depth_m", "kedalaman_m");
+    const type = propText("jenis", "type", "kategori");
+    const address = propText("alamat", "address", "lokasi", "location");
+    const plusCode = propText("plus_code", "pluscode", "plus code");
+    const photo = propText("foto", "photo", "image", "image_url", "foto_url");
+    root.className = "popup pier-popup";
+    const header = document.createElement("div"); header.className = "pier-popup-header";
+    const badge = document.createElement("span"); badge.className = "pier-popup-badge"; badge.textContent = "⚓  DERMAGA";
+    const heading = document.createElement("strong"); heading.className = "pier-popup-title"; heading.textContent = title;
+    const sub = document.createElement("div"); sub.className = "pier-popup-subtitle"; sub.textContent = subtitle || type || d.category;
+    header.append(badge, heading); if (subtitle) header.appendChild(sub); root.appendChild(header);
+
+    const strip = document.createElement("div"); strip.className = "pier-popup-strip";
+    for (const [label, value] of [["Status", status], ["Kedalaman", depth], ["Jenis", type]]) {
+      if (!value) continue;
+      const item = document.createElement("span"); const itemLabel = document.createElement("b"); itemLabel.textContent = `${label} `; item.append(itemLabel, document.createTextNode(value)); strip.appendChild(item);
+    }
+    if (strip.childElementCount) root.appendChild(strip);
+    const details = document.createElement("div"); details.className = "pier-popup-details";
+    const addDetail = (label: string, value: string) => { if (!value) return; const row = document.createElement("div"); row.className = "pier-popup-detail"; const key = document.createElement("span"); key.textContent = label; const content = document.createElement("b"); content.textContent = value; row.append(key, content); details.appendChild(row); };
+    addDetail("Nama", title); addDetail("Alamat", address); addDetail("Plus Code", plusCode); addDetail("Koordinat", `${at[1].toFixed(5)}, ${at[0].toFixed(5)}`);
+    root.appendChild(details);
+    const actions = document.createElement("div"); actions.className = "pier-popup-actions";
+    const route = document.createElement("button"); route.className = "pier-popup-route"; route.textContent = "➤  Menuju Lokasi"; route.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
+    actions.appendChild(route);
+    if (photo) { const photoButton = document.createElement("a"); photoButton.className = "pier-popup-photo"; photoButton.href = photo; photoButton.target = "_blank"; photoButton.rel = "noreferrer"; photoButton.textContent = "▧  Lihat Foto"; actions.appendChild(photoButton); }
+    root.appendChild(actions); return root;
+  }
+
+  const isVillageOffice = /kantor desa|balai desa/i.test(`${d.name} ${d.category} ${propText("jenis", "type", "kategori")}`);
+  if (isVillageOffice && geomType.includes("Point")) {
+    const title = String(props._name || d.name);
+    const subtitle = propText("layanan", "jenis_layanan", "unit", "subkategori", "lokasi", "location");
+    const address = propText("alamat", "address", "lokasi", "location");
+    const phone = propText("telepon", "phone", "no_telp", "nomor_telepon", "whatsapp", "wa");
+    const website = propText("website", "web", "url", "situs");
+    const category = propText("kategori", "jenis", "type") || d.category;
+    const plusCode = propText("plus_code", "pluscode", "plus code");
+    root.className = "popup village-popup";
+    const header = document.createElement("div"); header.className = "village-popup-header";
+    const badge = document.createElement("span"); badge.className = "village-popup-badge"; badge.textContent = "KANTOR DESA";
+    const titleNode = document.createElement("strong"); titleNode.className = "village-popup-title"; titleNode.textContent = title;
+    const sub = document.createElement("div"); sub.className = "village-popup-subtitle"; sub.textContent = subtitle || category;
+    header.append(badge, titleNode, sub); root.appendChild(header);
+    const details = document.createElement("div"); details.className = "village-popup-details";
+    const addDetail = (label: string, value: string, link = false) => { if (!value) return; const row = document.createElement("div"); row.className = "village-popup-detail"; const key = document.createElement("span"); key.textContent = label; const content = link ? document.createElement("a") : document.createElement("b"); content.textContent = value; if (link) { (content as HTMLAnchorElement).href = value.startsWith("http") ? value : `https://${value}`; (content as HTMLAnchorElement).target = "_blank"; (content as HTMLAnchorElement).rel = "noreferrer"; } row.append(key, content); details.appendChild(row); };
+    addDetail("Nama", title); addDetail("Alamat", address); addDetail("Telepon", phone); addDetail("Website", website, true); addDetail("Kategori", category); addDetail("Plus Code", plusCode); addDetail("Koordinat", `${at[1].toFixed(5)}, ${at[0].toFixed(5)}`);
+    root.appendChild(details);
+    const actions = document.createElement("div"); actions.className = "village-popup-actions";
+    const route = document.createElement("button"); route.className = "village-popup-route"; route.textContent = "➤  Menuju Lokasi"; route.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
+    actions.appendChild(route);
+    if (website) { const portal = document.createElement("a"); portal.className = "village-popup-portal"; portal.href = website.startsWith("http") ? website : `https://${website}`; portal.target = "_blank"; portal.rel = "noreferrer"; portal.textContent = "↗  Portal Desa"; actions.appendChild(portal); }
+    root.appendChild(actions); return root;
+  }
+
   const isTourism = /wisata/i.test(d.category) || /wisata/i.test(propText("jenis", "type", "kategori"));
   if (isTourism) {
     const header = document.createElement("div");

@@ -448,6 +448,23 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 .dash .tourism-coordinate-card b { color: #26394e; font: 600 14px Consolas, monospace; }
 .dash .tourism-route-button { width: calc(100% - 36px); margin: 0 18px 18px; padding: 13px 16px; color: #fff; border: 0; border-radius: 12px; background: linear-gradient(100deg, #079e72, #0a9fa4); box-shadow: 0 6px 14px #079e7240; font-size: 15px; font-weight: 700; cursor: pointer; }
 .dash .tourism-route-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.dash .pier-popup { padding: 0; overflow: hidden; }
+.dash .pier-popup-header { padding: 17px 17px 13px; background: linear-gradient(180deg, #ffffff, #f8fbfc); }
+.dash .pier-popup-badge { display: inline-flex; align-items: center; padding: 4px 10px; color: #008e7c; border: 1px solid #9fe8d6; border-radius: 99px; background: #effdfa; font: 11px Consolas, monospace; letter-spacing: .04em; }
+.dash .pier-popup-title { display: block; margin-top: 11px; color: #10263d; font-size: 17px; line-height: 1.25; }
+.dash .pier-popup-subtitle { margin-top: 4px; color: #008e7c; font-size: 11px; line-height: 1.35; }
+.dash .pier-popup-strip { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 15px; color: #e5fffa; background: #073653; font-size: 10px; }
+.dash .pier-popup-strip span { white-space: nowrap; }.dash .pier-popup-strip b { color: #69e5c3; font-weight: 700; }
+.dash .pier-popup-details { padding: 9px 15px 3px; }.dash .pier-popup-detail { display: grid; grid-template-columns: 38% 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid #edf2f4; font-size: 11px; }
+.dash .pier-popup-detail span { color: #7b91a7; }.dash .pier-popup-detail b { color: #1e344b; text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+.dash .pier-popup-actions { display: flex; gap: 8px; padding: 10px 13px 13px; }.dash .pier-popup-route, .dash .pier-popup-photo { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; flex: 1; padding: 0 10px; border: 1px solid #0a9d8d; border-radius: 9px; color: #fff; background: #079e8e; font-size: 10px; font-weight: 700; text-decoration: none; cursor: pointer; }.dash .pier-popup-photo { color: #405d73; border-color: #d2dfe6; background: #fff; font-weight: 600; }
+.dash .pier-popup-route:hover { background: #078676; }.dash .pier-popup-photo:hover { border-color: #83c8c5; background: #f3fbfa; }
+.dash .village-popup { padding: 0; overflow: hidden; }
+.dash .village-popup-header { padding: 17px 17px 13px; background: linear-gradient(180deg, #ffffff, #f9fcfd); }
+.dash .village-popup-badge { display: inline-flex; align-items: center; padding: 4px 10px; color: #008e7c; border: 1px solid #9fe8d6; border-radius: 99px; background: #effdfa; font: 11px Consolas, monospace; letter-spacing: .04em; }
+.dash .village-popup-title { display: block; margin-top: 11px; color: #10263d; font-size: 18px; line-height: 1.25; }.dash .village-popup-subtitle { margin-top: 4px; color: #008e7c; font-size: 11px; line-height: 1.35; }
+.dash .village-popup-details { padding: 5px 17px 3px; }.dash .village-popup-detail { display: grid; grid-template-columns: 34% 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid #edf2f4; font-size: 11px; }.dash .village-popup-detail span { color: #536b81; text-transform: uppercase; letter-spacing: .02em; }.dash .village-popup-detail b, .dash .village-popup-detail a { color: #1b344b; text-align: left; overflow-wrap: anywhere; font-weight: 600; text-decoration: none; }.dash .village-popup-detail a { color: #008e7c; }
+.dash .village-popup-actions { display: flex; gap: 8px; padding: 10px 17px 16px; }.dash .village-popup-route, .dash .village-popup-portal { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; flex: 1; padding: 0 10px; border: 1px solid #079e8e; border-radius: 9px; color: #fff; background: #079e8e; font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; }.dash .village-popup-portal { color: #405d73; border-color: #d2dfe6; background: #fff; font-weight: 600; }.dash .village-popup-route:hover { background: #078676; }.dash .village-popup-portal:hover { border-color: #83c8c5; background: #f3fbfa; }
 @media (max-width: 520px) { .dash .tourism-popup-cards { grid-template-columns: 1fr; } }
 
 /* Landing page */
