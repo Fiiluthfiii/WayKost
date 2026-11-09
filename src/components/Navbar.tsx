@@ -6,7 +6,7 @@ export default function Navbar() {
       <Link href="/" className="brand"><img src="/logo/logo_kkn.png" alt="Logo WebGIS PETANG" /> <span>WebGIS <b>PETANG</b></span></Link>
       <nav className="nav-links" aria-label="Navigasi utama">
         <Link href="/">Beranda</Link>
-        <Link href="/#tentang">Tentang</Link>
+        <Link href="/about">Tentang</Link>
         <Link href="/#profil">Profile Desa</Link>
         <Link href="/#kontak">Kontak</Link>
       </nav>
