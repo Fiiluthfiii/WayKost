@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DatasetMeta } from "@/lib/types";
+import { categoryIconKey, type CategoryIconKey } from "@/lib/category";
 
 export type FocusRequest = { id: string; n: number } | null;
 type Props = { datasets: DatasetMeta[]; visible: Record<string, boolean>; focus: FocusRequest; basemap: "street" | "satellite"; center?: [number, number] };
@@ -36,6 +37,7 @@ const DEFAULT_POLY = "#3b82f6";
 const DEFAULT_LINE = "#f57c00";
 const HEX = /^#[0-9a-f]{6}$/i;
 const PIN_IMG = "pinimg-";
+const CATEGORY_IMG = "catimg-";
 
 // ---------- Filter jenis geometri (Multi* ikut terbaca sebagai versi tunggalnya) ----------
 const F_POINT = ["match", ["geometry-type"], ["Point", "MultiPoint"], true, false] as maplibregl.FilterSpecification;
@@ -96,6 +98,35 @@ function addPinImage(map: maplibregl.Map, name: string, color: string) {
 function ensurePin(map: maplibregl.Map, color: string) {
   addPinImage(map, PIN_IMG + color, color);
 }
+
+function drawCategoryIcon(key: CategoryIconKey, color: string): ImageData | null {
+  const canvas = document.createElement("canvas"); canvas.width = 72; canvas.height = 88;
+  const ctx = canvas.getContext("2d"); if (!ctx) return null;
+  ctx.beginPath(); ctx.moveTo(36, 84); ctx.bezierCurveTo(36, 84, 8, 55, 8, 34); ctx.arc(36, 34, 28, Math.PI, 0); ctx.bezierCurveTo(64, 55, 36, 84, 36, 84); ctx.closePath();
+  ctx.fillStyle = color; ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 5; ctx.fill();
+  ctx.shadowColor = "transparent"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4;
+  ctx.save(); ctx.translate(36, 34); ctx.beginPath();
+  if (key === "beach") {
+    // Payung pantai: kanopi melengkung, tiang, dan ujung pegangan.
+    ctx.moveTo(-15, -1); ctx.quadraticCurveTo(0, -14, 15, -1);
+    ctx.quadraticCurveTo(11, 3, 7, -1); ctx.quadraticCurveTo(3, 3, 0, -1);
+    ctx.quadraticCurveTo(-4, 3, -8, -1); ctx.quadraticCurveTo(-12, 3, -15, -1);
+    ctx.moveTo(0, -1); ctx.lineTo(0, 13); ctx.quadraticCurveTo(0, 16, 4, 16);
+  }
+  if (key === "pier") {
+    // Jangkar: cincin kepala, batang vertikal, dan dua lengan melengkung.
+    ctx.arc(0, -9, 4, 0, Math.PI * 2);
+    ctx.moveTo(0, -5); ctx.lineTo(0, 11);
+    ctx.moveTo(-12, 5); ctx.quadraticCurveTo(-8, 15, 0, 15); ctx.quadraticCurveTo(8, 15, 12, 5);
+    ctx.moveTo(-12, 5); ctx.lineTo(-7, 5); ctx.moveTo(12, 5); ctx.lineTo(7, 5);
+  }
+  if (key === "island") { ctx.moveTo(-15, 8); ctx.quadraticCurveTo(-4, -4, 3, 4); ctx.quadraticCurveTo(10, -5, 16, 8); ctx.closePath(); ctx.moveTo(-7, 4); ctx.lineTo(-2, -10); ctx.lineTo(3, 4); }
+  if (key === "village-office") { ctx.moveTo(-14, -1); ctx.lineTo(0, -13); ctx.lineTo(14, -1); ctx.moveTo(-10, -2); ctx.lineTo(-10, 12); ctx.lineTo(10, 12); ctx.lineTo(10, -2); ctx.moveTo(-3, 12); ctx.lineTo(-3, 3); ctx.lineTo(3, 3); ctx.lineTo(3, 12); }
+  ctx.stroke(); ctx.restore(); return ctx.getImageData(0, 0, 72, 88);
+}
+
+function categoryImageName(key: CategoryIconKey, color: string) { return `${CATEGORY_IMG}${key.replace("-", "_")}-${color.toLowerCase()}`; }
+function ensureCategoryIcon(map: maplibregl.Map, key: CategoryIconKey, color: string) { const name = categoryImageName(key, color); if (!map.hasImage(name)) { const image = drawCategoryIcon(key, color); if (image) map.addImage(name, image, { pixelRatio: 2 }); } }
 
 // ---------- Popup ----------
 const HIDDEN_KEYS = new Set([
@@ -317,6 +348,10 @@ function addLayers(map: maplibregl.Map, d: DatasetMeta, data: any) {
     }
   }
   colors.forEach((c) => ensurePin(map, c));
+  const categoryKey = categoryIconKey(d.category);
+  if (categoryKey) {
+    for (const color of colors) ensureCategoryIcon(map, categoryKey, color);
+  }
 
   map.addSource(src, { type: "geojson", data });
 
@@ -380,11 +415,7 @@ function addLayers(map: maplibregl.Map, d: DatasetMeta, data: any) {
     source: src,
     filter: F_POINT,
     layout: {
-      "icon-image": [
-        "concat",
-        PIN_IMG,
-        ["downcase", ["to-string", ["coalesce", ["get", "color"], DEFAULT_PIN]]],
-      ] as maplibregl.ExpressionSpecification,
+      "icon-image": (categoryKey ? ["concat", CATEGORY_IMG + categoryKey.replace("-", "_") + "-", ["downcase", ["to-string", ["coalesce", ["get", "color"], DEFAULT_PIN]]]] : ["concat", PIN_IMG, ["downcase", ["to-string", ["coalesce", ["get", "color"], DEFAULT_PIN]]]]) as maplibregl.ExpressionSpecification,
       "icon-anchor": "bottom",
       "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.7, 13, 1, 18, 1.25] as maplibregl.ExpressionSpecification,
       "icon-allow-overlap": true,
@@ -421,9 +452,17 @@ export default function MapView({ datasets, visible, focus, basemap, center = [1
 
     // Jaga-jaga: buat gambar pin yang belum sempat didaftarkan
     map.on("styleimagemissing", (e) => {
-      if (!e.id.startsWith(PIN_IMG)) return;
-      const c = e.id.slice(PIN_IMG.length);
-      addPinImage(map, e.id, HEX.test(c) ? c : DEFAULT_PIN);
+      if (e.id.startsWith(PIN_IMG)) {
+        const c = e.id.slice(PIN_IMG.length);
+        addPinImage(map, e.id, HEX.test(c) ? c : DEFAULT_PIN);
+      } else if (e.id.startsWith(CATEGORY_IMG)) {
+        const [keyPart, colorPart] = e.id.slice(CATEGORY_IMG.length).split("-");
+        if (["beach", "pier", "island", "village_office"].includes(keyPart) && colorPart) {
+          const categoryKey = (keyPart === "village_office" ? "village-office" : keyPart) as CategoryIconKey;
+          const color = colorPart;
+          const image = drawCategoryIcon(categoryKey, HEX.test(color) ? color : DEFAULT_PIN); if (image) map.addImage(e.id, image, { pixelRatio: 2 });
+        }
+      }
     });
 
     const hover = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "hover-tip" });
