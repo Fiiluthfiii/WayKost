@@ -128,6 +128,49 @@ function drawCategoryIcon(key: CategoryIconKey, color: string): ImageData | null
 function categoryImageName(key: CategoryIconKey, color: string) { return `${CATEGORY_IMG}${key.replace("-", "_")}-${color.toLowerCase()}`; }
 function ensureCategoryIcon(map: maplibregl.Map, key: CategoryIconKey, color: string) { const name = categoryImageName(key, color); if (!map.hasImage(name)) { const image = drawCategoryIcon(key, color); if (image) map.addImage(name, image, { pixelRatio: 2 }); } }
 
+class CompassControl implements maplibregl.IControl {
+  private map?: maplibregl.Map;
+  private container?: HTMLElement;
+  private dial?: HTMLElement;
+
+  onAdd(map: maplibregl.Map) {
+    this.map = map;
+    this.container = document.createElement("div");
+    this.container.className = "maplibregl-ctrl map-compass";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "map-compass-button";
+    button.title = "Kembalikan arah utara";
+    button.setAttribute("aria-label", "Kembalikan arah utara");
+    this.dial = document.createElement("span");
+    this.dial.className = "map-compass-dial";
+    this.dial.innerHTML = '<b class="compass-n">N</b><b class="compass-e">E</b><b class="compass-s">S</b><b class="compass-w">W</b><i class="compass-arrow"></i>';
+    button.appendChild(this.dial);
+    button.addEventListener("click", this.resetNorth);
+    this.container.appendChild(button);
+    map.on("rotate", this.update);
+    this.update();
+    return this.container;
+  }
+
+  onRemove() {
+    this.map?.off("rotate", this.update);
+    this.container?.querySelector("button")?.removeEventListener("click", this.resetNorth);
+    this.container?.remove();
+    this.map = undefined;
+    this.container = undefined;
+    this.dial = undefined;
+  }
+
+  private update = () => {
+    if (this.dial && this.map) this.dial.style.transform = `rotate(${-this.map.getBearing()}deg)`;
+  };
+
+  private resetNorth = () => {
+    this.map?.resetNorth({ duration: 400 });
+  };
+}
+
 // ---------- Popup ----------
 const HIDDEN_KEYS = new Set([
   "color", "status_color", "depth_min", "depth_max", "label", "status",
@@ -174,6 +217,41 @@ function popupContent(
     const key = keys.find((candidate) => props[candidate] !== undefined && props[candidate] !== null && String(props[candidate]).trim() !== "");
     return key ? String(props[key]) : "";
   };
+
+  const isBathymetry = !!d.depthStats || /batimetri|kedalaman/i.test(`${d.name} ${d.category}`) || props.depth_min !== undefined || props.depth_max !== undefined;
+  if (isBathymetry) {
+    const minDepth = Number(props.depth_min); const maxDepth = Number(props.depth_max);
+    const range = props.label ? String(props.label) : Number.isFinite(minDepth) && Number.isFinite(maxDepth) ? `${minDepth.toFixed(2)} - ${maxDepth.toFixed(2)} m` : propText("kedalaman", "depth", "depth_m");
+    const status = propText("status");
+    const center = `${at[1].toFixed(5)},  ${at[0].toFixed(5)}`;
+    root.className = "popup bathymetry-popup";
+    const header = document.createElement("div"); header.className = "bathymetry-popup-header";
+    const badge = document.createElement("span"); badge.className = "bathymetry-popup-badge"; badge.textContent = "◉  BATIMETRI & KEDALAMAN LAUT";
+    const title = document.createElement("strong"); title.className = "bathymetry-popup-title"; title.textContent = String(props._name || d.name);
+    header.append(badge, title); root.appendChild(header);
+    const card = document.createElement("div"); card.className = "bathymetry-range-card";
+    const label = document.createElement("span"); label.className = "bathymetry-range-label"; label.textContent = "RENTANG KEDALAMAN ISOBATH";
+    const rangeValue = document.createElement("strong"); rangeValue.className = "bathymetry-range-value"; rangeValue.textContent = range || "Data kedalaman tidak tersedia";
+    card.append(label, rangeValue);
+    if (status) { const statusBadge = document.createElement("b"); statusBadge.className = "bathymetry-status"; statusBadge.textContent = status; card.appendChild(statusBadge); }
+    if (Number.isFinite(maxDepth)) {
+      const scaleMin = Number.isFinite(d.depthStats?.min) ? d.depthStats!.min : Math.max(0, minDepth || 0);
+      const scaleMax = Number.isFinite(d.depthStats?.max) ? d.depthStats!.max : maxDepth;
+      const markerPosition = scaleMax > scaleMin ? Math.min(100, Math.max(0, ((maxDepth - scaleMin) / (scaleMax - scaleMin)) * 100)) : 100;
+      const scale = document.createElement("div"); scale.className = "bathymetry-scale";
+      const marker = document.createElement("i"); marker.className = "bathymetry-scale-marker"; marker.style.left = `${markerPosition}%`; scale.appendChild(marker); card.appendChild(scale);
+      const scaleLabels = document.createElement("div"); scaleLabels.className = "bathymetry-scale-labels";
+      [
+        `${scaleMin.toFixed(1)}m (Dangkal)`,
+        `${((scaleMin + scaleMax) / 2).toFixed(1)}m (Sedang)`,
+        `${scaleMax.toFixed(1)}m (Dalam)`,
+      ].forEach((text) => { const item = document.createElement("span"); item.textContent = text; scaleLabels.appendChild(item); });
+      card.appendChild(scaleLabels);
+    }
+    root.appendChild(card);
+    const coord = document.createElement("div"); coord.className = "bathymetry-coordinate"; const coordLabel = document.createElement("span"); coordLabel.textContent = "KOORDINAT FITUR"; const coordValue = document.createElement("b"); coordValue.textContent = center; coord.append(coordLabel, coordValue); root.appendChild(coord);
+    return root;
+  }
 
   const isPier = /dermaga/i.test(`${d.name} ${d.category} ${propText("jenis", "type", "kategori")}`);
   if (isPier && geomType.includes("Point")) {
@@ -508,6 +586,7 @@ export default function MapView({ datasets, visible, focus, basemap, center = [1
       zoom: 10.5,
     });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    map.addControl(new CompassControl(), "top-right");
     map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
 
     // Jaga-jaga: buat gambar pin yang belum sempat didaftarkan
