@@ -16,7 +16,7 @@ function depthStatsOf(value: unknown) {
 }
 
 export default async function DashboardPage() {
-  const rows = await prisma.dataset.findMany({
+  const datasetQuery = prisma.dataset.findMany({
     where: { isActive: true },
     orderBy: { createdAt: "asc" },
     select: {
@@ -25,6 +25,12 @@ export default async function DashboardPage() {
       photos: { select: { id: true }, orderBy: { sortOrder: "asc" } },
     },
   });
+  let rows: Awaited<typeof datasetQuery> = [];
+  try {
+    rows = await datasetQuery;
+  } catch (error) {
+    console.error("Dashboard database query failed:", error);
+  }
 
   const datasets: DatasetMeta[] = rows.map((r) => ({
     ...r,

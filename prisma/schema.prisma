@@ -28,6 +28,7 @@ model User {
   role         UserRole @default(ADMIN)
   createdAt    DateTime  @default(now())
   datasets     Dataset[]
+  windroses    Windrose[]
   activities   ActivityLog[]
 }
 
@@ -63,6 +64,25 @@ model DatasetPhoto {
   createdAt    DateTime @default(now())
 
   @@index([datasetId, sortOrder])
+}
+
+model Windrose {
+  id                  String   @id @default(cuid())
+  month               Int
+  svgContent          String   @db.Text
+  dominantDirection   String
+  dominantFrequency   String
+  calm                String
+  season              String
+  waveHeight          String
+  period              String
+  uploadedById        String?
+  uploadedBy          User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([month])
+  @@index([month])
 }
 
 model Message {

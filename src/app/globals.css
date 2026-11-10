@@ -2,6 +2,7 @@
   --bg: #f6f8f9; --panel: #fff; --ink: #12303d; --mute: #5b7480; --line: #dbe4e8;
   --dark: #0d3550; --green: #1a8f4a; --red: #c62828;
 }
+
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink);
@@ -71,6 +72,39 @@ a { color: inherit; text-decoration: none; }
   .upload-bottom { grid-template-columns: minmax(0, 1fr); }
   .table-tools { flex-wrap: wrap; }
 }
+
+/* Desktop laptop layout: keep the map dominant and use compact floating panels. */
+@media (min-width: 1101px) {
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card {
+    left: 20px !important;
+    width: 320px !important;
+  }
+
+  .dash .sidebar {
+    top: 16px !important;
+    max-height: calc(50vh - 14px) !important;
+  }
+
+  .dash > .location-panel {
+    top: calc(50vh + 8px) !important;
+    bottom: 112px !important;
+    width: 320px !important;
+  }
+
+  .dash > .basemap-card {
+    bottom: 16px !important;
+    width: 320px !important;
+  }
+
+  .dash .wind-panel {
+    top: 16px;
+    right: 34px;
+    width: 350px;
+    max-height: calc(100vh - 32px);
+  }
+}
 @media (max-width: 680px) {
   .admin-shell { display: block; width: 100%; min-width: 0; overflow-x: hidden; }
   .admin-sidebar { width: 100% !important; min-height: 0; box-sizing: border-box; }
@@ -85,6 +119,141 @@ a { color: inherit; text-decoration: none; }
   .color-swatches { gap: 10px; justify-content: space-between; }
   .color-swatches span { width: 38px; height: 38px; }
   .layer-table-wrap, .message-table-wrap, .activity-table-wrap, .message-reference-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Right-side wind and evacuation data panel. */
+.wind-panel {
+  position: absolute;
+  z-index: 8;
+  top: 20px;
+  right: 20px;
+  width: min(400px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid #c9dce8;
+  border-radius: 18px;
+  color: #17243a;
+  background: #f5f9fcf2;
+  box-shadow: 0 10px 28px #16354a35;
+  backdrop-filter: blur(9px);
+}
+.wind-panel::-webkit-scrollbar { display: none; }
+.wind-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0 15px; }
+.wind-panel-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wind-panel-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 1px solid #d4e1eb; border-radius: 50%; color: #087cab; background: #fff; font-size: 24px; font-weight: 800; }
+.wind-panel h2 { margin: 0; font-size: 18px; line-height: 1.2; }
+.wind-panel-title b { display: block; margin-top: 7px; color: #8b9db3; font-size: 11px; letter-spacing: .04em; }
+.wind-active-month { flex: none; color: #008e79; font-size: 11px; font-weight: 800; text-align: right; }
+.wind-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding-bottom: 15px; }
+.wind-month { min-height: 32px; padding: 5px 4px; border: 1px solid #d2e0e9; border-radius: 9px; color: #52667d; background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.wind-month:hover { border-color: #10a4a0; color: #087f7a; }
+.wind-month.active { border-color: #079f8c; color: #fff; background: #079f8c; font-weight: 800; }
+.wind-card { padding: 16px; border: 1px solid #d4e1e9; border-radius: 16px; color: #203247; background: #fff; box-shadow: 0 3px 10px #2b536d18; }
+.wind-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.wind-card-head h3 { margin: 0; font-size: 15px; letter-spacing: .02em; }
+.wind-card-head span { display: none; }
+.wind-card-head small { font-size: 9px; font-weight: 500; }
+.windrose { display: grid; place-items: center; height: 235px; margin-top: 2px; }
+.windrose svg { width: min(100%, 235px); height: 235px; overflow: visible; }
+.windrose circle { fill: none; stroke: #b8cbd7; stroke-width: 1; }
+.windrose circle:last-of-type { fill: #0a83c1; stroke: #e4f5ff; stroke-width: 1.5; }
+.windrose path:not(.wind-ray) { stroke: #c7d7e0; stroke-dasharray: 2 3; stroke-width: 1; }
+.windrose text { fill: #71869a; font: 11px Arial, sans-serif; text-anchor: middle; }
+.windrose text:nth-of-type(2), .windrose text:nth-of-type(4) { dominant-baseline: middle; }
+.wind-ray { stroke: #fff; stroke-width: 1; stroke-linejoin: round; }
+.wind-ray-red { fill: #f24b4b; }
+.wind-ray-yellow { fill: #ffd429; }
+.wind-ray-blue { fill: #d9f5e9; }
+.wind-legend { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 12px; padding: 8px 0 14px; border-bottom: 1px solid #dbe6ec; color: #5c7185; font-size: 9px; white-space: nowrap; }
+.wind-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.wind-legend i { width: 12px; height: 12px; flex: 0 0 12px; border-radius: 2px; }
+.wind-legend-mint { background: #d9f5e9; }.wind-legend-yellow { background: #ffd429; }.wind-legend-red { background: #f24b4b; }
+.windrose .wind-grid circle { fill: none; stroke: #9fb8c9; stroke-width: 1; }
+.windrose .wind-grid path { fill: none; stroke: #9fb8c9; stroke-width: 1; stroke-dasharray: none; }
+.windrose .wind-sector { stroke: #637785; stroke-width: .8; stroke-linejoin: round; stroke-dasharray: none; }
+.windrose .wind-sector-mint { fill: #b7d2b4; fill-opacity: .68; }
+.windrose .wind-sector-yellow { fill: #ffdf00; fill-opacity: .88; }
+.windrose .wind-sector-red { fill: #f51d18; fill-opacity: .9; }
+.windrose .wind-percentages text { fill: #334957; font-size: 8px; font-weight: 700; text-anchor: middle; }
+.windrose .wind-directions text { fill: #314b5b; font-size: 8px; font-weight: 700; text-anchor: middle; }
+.windrose .wind-directions text:nth-child(2), .windrose .wind-directions text:nth-child(4) { dominant-baseline: middle; }
+.windrose svg .wind-center { fill: #fff; stroke: #637785; stroke-width: 1; }
+.wind-card:has(.windrose) { color: #203247; background: #fff; border-color: #d4e1e9; box-shadow: 0 3px 10px #2b536d18; }
+.wind-card:has(.windrose) .wind-card-head h3 { color: #203247; }
+.wind-card:has(.windrose) .windrose { height: 250px; margin-top: 7px; }
+.wind-card:has(.windrose) .windrose svg { width: min(100%, 250px); height: 250px; border-radius: 50%; background: transparent; }
+.wind-card:has(.windrose) .windrose { height: auto; }
+.wind-card:has(.windrose) .windrose img { display: block; width: 100%; height: auto; }
+.wind-card:has(.windrose) .windrose[data-empty="true"]::after { content: "Data windrose bulan ini belum tersedia"; display: grid; min-height: 250px; place-items: center; color: #71869b; font-size: 13px; text-align: center; }
+.dash .wind-panel .windrose { position: relative; display: grid; width: 100%; height: auto; min-height: 0; margin: 7px 0 0; place-items: center; border: 0; border-radius: 0; background: transparent; aspect-ratio: 1145 / 1030; }
+.dash .wind-panel .windrose::before, .dash .wind-panel .windrose::after { content: none; }
+.dash .wind-panel .windrose img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.dash .wind-panel .windrose[data-empty="true"]::after { content: "Data windrose bulan ini belum tersedia"; display: grid; width: 100%; height: 100%; place-items: center; color: #71869b; background: #f1f6f9; font-size: 13px; text-align: center; }
+.dash .wind-panel .windrose[data-loading="true"]::after { content: "Memuat data windrose..."; display: grid; width: 100%; height: 100%; place-items: center; color: #71869b; background: #f7fafc; font-size: 13px; text-align: center; }
+@media (max-width: 760px) { .dash .wind-panel .windrose { aspect-ratio: 1145 / 1030; } }
+.wind-card:has(.windrose) .windrose .wind-grid circle { stroke: #b5cbd6; stroke-width: 1.15; }
+.wind-card:has(.windrose) .windrose .wind-grid path { stroke: #b5cbd6; stroke-width: 1.15; }
+.wind-card:has(.windrose) .windrose .wind-sector { stroke: #536875; stroke-width: 1; }
+.wind-card:has(.windrose) .windrose .wind-percentages text { fill: #294653; font-size: 10px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 2px; stroke-linejoin: round; }
+.wind-card:has(.windrose) .windrose .wind-directions text { fill: #526b7a; font-size: 9px; font-weight: 700; }
+.wind-card:has(.windrose) .windrose svg .wind-center { fill: #fff; stroke: #536875; }
+.wind-card:has(.windrose) .wind-legend { border-bottom-color: #dbe6ec; color: #5c7185; }
+.wind-card:has(.windrose) .wind-stats div { border-color: #d8e4eb; background: #f1f6f9; }
+.wind-card:has(.windrose) .wind-stats small { color: #7a8da0; }
+.wind-card:has(.windrose) .wind-stats b { color: #203247; }
+.wind-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+.wind-stats div { min-height: 56px; padding: 10px; border: 1px solid #d8e4eb; border-radius: 13px; background: #f1f6f9; }
+.wind-stats small { display: block; color: #7a8da0; font-size: 10px; }
+.wind-stats b { display: block; margin-top: 4px; color: #203247; font-size: 17px; }
+.wind-stats .wind-number { color: #27d4bf; }.wind-stats div:last-child .wind-number { color: #35b9f2; }
+.wind-note { display: none; }
+.windrose-admin-panel { margin: 22px 0; padding: 24px; border: 1px solid #d4e4eb; border-radius: 15px; background: #fff; box-shadow: 0 6px 18px #b2d2d933; }
+.windrose-admin-panel .panel-title { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; }
+.windrose-admin-panel .panel-title h2 { margin: 0; color: #1e2d43; font-size: 20px; }
+.windrose-admin-panel .panel-title p { margin: 5px 0 0; color: #71869b; font-size: 13px; }
+.windrose-admin-panel .upload-title-icon { display: grid; place-items: center; width: 42px; height: 42px; color: #fff; border-radius: 11px; background: #079f7a; font-size: 24px; }
+.windrose-admin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.windrose-admin-grid label { display: block; color: #3c526a; font-size: 12px; font-weight: 700; }
+.windrose-admin-grid input, .windrose-admin-grid select { display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 11px 12px; color: #17263b; border: 1px solid #d5e3eb; border-radius: 8px; outline: 0; background: #fff; font: 13px Arial, sans-serif; }
+.windrose-admin-grid input:focus, .windrose-admin-grid select:focus { border-color: #16b995; box-shadow: 0 0 0 3px #16b9951f; }
+.windrose-current-file { display: inline-block; margin-top: 7px; color: #078f78; font-size: 11px; font-weight: 700; text-decoration: underline; }
+.windrose-admin-actions { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.windrose-admin-actions small { flex: 1; color: #71869b; font-size: 12px; }
+.windrose-history { margin: 22px 0; padding: 24px; border: 1px solid #d4e4eb; border-radius: 15px; background: #fff; box-shadow: 0 6px 18px #b2d2d933; }
+.windrose-history .layers-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.windrose-history .layers-head h2 { margin: 0; color: #1e2d43; font-size: 20px; }
+.windrose-history .layers-head h2 span { display: inline-block; margin-left: 10px; color: #079f7a; font-size: 12px; line-height: 1.35; vertical-align: middle; }
+.windrose-history .layers-head small { color: #71869b; font-size: 12px; }
+.windrose-history-wrap { overflow-x: auto; border: 1px solid #dbe6ed; border-radius: 10px; }
+.windrose-history table { width: 100%; min-width: 930px; border-collapse: collapse; color: #40556c; font-size: 12px; }
+.windrose-history th { padding: 12px 13px; color: #71869b; background: #f1f7fa; font: 700 10px Consolas, monospace; letter-spacing: .04em; text-align: left; white-space: nowrap; }
+.windrose-history td { padding: 13px; border-top: 1px solid #e3edf1; white-space: nowrap; }
+.windrose-history tbody tr:hover { background: #f7fcfb; }
+.windrose-history td strong { color: #17304a; }
+.windrose-history .text-action { padding: 6px 10px; color: #078f78; border: 1px solid #bcebdc; border-radius: 6px; background: #effcf7; font: inherit; cursor: pointer; }
+.windrose-history .text-action:hover { color: #fff; background: #079f7a; }
+@media (max-width: 900px) { .windrose-admin-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .windrose-admin-panel, .windrose-history { padding: 17px; }.windrose-admin-grid { grid-template-columns: 1fr; }.windrose-admin-actions { align-items: stretch; flex-direction: column; gap: 10px; }.windrose-history .layers-head { flex-direction: column; } }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .wind-panel { right: 14px; width: min(350px, 33vw); }
+  .wind-panel h2 { font-size: 15px; }
+}
+
+@media (max-width: 760px) {
+  .wind-panel { display: none; }
+  .dash .wind-panel.mobile-panel-open { display: block; position: absolute; z-index: 12; inset: 10px 10px auto; width: auto; max-height: calc(100vh - 94px); overflow-y: auto; margin: 0; }
+  .wind-panel .windrose { height: 205px; }.wind-panel .windrose svg { height: 205px; }
+  .wind-panel .wind-card { padding: 13px; }
+}
+
+@media (min-width: 761px) {
+  .dash .maplibregl-ctrl-top-right { right: 440px !important; }
+}
+
+@media (max-width: 760px) {
+  .dash .maplibregl-ctrl-top-right { right: 66px !important; }
 }
 
 /* Mobile hamburger menu styled as a single rounded green navigation panel. */
@@ -2646,7 +2815,9 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 
 @media (max-width: 760px) {
   /* Keep the right side clear for MapLibre zoom and compass controls. */
-  .dash .maplibregl-ctrl-top-right { top: 10px; right: 6px; }
+  .mobile-map-tools { right: auto !important; left: 10px !important; }
+  .mobile-map-tool svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dash .maplibregl-ctrl-top-right { z-index: 30 !important; top: 10px !important; right: 5px !important; }
   .dash .maplibregl-ctrl-top-right .map-compass { right: 48px; }
 
   /* The basemap panel opens beside the third left toolbar button. */
@@ -2697,7 +2868,9 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
   .dash > .location-panel { top: calc(31vh + 20px) !important; bottom: auto !important; height: 44vh !important; max-height: 44vh !important; overflow-y: auto !important; }
   .dash > .basemap-card { top: calc(31vh + 44vh + 32px) !important; bottom: auto !important; width: 270px !important; }
   .mobile-map-tools { display: none !important; }
-  .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+  .dash .maplibregl-ctrl-top-right { z-index: 30 !important; top: 10px !important; right: 370px !important; }
+  .dash .maplibregl-ctrl-top-right .map-compass { z-index: 31 !important; right: 48px !important; }
+  .dash .wind-panel { z-index: 12 !important; }
 }
 
 @media (min-width: 681px) and (max-width: 1100px) {

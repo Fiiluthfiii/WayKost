@@ -1,4 +1,5 @@
 import AdminClient from "@/components/AdminClient";
+import WindroseAdminPanel from "@/components/WindroseAdminPanel";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
 import { kindsOf, type LegendItem } from "@/lib/types";
@@ -39,6 +40,9 @@ export default async function AdminPage() {
     depthMax: depthRangeOf(geojson).max,
   }));
   return (
-    <AdminClient datasets={datasets} superAdmin={user?.role === "SUPER_ADMIN"} user={user!} />
+    <>
+      <AdminClient datasets={datasets} superAdmin={user?.role === "SUPER_ADMIN"} user={user!} />
+      <WindroseAdminPanel />
+    </>
   );
 }

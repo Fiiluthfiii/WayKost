@@ -19,6 +19,7 @@ if (typeof window !== "undefined") {
     tools.className = "mobile-map-tools";
     tools.setAttribute("aria-label", "Kontrol dashboard peta");
     const options = [
+      ["wind", "wind", "Data angin"],
       ["layers", "≋", "Manajemen layer"],
       ["locations", "⌖", "Daftar lokasi"],
       ["basemap", "▧", "Basemap"],
@@ -29,11 +30,17 @@ if (typeof window !== "undefined") {
       button.className = "mobile-map-tool";
       button.title = label;
       button.setAttribute("aria-label", label);
-      button.textContent = icon;
+      button.innerHTML = panel === "wind"
+        ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11c2.2 0 2.2-3 0-3-1 0-1.7.5-2.2 1.2M3 12h16c2.2 0 2.2-3 0-3-.9 0-1.6.4-2.1 1M3 16h11c2.2 0 2.2 3 0 3-1 0-1.7-.5-2.2-1.2"/></svg>`
+        : panel === "layers"
+          ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>`
+          : panel === "locations"
+            ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>`
+            : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg>`;
       button.addEventListener("click", () => {
-        const target = dashboard.querySelector<HTMLElement>(panel === "layers" ? ".sidebar" : `.${panel === "locations" ? "location-panel" : "basemap-card"}`);
+        const target = dashboard.querySelector<HTMLElement>(panel === "layers" ? ".sidebar" : panel === "wind" ? ".wind-panel" : `.${panel === "locations" ? "location-panel" : "basemap-card"}`);
         const wasOpen = target?.classList.contains("mobile-panel-open");
-        dashboard.querySelectorAll<HTMLElement>(".sidebar, .location-panel, .basemap-card").forEach((item) => item.classList.remove("mobile-panel-open"));
+        dashboard.querySelectorAll<HTMLElement>(".sidebar, .location-panel, .basemap-card, .wind-panel").forEach((item) => item.classList.remove("mobile-panel-open"));
         tools.querySelectorAll("button").forEach((item) => item.classList.remove("selected"));
         if (target && !wasOpen) { target.classList.add("mobile-panel-open"); button.classList.add("selected"); }
       });
@@ -41,7 +48,73 @@ if (typeof window !== "undefined") {
     });
     dashboard.appendChild(tools);
   };
+  const installWindPanel = () => {
+    const dashboard = document.querySelector<HTMLElement>(".dash");
+    if (!dashboard) return;
+    const existingPanel = dashboard.querySelector<HTMLElement>(".wind-panel");
+    if (existingPanel) return;
+    const panel = document.createElement("aside");
+    panel.className = "wind-panel";
+    panel.setAttribute("aria-label", "Data angin dan arah evakuasi");
+      panel.innerHTML = `<div class="wind-panel-head"><div class="wind-panel-title"><span class="wind-panel-icon">≋</span><div><h2>Data Angin &amp; Arah Evakuasi</h2><b>DATA ANGIN PER BULAN</b></div></div><span class="wind-active-month">Bulan Aktif: Januari</span></div><div class="wind-months">${["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"].map((month, index) => `<button type="button" class="wind-month${index === 0 ? " active" : ""}" data-month="${month}">${month}</button>`).join("")}</div><section class="wind-card"><div class="wind-card-head"><h3>WINDROSE – JANUARI</h3><span>BMKG<br/><small>Stamar</small></span></div><div class="windrose"><svg viewBox="0 0 260 260" role="img" aria-label="Windrose Januari"><g class="wind-grid"><circle cx="130" cy="130" r="22"/><circle cx="130" cy="130" r="44"/><circle cx="130" cy="130" r="66"/><circle cx="130" cy="130" r="88"/><circle cx="130" cy="130" r="110"/><path d="M130 20v220M20 130h220M52 52l156 156M208 52 52 208"/></g><g class="wind-sectors"><path class="wind-sector wind-sector-mint" d="M130 130 96 64 A76 76 0 0 1 114 57 Z"/><path class="wind-sector wind-sector-yellow" d="M96 64 A76 76 0 0 1 114 57 L112 72 A60 60 0 0 0 99 77 Z"/><path class="wind-sector wind-sector-red" d="M96 64 A76 76 0 0 1 114 57 L113 61 A72 72 0 0 0 98 67 Z"/><path class="wind-sector wind-sector-mint" d="M130 130 174 36 A104 104 0 0 1 203 61 Z"/><path class="wind-sector wind-sector-yellow" d="M174 36 A104 104 0 0 1 203 61 L161 91 A52 52 0 0 0 152 83 Z"/><path class="wind-sector wind-sector-red" d="M174 36 A104 104 0 0 1 203 61 L198 64 A98 98 0 0 0 176 42 Z"/><path class="wind-sector wind-sector-mint" d="M32 91 A104 104 0 0 0 32 169 L130 130 Z"/><path class="wind-sector wind-sector-yellow" d="M32 91 A104 104 0 0 0 32 169 L70 155 A65 65 0 0 1 70 105 Z"/><path class="wind-sector wind-sector-red" d="M32 91 A104 104 0 0 0 32 169 L38 167 A99 99 0 0 1 38 93 Z"/><path class="wind-sector wind-sector-mint" d="M130 130 233 118 A104 104 0 0 1 233 145 Z"/><path class="wind-sector wind-sector-yellow" d="M233 118 A104 104 0 0 1 233 145 L182 138 A52 52 0 0 0 182 122 Z"/><path class="wind-sector wind-sector-mint" d="M130 130 84 216 A104 104 0 0 1 76 207 Z"/></g><g class="wind-percentages"><text x="202" y="53">29,7%</text><text x="189" y="76">23,8%</text><text x="173" y="99">17,8%</text><text x="157" y="119">11,9%</text><text x="153" y="141">5,94%</text></g><g class="wind-directions"><text x="130" y="13">NORTH</text><text x="248" y="134">EAST</text><text x="130" y="252">SOUTH</text><text x="12" y="134">WEST</text></g><circle class="wind-center" cx="130" cy="130" r="5"/></svg></div><div class="wind-legend"><span><i class="wind-legend-mint"></i>0,5–2,1</span><span><i class="wind-legend-yellow"></i>2,1–3,6</span><span><i class="wind-legend-red"></i>3,6–5,7 m/s</span></div><div class="wind-stats"><div><small>Arah dominan (asal)</small><b>Barat</b></div><div><small>Frekuensi dominan</small><b class="wind-number">29,5%</b></div><div><small>Calm (&lt;0,5 m/s)</small><b>12,1%</b></div><div><small>Musim</small><b class="wind-number">Barat</b></div></div><p class="wind-note">*Data divalidasi dari pos pengamatan maritim Teluk Lampung. Digunakan untuk pemodelan arah hempasan gelombang tsunami pesisir Desa Batu Menyan.</p></section>`;
+    const windrose = panel.querySelector<HTMLElement>(".windrose");
+    if (windrose) {
+      windrose.innerHTML = `<img src="" alt="Windrose Januari" style="display:none" />`;
+      windrose.dataset.loading = "true";
+    }
+    const windStats = panel.querySelector(".wind-stats");
+    if (windStats) {
+      windStats.querySelectorAll<HTMLElement>("div b").forEach((value) => { value.textContent = "—"; });
+      [
+        ["Tinggi Gelombang", "—"],
+        ["Periode", "—"],
+      ].forEach(([label, value]) => {
+        const item = document.createElement("div");
+        item.innerHTML = `<small>${label}</small><b>${value}</b>`;
+        windStats.appendChild(item);
+      });
+    }
+    const loadWindrose = async (monthIndex: number) => {
+      const image = panel.querySelector<HTMLImageElement>(".windrose img");
+      const statValues = panel.querySelectorAll<HTMLElement>(".wind-stats > div b");
+      try {
+        const response = await fetch(`/api/windrose?month=${monthIndex}`, { cache: "no-store" });
+        if (!response.ok) {
+          if (image) { image.removeAttribute("src"); image.style.display = "none"; }
+          if (windrose) windrose.dataset.empty = "true";
+          if (windrose) delete windrose.dataset.loading;
+          statValues.forEach((value) => { value.textContent = "—"; });
+          return;
+        }
+        const data = await response.json() as { svgUrl: string; dominantDirection: string; dominantFrequency: string; calm: string; season: string; waveHeight: string; period: string };
+        if (image) { image.src = `${data.svgUrl}&v=${Date.now()}`; image.alt = `Windrose ${months[monthIndex - 1]}`; image.style.display = "block"; }
+        if (windrose) delete windrose.dataset.empty;
+        if (windrose) delete windrose.dataset.loading;
+        const values = [data.dominantDirection, data.dominantFrequency, data.calm, data.season, data.waveHeight, data.period];
+        statValues.forEach((value, index) => { value.textContent = values[index] ?? "—"; });
+      } catch {
+        if (image) { image.removeAttribute("src"); image.style.display = "none"; }
+        if (windrose) windrose.dataset.empty = "true";
+        if (windrose) delete windrose.dataset.loading;
+        statValues.forEach((value) => { value.textContent = "—"; });
+      }
+    };
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    void loadWindrose(1);
+    panel.querySelectorAll<HTMLButtonElement>(".wind-month").forEach((button, index) => button.addEventListener("click", () => {
+      panel.querySelectorAll(".wind-month").forEach((item) => item.classList.remove("active"));
+      button.classList.add("active");
+      const month = button.dataset.month ?? "Jan";
+      panel.querySelector(".wind-active-month")!.textContent = `Bulan Aktif: ${month}`;
+      panel.querySelector(".wind-card-head h3")!.textContent = `WINDROSE – ${month.toUpperCase()}`;
+      void loadWindrose(index + 1);
+    }));
+    dashboard.appendChild(panel);
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installMobileMapTools);
   else installMobileMapTools();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installWindPanel);
+  else installWindPanel();
   new MutationObserver(installMobileMapTools).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(installWindPanel).observe(document.documentElement, { childList: true, subtree: true });
 }
