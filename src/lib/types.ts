@@ -23,6 +23,7 @@ export type DatasetMeta = {
   featureCount: number;
   bbox: [number, number, number, number] | null;
   legend: LegendItem[];
+  photos?: string[];
   depthStats?: { min: number; max: number; contours: number; values: number[] } | null;
 };
 

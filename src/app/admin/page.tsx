@@ -27,11 +27,13 @@ export default async function AdminPage() {
     select: {
       id: true, name: true, category: true, description: true, featureCount: true,
       isActive: true, createdAt: true, legend: true, geojson: true,
+      photos: { select: { id: true, originalName: true, size: true, contentType: true, createdAt: true }, orderBy: { sortOrder: "asc" } },
     },
   });
-  const datasets = rows.map(({ legend, geojson, createdAt, ...r }) => ({
+  const datasets = rows.map(({ legend, geojson, photos, createdAt, ...r }) => ({
     ...r,
     createdAt: createdAt.toISOString(),
+    photos: photos.map((photo) => ({ ...photo, createdAt: photo.createdAt.toISOString() })),
     kinds: kindsOf(legend as unknown as LegendItem[] | null),
     depthMin: depthRangeOf(geojson).min,
     depthMax: depthRangeOf(geojson).max,

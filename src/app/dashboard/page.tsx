@@ -22,6 +22,7 @@ export default async function DashboardPage() {
     select: {
       id: true, name: true, category: true, description: true,
       featureCount: true, bbox: true, legend: true, geojson: true,
+      photos: { select: { id: true }, orderBy: { sortOrder: "asc" } },
     },
   });
 
@@ -31,6 +32,7 @@ export default async function DashboardPage() {
     bbox: (r.bbox as DatasetMeta["bbox"]) ?? null,
     legend: (r.legend as DatasetMeta["legend"]) ?? [],
     depthStats: depthStatsOf(r.geojson),
+    photos: r.photos.map((photo) => `/api/datasets/${r.id}/photos/${photo.id}`),
   }));
 
   return (

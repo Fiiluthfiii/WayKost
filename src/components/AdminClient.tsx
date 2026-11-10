@@ -7,7 +7,7 @@ import { KIND_LABEL, type GeomKind } from "@/lib/types";
 import { DEFAULT_CATEGORIES } from "@/lib/category";
 import AdminShell from "@/components/AdminShell";
 
-type Row = { id: string; name: string; category: string; description: string | null; featureCount: number; isActive: boolean; createdAt: string; kinds: GeomKind[]; depthMin: number | null; depthMax: number | null };
+type Row = { id: string; name: string; category: string; description: string | null; featureCount: number; isActive: boolean; createdAt: string; kinds: GeomKind[]; depthMin: number | null; depthMax: number | null; photos: { id: string; originalName: string; size: number; contentType: string; createdAt: string }[] };
 
 function Icon({ name, size = 22 }: { name: string; size?: number }) {
   const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -32,9 +32,16 @@ function CategoryPicker({ category, setCategory }: { category: string; setCatego
   return <div className="category-quick-choice category-in-form"><label htmlFor="default-category">Ikon Kategori <i>*</i></label><select id="default-category" value={isDefault ? category : "CUSTOM"} onChange={(e) => { const next = e.target.value === "CUSTOM" ? "" : e.target.value; setCategory(next); const input = document.querySelector<HTMLInputElement>('input[name="category"]'); if (input) input.value = next; }}><option value="CUSTOM">Custom / ketik kategori</option>{DEFAULT_CATEGORIES.map((item) => <option key={item} value={item}>{item}</option>)}</select><span>{isDefault ? `Ikon otomatis: ${category}` : "Custom menggunakan pin standar"}</span></div>;
 }
 
+function EditLayerModal({ row, close, saved }: { row: Row; close: () => void; saved: (message: string) => void }) {
+  const [name, setName] = useState(row.name); const [description, setDescription] = useState(row.description ?? ""); const [files, setFiles] = useState<FileList | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
+  async function submit(e: React.FormEvent) { e.preventDefault(); setBusy(true); setError(""); try { const update = await fetch(`/api/admin/datasets/${row.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, description }) }); const updateJson = await update.json().catch(() => ({})); if (!update.ok) throw new Error(updateJson.error || "Data layer gagal diperbarui."); if (files?.length) { const form = new FormData(); Array.from(files).forEach((file) => form.append("photos", file)); const upload = await fetch(`/api/admin/datasets/${row.id}/photos`, { method: "POST", body: form }); const uploadJson = await upload.json().catch(() => ({})); if (!upload.ok) throw new Error(uploadJson.error || "Foto gagal diunggah."); } saved("Layer dan galeri foto berhasil diperbarui."); close(); } catch (err) { setError(err instanceof Error ? err.message : "Gagal menyimpan perubahan."); } finally { setBusy(false); } }
+  async function removePhoto(photoId: string) { if (!confirm("Hapus foto ini dari galeri?")) return; setBusy(true); try { const res = await fetch(`/api/admin/datasets/${row.id}/photos`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photoId }) }); const json = await res.json().catch(() => ({})); if (!res.ok) throw new Error(json.error || "Foto gagal dihapus."); saved("Foto berhasil dihapus."); close(); } catch (err) { setError(err instanceof Error ? err.message : "Foto gagal dihapus."); } finally { setBusy(false); } }
+  return <div className="edit-layer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}><form className="edit-layer-modal" onSubmit={submit}><button type="button" className="edit-layer-close" onClick={close}>×</button><span className="eyebrow">EDIT LAYER & GALERI</span><h2>{row.name}</h2><label>Nama Layer<input value={name} onChange={(e) => setName(e.target.value)} required /></label><label>Deskripsi<textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={250} rows={3} /></label><label>Tambah Foto Galeri <small>JPG, PNG, WebP · maksimal 12 foto · 10 MB per foto</small><input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => setFiles(e.target.files)} /></label><div className="edit-layer-photo-list">{row.photos.length ? row.photos.map((photo) => <div key={photo.id}><span>{photo.originalName}</span><button type="button" onClick={() => removePhoto(photo.id)}>Hapus</button></div>) : <small>Belum ada foto tersimpan.</small>}</div>{error && <p className="inline-error">{error}</p>}<div className="edit-layer-actions"><button type="button" className="text-action" onClick={close}>Batal</button><button className="save-btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Perubahan"}</button></div></form></div>;
+}
+
 export default function AdminClient({ datasets, superAdmin = false, user }: { datasets: Row[]; superAdmin?: boolean; user: { name: string; email: string; role: "ADMIN" | "SUPER_ADMIN" } }) {
   const router = useRouter(); const fileRef = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false); const [query, setQuery] = useState(""); const [color, setColor] = useState("#0ea5e9"); const [category, setCategory] = useState("BATIMETRI & KEDALAMAN LAUT"); const [iconHost, setIconHost] = useState<HTMLElement | null>(null);
+  const [busy, setBusy] = useState(false); const [query, setQuery] = useState(""); const [color, setColor] = useState("#0ea5e9"); const [category, setCategory] = useState("BATIMETRI & KEDALAMAN LAUT"); const [iconHost, setIconHost] = useState<HTMLElement | null>(null); const [editing, setEditing] = useState<Row | null>(null);
   const [msg, setMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null); const [kindFilter, setKindFilter] = useState<"all" | GeomKind>("all");
   const templateColors = ["#16a9e2", "#f43f5e", "#11b3ca", "#12b981", "#f59e0b"];
   const filtered = useMemo(() => datasets.filter((d) => `${d.name} ${d.category}`.toLowerCase().includes(query.toLowerCase()) && (kindFilter === "all" || d.kinds.includes(kindFilter))), [datasets, query, kindFilter]);
@@ -57,6 +64,10 @@ export default function AdminClient({ datasets, superAdmin = false, user }: { da
     const initialTitle = title.textContent ?? "Tarik & lepas berkas GeoJSON ke sini, atau telusuri file";
     const updateTitle = () => {
       const file = input.files?.[0];
+      const nameInput = input.closest("form")?.querySelector<HTMLInputElement>('input[name="name"]');
+      if (file && nameInput && !nameInput.value.trim()) {
+        nameInput.value = file.name.replace(/\.(geojson|json)$/i, "");
+      }
       title.textContent = file ? `File dipilih: ${file.name}` : initialTitle;
     };
     input.addEventListener("change", updateTitle);
@@ -67,11 +78,22 @@ export default function AdminClient({ datasets, superAdmin = false, user }: { da
     dashboardLink?.setAttribute("target", "_blank");
     dashboardLink?.setAttribute("rel", "noopener noreferrer");
   }, []);
+  useEffect(() => {
+    const actionRows = Array.from(document.querySelectorAll<HTMLElement>(".row-actions"));
+    actionRows.forEach((actions, index) => {
+      if (actions.querySelector(".edit-action")) return;
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "edit-action"; button.textContent = "✎  Edit";
+      button.addEventListener("click", () => setEditing(filtered[index] ?? null)); actions.prepend(button);
+    });
+    return () => document.querySelectorAll(".edit-action").forEach((button) => button.remove());
+  }, [filtered]);
   async function upload(e: React.FormEvent<HTMLFormElement>) { e.preventDefault(); const formEl = e.currentTarget; setBusy(true); setMsg(null); try { const res = await fetch("/api/admin/datasets", { method: "POST", body: new FormData(formEl) }); const json = await res.json().catch(() => ({})); if (!res.ok) throw new Error(json.error ?? "Upload gagal."); setMsg({ type: "ok", text: `Berhasil: ${json.featureCount} fitur tersimpan (CRS asal ${json.sourceCrs}).` }); formEl.reset(); setCategory("BATIMETRI & KEDALAMAN LAUT"); setColor("#0ea5e9"); router.refresh(); } catch (err) { setMsg({ type: "err", text: err instanceof Error ? err.message : "Upload gagal." }); } finally { setBusy(false); } }
   async function toggle(d: Row) { await fetch(`/api/admin/datasets/${d.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ isActive: !d.isActive }) }); router.refresh(); }
   async function remove(d: Row) { if (!confirm(`Hapus layer "${d.name}"? Tindakan ini tidak bisa dibatalkan.`)) return; await fetch(`/api/admin/datasets/${d.id}`, { method: "DELETE" }); router.refresh(); }
   async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/admin/login"); router.refresh(); }
-  return <AdminShell active="layers" superAdmin={superAdmin} user={user}><div className="admin-content">{iconHost && createPortal(<CategoryPicker category={category} setCategory={setCategory}/>, iconHost)}
+  function notify(text: string) { setMsg({ type: "ok", text }); router.refresh(); }
+  return <AdminShell active="layers" superAdmin={superAdmin} user={user}><div className="admin-content">{iconHost && createPortal(<CategoryPicker category={category} setCategory={setCategory}/>, iconHost)}{editing && <EditLayerModal row={editing} close={() => setEditing(null)} saved={notify} />}
     
     <main className="admin-main"><div className="admin-topbar"><span className="topbar-mark">◈</span><strong>Pusat Kendali Geospasial Wilayah Pesisir & Kemaritiman</strong></div><div className="admin-intro"><div className="eyebrow"><span>▱</span> SPATIAL REPOSITORY <b>/ DESA BATU MENYAN</b></div><h1>Kelola Data Peta</h1><p>Repositori layer geospasial terpadu. Unggah format GeoJSON, automasi reproyeksi WGS84, konfigurasi simbol peta tematik, serta kontrol visibilitas publik.</p><button type="button" className="refresh-data" onClick={() => router.refresh()}>↻ <span>Refresh<br />Data</span></button></div>
       <div className="admin-stats"><div className="stat-card"><div><span className="stat-kicker">TOTAL LAYER AKTIF</span><strong>{activeCount}</strong> <b>Layer</b></div><span className="stat-icon cyan"><Icon name="layers" /></span></div><div className="stat-card"><div><span className="stat-kicker">TOTAL VEKTOR FITUR</span><strong>{featureCount}</strong> <b>Fitur</b></div><span className="stat-icon blue"><Icon name="file" /></span></div><div className="stat-card"><div><span className="stat-kicker">RENTANG KEDALAMAN</span><strong>{Math.max(...datasets.map((d) => d.depthMax ?? 0), 0).toFixed(1)}</strong> <b>m (LAT)</b></div><span className="stat-icon teal"><Icon name="layers" /></span></div><div className="stat-card"><div><span className="stat-kicker">STATUS VISIBILITAS</span><strong>{datasets.length ? Math.round((activeCount / datasets.length) * 100) : 0}%</strong> <em>Publik</em></div><span className="stat-icon green"><Icon name="eye" /></span></div></div>

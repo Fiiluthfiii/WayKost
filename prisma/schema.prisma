@@ -44,10 +44,25 @@ model Dataset {
   isActive     Boolean  @default(true) // true = tampil untuk warga
   uploadedById String?
   uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  photos       DatasetPhoto[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([isActive])
+}
+
+model DatasetPhoto {
+  id           String   @id @default(cuid())
+  datasetId    String
+  dataset      Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  objectKey    String   @unique
+  originalName String
+  contentType  String
+  size         Int
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  @@index([datasetId, sortOrder])
 }
 
 model Message {

@@ -122,6 +122,7 @@ function drawCategoryIcon(key: CategoryIconKey, color: string): ImageData | null
   }
   if (key === "island") { ctx.moveTo(-15, 8); ctx.quadraticCurveTo(-4, -4, 3, 4); ctx.quadraticCurveTo(10, -5, 16, 8); ctx.closePath(); ctx.moveTo(-7, 4); ctx.lineTo(-2, -10); ctx.lineTo(3, 4); }
   if (key === "village-office") { ctx.moveTo(-14, -1); ctx.lineTo(0, -13); ctx.lineTo(14, -1); ctx.moveTo(-10, -2); ctx.lineTo(-10, 12); ctx.lineTo(10, 12); ctx.lineTo(10, -2); ctx.moveTo(-3, 12); ctx.lineTo(-3, 3); ctx.lineTo(3, 3); ctx.lineTo(3, 12); }
+  if (key === "waterfall") { ctx.moveTo(-12, -12); ctx.lineTo(-12, -3); ctx.bezierCurveTo(-12, 2, -8, 3, -8, 8); ctx.bezierCurveTo(-8, 13, -4, 14, -4, 17); ctx.moveTo(0, -12); ctx.lineTo(0, -2); ctx.bezierCurveTo(0, 3, 4, 4, 4, 9); ctx.bezierCurveTo(4, 14, 8, 15, 8, 17); ctx.moveTo(-16, 17); ctx.quadraticCurveTo(0, 10, 16, 17); }
   ctx.stroke(); ctx.restore(); return ctx.getImageData(0, 0, 72, 88);
 }
 
@@ -184,6 +185,18 @@ function formatLength(m: number) {
 
 function humanKey(k: string) {
   return k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function photoUrls(props: Record<string, any>, stored: string[] = []) {
+  const raw = props.gallery ?? props.galeri ?? props.photos ?? props.images ?? props.foto_urls ?? props.image_urls;
+  const values = Array.isArray(raw)
+    ? raw.map(String).filter(Boolean)
+    : typeof raw === "string"
+      ? (() => { try { const parsed = JSON.parse(raw); return Array.isArray(parsed) ? parsed.map(String).filter(Boolean) : raw.split(/[|,]/).map((x: string) => x.trim()).filter(Boolean); } catch { return raw.split(/[|,]/).map((x: string) => x.trim()).filter(Boolean); } })()
+      : [];
+  const single = [props.foto, props.photo, props.image, props.image_url, props.foto_url].find((value) => value);
+  if (single && !values.includes(String(single))) values.unshift(String(single));
+  return [...stored, ...values.filter((value) => !stored.includes(value))];
 }
 
 function geometryIcon(type: string) {
@@ -262,7 +275,8 @@ function popupContent(
     const type = propText("jenis", "type", "kategori");
     const address = propText("alamat", "address", "lokasi", "location");
     const plusCode = propText("plus_code", "pluscode", "plus code");
-    const photo = propText("foto", "photo", "image", "image_url", "foto_url");
+    const gallery = photoUrls(props, d.photos);
+    const photo = "";
     root.className = "popup pier-popup";
     const header = document.createElement("div"); header.className = "pier-popup-header";
     const badge = document.createElement("span"); badge.className = "pier-popup-badge"; badge.textContent = "⚓  DERMAGA";
@@ -270,21 +284,51 @@ function popupContent(
     const sub = document.createElement("div"); sub.className = "pier-popup-subtitle"; sub.textContent = subtitle || type || d.category;
     header.append(badge, heading); if (subtitle) header.appendChild(sub); root.appendChild(header);
 
+    const tabs = document.createElement("div"); tabs.className = "pier-popup-tabs";
+    const detailTab = document.createElement("button"); detailTab.className = "active"; detailTab.textContent = "◉  Detail Informasi";
+    const galleryTab = document.createElement("button"); galleryTab.textContent = `▧  Galeri Foto${gallery.length ? `  ${gallery.length}` : ""}`;
+    tabs.append(detailTab, galleryTab); root.appendChild(tabs);
+    const detailView = document.createElement("div"); detailView.className = "pier-popup-view active";
+
     const strip = document.createElement("div"); strip.className = "pier-popup-strip";
     for (const [label, value] of [["Status", status], ["Kedalaman", depth], ["Jenis", type]]) {
       if (!value) continue;
       const item = document.createElement("span"); const itemLabel = document.createElement("b"); itemLabel.textContent = `${label} `; item.append(itemLabel, document.createTextNode(value)); strip.appendChild(item);
     }
-    if (strip.childElementCount) root.appendChild(strip);
+    if (strip.childElementCount) detailView.appendChild(strip);
     const details = document.createElement("div"); details.className = "pier-popup-details";
     const addDetail = (label: string, value: string) => { if (!value) return; const row = document.createElement("div"); row.className = "pier-popup-detail"; const key = document.createElement("span"); key.textContent = label; const content = document.createElement("b"); content.textContent = value; row.append(key, content); details.appendChild(row); };
     addDetail("Nama", title); addDetail("Alamat", address); addDetail("Plus Code", plusCode); addDetail("Koordinat", `${at[1].toFixed(5)}, ${at[0].toFixed(5)}`);
-    root.appendChild(details);
+    detailView.appendChild(details);
+    const galleryView = document.createElement("div"); galleryView.className = "pier-popup-view pier-popup-gallery-view";
+    if (gallery.length) {
+      const galleryHero = document.createElement("div"); galleryHero.className = "pier-popup-gallery-hero";
+      const heroImage = document.createElement("img"); heroImage.alt = `Foto ${title}`;
+      const caption = document.createElement("b"); caption.className = "pier-popup-gallery-caption";
+      const thumbs = document.createElement("div"); thumbs.className = "pier-popup-gallery-thumbs";
+      let currentPhoto = 0;
+      const renderPhoto = () => { heroImage.src = gallery[currentPhoto]; caption.textContent = `${title} · Foto ${currentPhoto + 1} dari ${gallery.length}`; thumbs.querySelectorAll("button").forEach((button, index) => button.classList.toggle("active", index === currentPhoto)); };
+      if (gallery.length > 1) {
+        const previous = document.createElement("button"); previous.className = "pier-popup-gallery-arrow previous"; previous.textContent = "‹"; previous.addEventListener("click", () => { currentPhoto = (currentPhoto - 1 + gallery.length) % gallery.length; renderPhoto(); });
+        const next = document.createElement("button"); next.className = "pier-popup-gallery-arrow next"; next.textContent = "›"; next.addEventListener("click", () => { currentPhoto = (currentPhoto + 1) % gallery.length; renderPhoto(); });
+        galleryHero.append(previous, next);
+      }
+      galleryHero.append(heroImage, caption); galleryView.appendChild(galleryHero);
+      const photoLabel = document.createElement("small"); photoLabel.className = "pier-popup-gallery-label"; photoLabel.textContent = "PILIH FOTO DERMAGA"; galleryView.appendChild(photoLabel);
+      gallery.forEach((url, index) => { const button = document.createElement("button"); const image = document.createElement("img"); image.src = url; image.alt = `Foto ${index + 1} ${title}`; button.appendChild(image); button.addEventListener("click", () => { currentPhoto = index; renderPhoto(); }); thumbs.appendChild(button); });
+      galleryView.appendChild(thumbs); renderPhoto();
+    } else {
+      const empty = document.createElement("div"); empty.className = "pier-popup-gallery-empty"; empty.textContent = "Foto dermaga belum ditambahkan oleh admin."; galleryView.appendChild(empty);
+    }
     const actions = document.createElement("div"); actions.className = "pier-popup-actions";
     const route = document.createElement("button"); route.className = "pier-popup-route"; route.textContent = "➤  Menuju Lokasi"; route.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
     actions.appendChild(route);
     if (photo) { const photoButton = document.createElement("a"); photoButton.className = "pier-popup-photo"; photoButton.href = photo; photoButton.target = "_blank"; photoButton.rel = "noreferrer"; photoButton.textContent = "▧  Lihat Foto"; actions.appendChild(photoButton); }
-    root.appendChild(actions); return root;
+    const back = document.createElement("button"); back.className = "pier-popup-photo"; back.textContent = "‹  Kembali ke Detail"; back.addEventListener("click", () => detailTab.click());
+    actions.appendChild(back); root.append(detailView, galleryView, actions);
+    const showView = (view: "detail" | "gallery") => { const isGallery = view === "gallery"; detailTab.classList.toggle("active", !isGallery); galleryTab.classList.toggle("active", isGallery); detailView.classList.toggle("active", !isGallery); galleryView.classList.toggle("active", isGallery); back.style.display = isGallery ? "inline-flex" : "none"; };
+    detailTab.addEventListener("click", () => showView("detail")); galleryTab.addEventListener("click", () => showView("gallery")); showView("detail");
+    return root;
   }
 
   const isVillageOffice = /kantor desa|balai desa/i.test(`${d.name} ${d.category} ${propText("jenis", "type", "kategori")}`);
@@ -296,24 +340,41 @@ function popupContent(
     const website = propText("website", "web", "url", "situs");
     const category = propText("kategori", "jenis", "type") || d.category;
     const plusCode = propText("plus_code", "pluscode", "plus code");
+    const gallery = photoUrls(props, d.photos);
     root.className = "popup village-popup";
     const header = document.createElement("div"); header.className = "village-popup-header";
     const badge = document.createElement("span"); badge.className = "village-popup-badge"; badge.textContent = "KANTOR DESA";
     const titleNode = document.createElement("strong"); titleNode.className = "village-popup-title"; titleNode.textContent = title;
     const sub = document.createElement("div"); sub.className = "village-popup-subtitle"; sub.textContent = subtitle || category;
     header.append(badge, titleNode, sub); root.appendChild(header);
+    const tabs = document.createElement("div"); tabs.className = "pier-popup-tabs village-popup-tabs";
+    const detailTab = document.createElement("button"); detailTab.className = "active"; detailTab.textContent = "◉  Detail Informasi";
+    const galleryTab = document.createElement("button"); galleryTab.textContent = `▧  Galeri Foto${gallery.length ? `  ${gallery.length}` : ""}`;
+    tabs.append(detailTab, galleryTab); root.appendChild(tabs);
+    const detailView = document.createElement("div"); detailView.className = "village-popup-view active";
     const details = document.createElement("div"); details.className = "village-popup-details";
     const addDetail = (label: string, value: string, link = false) => { if (!value) return; const row = document.createElement("div"); row.className = "village-popup-detail"; const key = document.createElement("span"); key.textContent = label; const content = link ? document.createElement("a") : document.createElement("b"); content.textContent = value; if (link) { (content as HTMLAnchorElement).href = value.startsWith("http") ? value : `https://${value}`; (content as HTMLAnchorElement).target = "_blank"; (content as HTMLAnchorElement).rel = "noreferrer"; } row.append(key, content); details.appendChild(row); };
     addDetail("Nama", title); addDetail("Alamat", address); addDetail("Telepon", phone); addDetail("Website", website, true); addDetail("Kategori", category); addDetail("Plus Code", plusCode); addDetail("Koordinat", `${at[1].toFixed(5)}, ${at[0].toFixed(5)}`);
-    root.appendChild(details);
+    detailView.appendChild(details);
+    const galleryView = document.createElement("div"); galleryView.className = "pier-popup-view pier-popup-gallery-view village-gallery-view";
+    if (gallery.length) {
+      const hero = document.createElement("div"); hero.className = "pier-popup-gallery-hero"; const image = document.createElement("img"); image.alt = `Foto ${title}`; const caption = document.createElement("b"); caption.className = "pier-popup-gallery-caption"; const thumbs = document.createElement("div"); thumbs.className = "pier-popup-gallery-thumbs"; let current = 0;
+      const render = () => { image.src = gallery[current]; caption.textContent = `${title} · Foto ${current + 1} dari ${gallery.length}`; thumbs.querySelectorAll("button").forEach((button, index) => button.classList.toggle("active", index === current)); };
+      if (gallery.length > 1) { const prev = document.createElement("button"); prev.className = "pier-popup-gallery-arrow previous"; prev.textContent = "‹"; prev.addEventListener("click", () => { current = (current - 1 + gallery.length) % gallery.length; render(); }); const next = document.createElement("button"); next.className = "pier-popup-gallery-arrow next"; next.textContent = "›"; next.addEventListener("click", () => { current = (current + 1) % gallery.length; render(); }); hero.append(prev, next); }
+      hero.append(image, caption); galleryView.appendChild(hero); const label = document.createElement("small"); label.className = "pier-popup-gallery-label"; label.textContent = "PILIH FOTO KANTOR DESA"; galleryView.appendChild(label);
+      gallery.forEach((url, index) => { const button = document.createElement("button"); const thumb = document.createElement("img"); thumb.src = url; thumb.alt = `Foto ${index + 1} ${title}`; button.appendChild(thumb); button.addEventListener("click", () => { current = index; render(); }); thumbs.appendChild(button); }); galleryView.appendChild(thumbs); render();
+    } else { const empty = document.createElement("div"); empty.className = "pier-popup-gallery-empty"; empty.textContent = "Foto kantor desa belum ditambahkan oleh admin."; galleryView.appendChild(empty); }
     const actions = document.createElement("div"); actions.className = "village-popup-actions";
     const route = document.createElement("button"); route.className = "village-popup-route"; route.textContent = "➤  Menuju Lokasi"; route.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
     actions.appendChild(route);
     if (website) { const portal = document.createElement("a"); portal.className = "village-popup-portal"; portal.href = website.startsWith("http") ? website : `https://${website}`; portal.target = "_blank"; portal.rel = "noreferrer"; portal.textContent = "↗  Portal Desa"; actions.appendChild(portal); }
-    root.appendChild(actions); return root;
+    const back = document.createElement("button"); back.className = "village-popup-portal"; back.textContent = "‹  Kembali ke Detail"; back.addEventListener("click", () => detailTab.click()); actions.insertBefore(back, actions.firstChild);
+    root.append(detailView, galleryView, actions);
+    const showView = (view: "detail" | "gallery") => { const isGallery = view === "gallery"; detailTab.classList.toggle("active", !isGallery); galleryTab.classList.toggle("active", isGallery); detailView.classList.toggle("active", !isGallery); galleryView.classList.toggle("active", isGallery); back.style.display = isGallery ? "inline-flex" : "none"; };
+    detailTab.addEventListener("click", () => showView("detail")); galleryTab.addEventListener("click", () => showView("gallery")); showView("detail"); return root;
   }
 
-  const isTourism = /wisata/i.test(d.category) || /wisata/i.test(propText("jenis", "type", "kategori"));
+  const isTourism = /wisata|pantai|pulau/i.test(`${d.name} ${d.category} ${propText("jenis", "type", "kategori")}`);
   if (isTourism) {
     const header = document.createElement("div");
     header.className = "tourism-popup-header";
@@ -330,6 +391,12 @@ function popupContent(
     heading.append(title, subtitle);
     header.append(icon, heading);
     root.appendChild(header);
+    const gallery = photoUrls(props, d.photos);
+    const tabs = document.createElement("div"); tabs.className = "pier-popup-tabs tourism-popup-tabs";
+    const detailTab = document.createElement("button"); detailTab.className = "active"; detailTab.textContent = "◉  Detail Informasi";
+    const galleryTab = document.createElement("button"); galleryTab.textContent = `▧  Galeri Foto${gallery.length ? `  ${gallery.length}` : ""}`;
+    tabs.append(detailTab, galleryTab); root.appendChild(tabs);
+    const detailView = document.createElement("div"); detailView.className = "pier-popup-view active";
 
     const body = document.createElement("div");
     body.className = "tourism-popup-body";
@@ -370,14 +437,26 @@ function popupContent(
     coordinateValue.textContent = `${at[1].toFixed(5)},  ${at[0].toFixed(5)}`;
     coordinateCard.append(coordinateLabel, coordinateValue);
     body.appendChild(coordinateCard);
-    root.appendChild(body);
+    detailView.appendChild(body);
+    const galleryView = document.createElement("div"); galleryView.className = "pier-popup-view pier-popup-gallery-view";
+    if (gallery.length) {
+      const hero = document.createElement("div"); hero.className = "pier-popup-gallery-hero"; const image = document.createElement("img"); image.alt = `Foto ${String(props._name || d.name)}`; const caption = document.createElement("b"); caption.className = "pier-popup-gallery-caption"; const thumbs = document.createElement("div"); thumbs.className = "pier-popup-gallery-thumbs"; let current = 0;
+      const render = () => { image.src = gallery[current]; caption.textContent = `${String(props._name || d.name)} · Foto ${current + 1} dari ${gallery.length}`; thumbs.querySelectorAll("button").forEach((button, index) => button.classList.toggle("active", index === current)); };
+      if (gallery.length > 1) { const prev = document.createElement("button"); prev.className = "pier-popup-gallery-arrow previous"; prev.textContent = "‹"; prev.addEventListener("click", () => { current = (current - 1 + gallery.length) % gallery.length; render(); }); const next = document.createElement("button"); next.className = "pier-popup-gallery-arrow next"; next.textContent = "›"; next.addEventListener("click", () => { current = (current + 1) % gallery.length; render(); }); hero.append(prev, next); }
+      hero.append(image, caption); galleryView.appendChild(hero); const label = document.createElement("small"); label.className = "pier-popup-gallery-label"; label.textContent = "PILIH FOTO LOKASI"; galleryView.appendChild(label);
+      gallery.forEach((url, index) => { const button = document.createElement("button"); const thumb = document.createElement("img"); thumb.src = url; thumb.alt = `Foto ${index + 1}`; button.appendChild(thumb); button.addEventListener("click", () => { current = index; render(); }); thumbs.appendChild(button); }); galleryView.appendChild(thumbs); render();
+    } else { const empty = document.createElement("div"); empty.className = "pier-popup-gallery-empty"; empty.textContent = "Foto lokasi belum ditambahkan oleh admin."; galleryView.appendChild(empty); }
 
     const action = document.createElement("button");
     action.type = "button";
     action.className = "tourism-route-button";
     action.textContent = "⌁  Menuju Titik";
     action.addEventListener("click", () => window.dispatchEvent(new CustomEvent("map-focus-coordinate", { detail: { at } })));
-    root.appendChild(action);
+    const back = document.createElement("button"); back.type = "button"; back.className = "tourism-gallery-back"; back.textContent = "‹  Kembali ke Detail"; back.addEventListener("click", () => detailTab.click());
+    const galleryActions = document.createElement("div"); galleryActions.className = "tourism-gallery-actions"; galleryActions.append(back, action);
+    root.append(detailView, galleryView, galleryActions);
+    const showView = (view: "detail" | "gallery") => { const isGallery = view === "gallery"; detailTab.classList.toggle("active", !isGallery); galleryTab.classList.toggle("active", isGallery); detailView.classList.toggle("active", !isGallery); galleryView.classList.toggle("active", isGallery); back.style.display = isGallery ? "inline-flex" : "none"; };
+    detailTab.addEventListener("click", () => showView("detail")); galleryTab.addEventListener("click", () => showView("gallery")); showView("detail");
     return root;
   }
 
@@ -737,9 +816,21 @@ export default function MapView({ datasets, visible, focus, basemap, center = [1
 
       loading.current.add(d.id);
       try {
-        const res = await fetch(`/api/datasets/${d.id}/geojson`);
-        if (!res.ok) throw new Error(`Gagal memuat layer "${d.name}" (${res.status}).`);
-        const data = await res.json();
+        let lastError: unknown;
+        let data: unknown;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          try {
+            const res = await fetch(`/api/datasets/${d.id}/geojson`, { cache: "no-store" });
+            if (!res.ok) throw new Error(`Gagal memuat layer "${d.name}" (${res.status}).`);
+            data = await res.json();
+            lastError = undefined;
+            break;
+          } catch (error) {
+            lastError = error;
+            if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 350));
+          }
+        }
+        if (lastError) throw lastError;
         if (mapRef.current !== map) return; // peta sudah dibuang
         addLayers(map, d, data);
         const ids = layerIds(d.id);

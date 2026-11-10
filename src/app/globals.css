@@ -50,6 +50,164 @@ a { color: inherit; text-decoration: none; }
   .nav .btn-dark { padding: 9px 12px; font-size: 12px; }
 }
 
+/* Final tablet override must come after the mobile rules. */
+@media (min-width: 601px) and (max-width: 760px) {
+  .dash { position: fixed !important; inset: 0 !important; display: block !important; width: 100vw; height: 100vh !important; min-height: 0 !important; overflow: hidden !important; }
+  .dash > .map-wrap { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; }
+  .dash .sidebar, .dash > .location-panel, .dash > .basemap-card { display: block !important; position: absolute !important; z-index: 4; left: 10px !important; right: auto !important; width: 270px !important; max-height: none !important; margin: 0 !important; box-sizing: border-box; }
+  .dash .sidebar { top: 10px !important; bottom: auto !important; max-height: 47vh !important; overflow-y: auto !important; }
+  .dash > .location-panel { top: calc(47vh + 18px) !important; bottom: 76px !important; overflow-y: auto !important; }
+  .dash > .basemap-card { top: auto !important; bottom: 10px !important; width: 270px !important; }
+  .mobile-map-tools { display: none !important; }
+  .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+}
+
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash > .location-panel { top: calc(31vh + 12px) !important; }
+}
+
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash .sidebar { max-height: 38vh !important; }
+  .dash > .location-panel { top: calc(38vh + 14px) !important; bottom: 70px !important; }
+  .dash > .basemap-card { bottom: 8px !important; }
+}
+
+/* Last override for tablet-sized viewports. */
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash { position: fixed !important; inset: 0 !important; display: block !important; height: 100vh !important; min-height: 0 !important; overflow: hidden !important; }
+  .dash > .map-wrap { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; }
+  .dash .sidebar, .dash > .location-panel, .dash > .basemap-card { display: block !important; position: absolute !important; z-index: 4 !important; left: 10px !important; right: auto !important; width: min(290px, 42vw) !important; margin: 0 !important; box-sizing: border-box; }
+  .dash .sidebar { top: 10px !important; bottom: auto !important; max-height: 47vh !important; overflow-y: auto !important; }
+  .dash > .location-panel { top: calc(47vh + 18px) !important; bottom: 76px !important; max-height: none !important; overflow-y: auto !important; }
+  .dash > .basemap-card { top: auto !important; bottom: 10px !important; width: min(290px, 42vw) !important; }
+  .mobile-map-tools { display: none !important; }
+  .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+}
+
+/* Tablet panel spacing: keep the left panels close together. */
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash .sidebar { max-height: 38vh !important; }
+  .dash > .location-panel { top: calc(38vh + 14px) !important; bottom: 70px !important; }
+  .dash > .basemap-card { bottom: 8px !important; }
+}
+
+/* Small tablet widths (including portrait tablet emulation). */
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash { position: fixed !important; inset: 0 !important; display: block !important; width: 100vw; height: 100vh !important; min-height: 0 !important; overflow: hidden !important; }
+  .dash > .map-wrap { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; }
+  .dash .sidebar, .dash > .location-panel, .dash > .basemap-card { display: block !important; position: absolute !important; z-index: 4; left: 10px !important; right: auto !important; width: min(290px, 42vw) !important; max-height: none !important; margin: 0 !important; box-sizing: border-box; }
+  .dash .sidebar { top: 10px !important; bottom: auto !important; max-height: 47vh !important; overflow-y: auto !important; }
+  .dash > .location-panel { top: calc(47vh + 18px) !important; bottom: 76px !important; overflow-y: auto !important; }
+  .dash > .basemap-card { top: auto !important; bottom: 10px !important; width: min(290px, 42vw) !important; }
+  .mobile-map-tools { display: none !important; }
+  .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .dash {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .dash > .map-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card {
+    position: absolute;
+    z-index: 4;
+    width: 310px;
+    box-sizing: border-box;
+    margin: 0;
+    box-shadow: 0 8px 24px #3b758333;
+    backdrop-filter: blur(8px);
+  }
+  .dash .sidebar {
+    top: 14px;
+    left: 14px;
+    max-height: 48vh !important;
+    overflow-y: auto;
+  }
+  .dash > .location-panel {
+    top: calc(48vh + 24px);
+    bottom: 94px;
+    left: 14px;
+    max-height: none !important;
+    overflow-y: auto;
+  }
+  .dash > .basemap-card {
+    bottom: 14px;
+    left: 14px;
+    width: 310px;
+    margin: 0;
+  }
+  .dash .maplibregl-ctrl-top-right {
+    top: 14px;
+    right: 14px;
+  }
+  .mobile-map-tools { display: none !important; }
+}
+
+/* Tablet portrait: override the mobile stacking rules and keep panels on the left. */
+@media (min-width: 601px) and (max-width: 760px) {
+  .dash {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .dash > .map-wrap {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: 10px;
+    width: 270px;
+    box-sizing: border-box;
+    margin: 0;
+    box-shadow: 0 8px 24px #3b758333;
+    backdrop-filter: blur(8px);
+  }
+  .dash .sidebar {
+    top: 10px;
+    max-height: 47vh !important;
+    overflow-y: auto;
+  }
+  .dash > .location-panel {
+    top: calc(47vh + 18px);
+    bottom: 76px;
+    max-height: none !important;
+    overflow-y: auto;
+  }
+  .dash > .basemap-card {
+    bottom: 10px;
+    width: 270px;
+    margin: 0;
+  }
+  .mobile-map-tools { display: none !important; }
+  .dash .maplibregl-ctrl-top-right { top: 10px; right: 10px; }
+}
+
 /* Compact light-blue landing navbar. */
 .nav {
   height: 72px;
@@ -355,6 +513,13 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 .dash .map-compass-dial .compass-w { top: 50%; left: 6px; transform: translateY(-50%); }
 .dash .map-compass-dial .compass-arrow { position: absolute; top: 9px; left: 50%; width: 0; height: 0; border-right: 7px solid transparent; border-bottom: 20px solid #e04a45; border-left: 7px solid transparent; transform: translateX(-50%); }
 .dash .map-compass-dial .compass-arrow::after { position: absolute; top: 20px; left: -7px; width: 0; height: 0; content: ""; border-top: 13px solid #0b4663; border-right: 7px solid transparent; border-left: 7px solid transparent; }
+.edit-action { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; color: #087e78; border: 1px solid #9be4d0; border-radius: 7px; background: #effdfa; font-size: 11px; cursor: pointer; }.edit-action:hover { background: #dff9f0; }
+.edit-layer-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: #08243a66; backdrop-filter: blur(4px); }
+.edit-layer-modal { position: relative; width: min(100%, 560px); max-height: min(720px, calc(100vh - 40px)); overflow-y: auto; padding: 28px; border: 1px solid #b9e6df; border-radius: 18px; background: #fff; box-shadow: 0 18px 50px #092e4238; }
+.edit-layer-close { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; border: 0; border-radius: 8px; color: #6e8495; background: #f1f7f8; font-size: 22px; cursor: pointer; }.edit-layer-close:hover { color: #008e78; background: #e6faf4; }
+.edit-layer-modal .eyebrow { color: #008e78; font: 11px Consolas, monospace; letter-spacing: .08em; }.edit-layer-modal h2 { margin: 8px 38px 22px 0; color: #132c45; font-size: 22px; }.edit-layer-modal label { display: block; margin-top: 15px; color: #18324b; font-size: 13px; font-weight: 700; }.edit-layer-modal label small { display: block; margin-top: 5px; color: #7890a0; font-weight: 400; }.edit-layer-modal input:not([type="file"]), .edit-layer-modal textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 7px; padding: 11px 13px; color: #203b52; border: 1px solid #c8e0e8; border-radius: 9px; outline: 0; background: #f8fbfc; font: inherit; }.edit-layer-modal textarea { resize: vertical; }.edit-layer-modal input:focus, .edit-layer-modal textarea:focus { border-color: #0aa895; box-shadow: 0 0 0 3px #0aa8951c; }.edit-layer-modal input[type="file"] { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 10px; border: 1px dashed #8ed8cd; border-radius: 9px; background: #f1fcf9; font-size: 12px; }
+.edit-layer-photo-list { display: grid; gap: 7px; margin-top: 15px; }.edit-layer-photo-list > div { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid #e0ebef; border-radius: 8px; color: #496378; font-size: 12px; }.edit-layer-photo-list > div span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.edit-layer-photo-list > div button { padding: 5px 8px; color: #d84c61; border: 1px solid #ffc4ce; border-radius: 6px; background: #fff5f6; font-size: 10px; cursor: pointer; }.edit-layer-photo-list > small { padding: 10px; color: #778d9d; border: 1px dashed #cbdde3; border-radius: 8px; text-align: center; }.edit-layer-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 22px; }.edit-layer-actions .save-btn { min-height: 38px; padding: 0 17px; border: 0; border-radius: 8px; color: #fff; background: linear-gradient(100deg, #079e72, #0a9fa4); font-size: 12px; font-weight: 700; cursor: pointer; }.edit-layer-actions .save-btn:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 600px) { .edit-layer-backdrop { padding: 10px; }.edit-layer-modal { padding: 22px 18px; border-radius: 14px; } }
 .dash .layer-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #d9e7ef; border-radius: 10px; background: #fff; }.dash .layer-row:hover { border-color: #8cd8d7; box-shadow: 0 3px 9px #9bcfd933; }.dash .layer-row .layer { padding: 0; border: 0; background: transparent; box-shadow: none; }.dash .layer-row .layer:hover { border-color: transparent; box-shadow: none; }.dash .layer-row .icon-btn { margin-left: auto; }
 .dash .map-panel-head { position: sticky; top: 0; z-index: 8; }
 .dash > .location-panel .location-head { position: sticky; top: 0; z-index: 6; padding: 13px 14px 10px; background: #f8fdff; }.dash > .location-panel .location-search { position: sticky; top: 59px; z-index: 5; margin: 0; padding: 10px 12px; border: 0; border-bottom: 1px solid #e0edf2; border-radius: 0; background: #fff; }.dash > .location-panel .location-search input { color: #26364b; }.dash > .location-panel .location-filters { position: sticky; top: 110px; z-index: 5; padding: 9px 12px; background: #fff; border-bottom: 1px solid #e0edf2; }.dash > .location-panel .location-filters button { padding: 6px 12px; }
@@ -470,6 +635,25 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 .dash .pier-popup-detail span { color: #7b91a7; }.dash .pier-popup-detail b { color: #1e344b; text-align: right; overflow-wrap: anywhere; font-weight: 600; }
 .dash .pier-popup-actions { display: flex; gap: 8px; padding: 10px 13px 13px; }.dash .pier-popup-route, .dash .pier-popup-photo { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; flex: 1; padding: 0 10px; border: 1px solid #0a9d8d; border-radius: 9px; color: #fff; background: #079e8e; font-size: 10px; font-weight: 700; text-decoration: none; cursor: pointer; }.dash .pier-popup-photo { color: #405d73; border-color: #d2dfe6; background: #fff; font-weight: 600; }
 .dash .pier-popup-route:hover { background: #078676; }.dash .pier-popup-photo:hover { border-color: #83c8c5; background: #f3fbfa; }
+.dash .pier-popup-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 14px; padding: 4px; border-radius: 9px; background: #f1f6f8; }
+.dash .pier-popup-tabs button { min-height: 27px; padding: 0 7px; color: #6a8192; border: 0; border-radius: 7px; background: transparent; font-size: 10px; cursor: pointer; }
+.dash .pier-popup-tabs button.active { color: #087e78; background: #fff; box-shadow: 0 1px 4px #537a871c; font-weight: 700; }
+.dash .pier-popup-view { display: none; }.dash .pier-popup-view.active { display: block; }
+.dash .pier-popup-gallery-view { padding: 9px 14px 0; }
+.dash .pier-popup-gallery-hero { position: relative; height: 166px; overflow: hidden; border-radius: 10px; background: #dfeef2; }
+.dash .pier-popup-gallery-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dash .pier-popup-gallery-caption { position: absolute; right: 0; bottom: 0; left: 0; padding: 20px 9px 8px; color: #fff; background: linear-gradient(transparent, #08283dcc); font-size: 10px; }
+.dash .pier-popup-gallery-arrow { position: absolute; z-index: 1; top: 50%; display: grid; width: 26px; height: 26px; place-items: center; padding: 0; color: #fff; border: 0; border-radius: 50%; background: #0b3854cc; font-size: 20px; line-height: 1; transform: translateY(-50%); cursor: pointer; }
+.dash .pier-popup-gallery-arrow.previous { left: 8px; }.dash .pier-popup-gallery-arrow.next { right: 8px; }
+.dash .pier-popup-gallery-label { display: block; margin: 10px 0 6px; color: #5a788e; font: 9px Consolas, monospace; }
+.dash .pier-popup-gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dash .pier-popup-gallery-thumbs button { height: 52px; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #edf4f6; cursor: pointer; }
+.dash .pier-popup-gallery-thumbs button.active { border-color: #0aa895; }.dash .pier-popup-gallery-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dash .pier-popup-gallery-empty { display: grid; min-height: 150px; margin: 8px 0; place-items: center; padding: 20px; color: #748b9a; border: 1px dashed #b9d6de; border-radius: 10px; background: #f8fcfd; font-size: 12px; text-align: center; }
+.dash .village-popup-view { display: none; }.dash .village-popup-view.active { display: block; }
+.dash .village-popup-tabs { margin-top: 2px; }.dash .village-gallery-view { padding-top: 9px; }
+.dash .tourism-popup-tabs { margin: 0 14px 4px; }.dash .tourism-popup-tabs + .pier-popup-view .tourism-popup-body { padding-top: 10px; }
+.dash .tourism-gallery-actions { display: flex; gap: 8px; padding: 10px 14px 13px; }.dash .tourism-gallery-actions button { min-height: 32px; flex: 1; padding: 0 9px; border: 1px solid #d2dfe6; border-radius: 9px; color: #405d73; background: #fff; font-size: 11px; font-weight: 600; cursor: pointer; }.dash .tourism-gallery-actions .tourism-route-button { width: auto; margin: 0; color: #fff; border-color: #079e8e; background: #079e8e; }.dash .tourism-gallery-actions .tourism-route-button:hover { background: #078676; }
 .dash .village-popup { padding: 0; overflow: hidden; }
 .dash .village-popup-header { padding: 17px 17px 13px; background: linear-gradient(180deg, #ffffff, #f9fcfd); }
 .dash .village-popup-badge { display: inline-flex; align-items: center; padding: 4px 10px; color: #008e7c; border: 1px solid #9fe8d6; border-radius: 99px; background: #effdfa; font: 11px Consolas, monospace; letter-spacing: .04em; }
@@ -602,11 +786,172 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 
 /* Header branding is not needed on the admin dashboard. */
 .admin-topbar { display: none; }
+
+/* Dashboard responsive layout: panels flow below the map on tablet/mobile so
+   they never cover the map viewport. Desktop keeps the floating map panels. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .dash {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(520px, 62vh) auto auto;
+    grid-template-areas: "map map" "layers locations" "basemap basemap";
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .dash > .map-wrap { position: relative; grid-area: map; width: 100%; height: 100%; min-height: 520px; }
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card {
+    position: relative;
+    inset: auto;
+    width: auto;
+    max-height: 430px !important;
+    margin: 12px;
+    box-sizing: border-box;
+  }
+  .dash .sidebar { grid-area: layers; overflow-y: auto; }
+  .dash > .location-panel { grid-area: locations; overflow-y: auto; }
+  .dash > .basemap-card { grid-area: basemap; margin-top: 0; }
+  .dash .maplibregl-ctrl-top-right { top: 14px; right: 14px; }
+}
+
+@media (max-width: 760px) {
+  .dash {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(380px, 58vh) auto auto auto;
+    grid-template-areas: "map" "layers" "locations" "basemap";
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+  .dash > .map-wrap {
+    position: relative;
+    grid-area: map;
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+  }
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card {
+    position: relative;
+    inset: auto;
+    left: auto;
+    top: auto;
+    width: calc(100% - 20px);
+    max-height: none !important;
+    box-sizing: border-box;
+    margin: 10px;
+  }
+  .dash .sidebar { grid-area: layers; padding: 0 10px 10px; overflow: visible; }
+  .dash > .location-panel { grid-area: locations; overflow: visible; }
+  .dash > .basemap-card { grid-area: basemap; margin-bottom: 14px; }
+  .dash .map-panel-head { margin: 0 -10px; padding: 0 12px; min-height: 62px; }
+  .dash .layer-row { padding: 9px 10px; }
+  .dash .layer-text { min-width: 0; }
+  .dash .layer-text span { display: block; overflow-wrap: anywhere; font-size: 14px; line-height: 1.25; }
+  .dash .layer-text small { font-size: 10px; }
+  .dash .maplibregl-ctrl-top-right { top: 10px; right: 10px; }
+  .dash .maplibregl-ctrl-top-right .maplibregl-ctrl-group button { width: 38px; height: 38px; }
+  .dash .maplibregl-ctrl-top-right .map-compass { right: 50px; }
+  .dash .map-compass-button { width: 58px; height: 58px; }
+  .dash .map-compass-dial { width: 44px; height: 44px; }
+  .dash .map-compass-dial b { font-size: 8px; }
+  .dash .map-compass-dial .compass-arrow { top: 7px; border-bottom-width: 15px; border-right-width: 5px; border-left-width: 5px; }
+  .dash .map-compass-dial .compass-arrow::after { top: 15px; left: -5px; border-top-width: 10px; border-right-width: 5px; border-left-width: 5px; }
+  .dash > .location-panel .location-head { padding: 12px; }
+  .dash > .location-panel .location-head span { font-size: 10px; }
+  .dash > .location-panel .location-item { grid-template-columns: 30px minmax(0, 1fr); width: calc(100% - 16px); margin: 0 8px 8px; padding: 9px 7px; }
+  .dash > .location-panel .location-item em { display: none; }
+  .dash > .basemap-card { grid-template-columns: 1fr 1fr; padding: 10px; }
+  .mobile-map-tools { left: 10px; right: auto; }
+  .dash .sidebar.mobile-panel-open,
+  .dash > .location-panel.mobile-panel-open {
+    top: 10px;
+    right: 10px;
+    left: 62px;
+  }
+  .dash > .basemap-card.mobile-panel-open {
+    top: 94px;
+    right: auto;
+    bottom: auto;
+    left: 62px;
+    width: min(260px, calc(100vw - 72px));
+  }
+}
+
 /* Peta interaktif pada preview beranda */
 .landing-map-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .landing-map-wrap .map-wrap, .landing-map-wrap .map { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
 .landing-map-wrap .maplibregl-canvas { width: 100% !important; height: 100% !important; }
 .about-page-spacer { height: 86px; }
+
+/* Mobile map toolbar and click-to-open panels. */
+.mobile-map-tools { display: none; }
+@media (max-width: 760px) {
+  .dash { display: block; height: 100vh; min-height: 100vh; overflow: hidden; }
+  .dash > .map-wrap { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+  .dash .sidebar,
+  .dash > .location-panel,
+  .dash > .basemap-card { display: none; }
+  .dash .sidebar.mobile-panel-open,
+  .dash > .location-panel.mobile-panel-open,
+  .dash > .basemap-card.mobile-panel-open {
+    display: block;
+    position: absolute;
+    z-index: 12;
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+    left: 10px;
+    width: auto;
+    max-height: calc(100vh - 94px) !important;
+    margin: 0;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px #18374a55;
+  }
+  .dash .sidebar.mobile-panel-open { padding: 0 10px 10px; }
+  .dash > .location-panel.mobile-panel-open { padding-bottom: 8px; }
+  .dash > .basemap-card.mobile-panel-open { top: auto; bottom: 74px; }
+  .mobile-map-tools {
+    position: absolute;
+    z-index: 15;
+    top: 12px;
+    right: 10px;
+    display: grid;
+    gap: 7px;
+    width: 44px;
+    padding: 6px;
+    border: 1px solid #d0e0e8;
+    border-radius: 12px;
+    background: #fffffff2;
+    box-shadow: 0 5px 16px #315f7544;
+    backdrop-filter: blur(8px);
+  }
+  .mobile-map-tool {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid #d6e5ec;
+    border-radius: 8px;
+    color: #52728a;
+    background: #f7fbfd;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mobile-map-tool.selected,
+  .mobile-map-tool:hover { color: #fff; border-color: #079f7a; background: #079f7a; }
+  .dash .maplibregl-ctrl-top-right { top: 12px; right: 66px; }
+  .dash .maplibregl-ctrl-top-right .map-compass { right: 48px; }
+}
 .profile-page .access-section { display: none; }
 @media (min-width: 1200px) { .about-reference { padding: 88px 3% 110px; }.about-wrap { width: min(100%, 1480px); }.about-intro-card { grid-template-columns: minmax(0, 1fr) 285px; gap: 42px; padding: 38px 42px; }.about-intro-card h2 { font-size: 42px; }.about-intro-card p, .about-section-title p, .about-copy p { font-size: 15px; }.about-status { padding: 20px; font-size: 13px; }.about-status span { font-size: 11px; }.about-status small { font-size: 12px; }.about-block { padding-top: 90px; }.about-ecosystem { grid-template-columns: 1fr 1.1fr; gap: 58px; }.about-copy h3, .about-section-title h3 { font-size: 40px; }.about-eyebrow { font-size: 12px; }.about-image-card { height: 340px; }.about-mini-grid article, .about-panel-grid article { padding: 20px; }.about-mini-grid b, .about-panel-grid b { font-size: 13px; }.about-mini-grid small, .about-panel-grid p, .about-panel-grid li, .about-two-note small { font-size: 12px; }.about-bathymetry h4 { font-size: 15px; }.depth-card { min-height: 160px; padding: 20px; }.depth-card b { font-size: 16px; }.depth-card p { font-size: 13px; }.wind-chart, .season-card { min-height: 330px; padding: 22px; }.wind-chart b, .season-card > b { font-size: 14px; }.windrose { width: 240px; height: 240px; }.zone-card { min-height: 205px; padding: 22px; }.zone-card h4 { font-size: 16px; }.zone-card p, .zone-card small { font-size: 12px; }.collab-grid article, .infra-grid article { padding: 22px; }.collab-grid b, .infra-grid article b { font-size: 15px; }.collab-grid p, .infra-grid article small { font-size: 12px; }.infra-grid article span { font-size: 11px; } }
 .bathy-section { display: none; }
@@ -1140,3 +1485,59 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 .icon-field-host .category-in-form label i { color: #ff6485; font-style: normal; }
 @media (min-width: 1201px) { .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 681px) and (max-width: 1200px) { .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 760px) {
+  /* Keep the right side clear for MapLibre zoom and compass controls. */
+  .dash .maplibregl-ctrl-top-right { top: 10px; right: 6px; }
+  .dash .maplibregl-ctrl-top-right .map-compass { right: 48px; }
+
+  /* The basemap panel opens beside the third left toolbar button. */
+  .dash > .basemap-card.mobile-panel-open {
+    top: 94px !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 62px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    width: min(240px, calc(100vw - 72px)) !important;
+    min-height: 78px;
+    padding: 10px !important;
+    max-height: none !important;
+    border: 1px solid #b9dcd9;
+    border-radius: 14px;
+    background: #fffffff5;
+    box-shadow: 0 8px 22px #18374a45;
+  }
+  .dash > .basemap-card.mobile-panel-open > span {
+    grid-column: 1 / -1;
+    justify-content: center;
+    height: 14px;
+    margin: 0;
+    line-height: 14px;
+  }
+  .dash > .basemap-card.mobile-panel-open button {
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d3e2e8;
+    border-radius: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .dash > .basemap-card.mobile-panel-open button.selected {
+    border-width: 1px;
+  }
+}
+
+/* Tablet final layout: floating panels on the left, like desktop. */
+@media (min-width: 481px) and (max-width: 1100px) {
+  .dash { position: fixed !important; inset: 0 !important; display: block !important; width: 100vw; height: 100vh !important; min-height: 0 !important; overflow: hidden !important; }
+  .dash > .map-wrap { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-height: 0 !important; }
+  .dash .sidebar, .dash > .location-panel, .dash > .basemap-card { display: block !important; position: absolute !important; z-index: 4; left: 10px !important; right: auto !important; width: 270px !important; max-height: none !important; margin: 0 !important; box-sizing: border-box; }
+  .dash .sidebar { top: 10px !important; bottom: auto !important; max-height: 31vh !important; overflow-y: auto !important; }
+  .dash > .location-panel { top: calc(31vh + 20px) !important; bottom: auto !important; height: 44vh !important; max-height: 44vh !important; overflow-y: auto !important; }
+  .dash > .basemap-card { top: calc(31vh + 44vh + 32px) !important; bottom: auto !important; width: 270px !important; }
+  .mobile-map-tools { display: none !important; }
+  .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+}
