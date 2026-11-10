@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import LandingNav from "@/components/LandingNav";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function Home() {
   const evacuationCount = datasets.filter((d) => /evakuasi/i.test(`${d.name} ${d.category}`)).reduce((sum, d) => sum + d.featureCount, 0);
   const tourismCount = datasets.filter((d) => /wisata|dermaga|fasilitas/i.test(`${d.name} ${d.category}`)).reduce((sum, d) => sum + d.featureCount, 0);
   return <main className="landing-page">
+    <LandingNav />
     <header className="landing-nav fixed-landing-nav"><Link href="/" className="landing-brand"><img className="brand-itera" src="/logo/logo_itera.png" alt="Logo ITERA"/><img className="brand-petang" src="/logo/logo_kkn.png" alt="Logo PETANG"/><span>WebGIS <b>PETANG</b></span></Link><nav><Link href="/">Beranda</Link><Link href="/about">Tentang</Link><Link href="/profile">Profile Desa</Link><Link href="/contact">Kontak</Link></nav><Link href="/dashboard" className="landing-nav-cta">Buka WebGIS ↗</Link></header>
     <section className="landing-hero"><div className="hero-overlay"/><div className="hero-content"><div className="hero-kicker"><i/> SISTEM INFORMASI GEOGRAFIS PESISIR & KELAUTAN DESA BATU MENYAN</div><h1>Selamat Datang di Website GIS<br/><b>PETANG</b></h1><p>Platform geospasial terintegrasi untuk pemetaan batimetri, jalur evakuasi mitigasi bencana tsunami, dan potensi kawasan wisata bahari Teluk Pandan, Kabupaten Pesawaran.</p><div className="hero-actions"><Link href="/dashboard" className="hero-primary">Buka Peta Interaktif</Link><Link href="/profile" className="hero-secondary">Profil Desa</Link></div></div></section>
     <section className="landing-stat-wrap"><div className="landing-stats"><Stat label="KEDALAMAN MAKS." value={`${depthMax.toFixed(1)} m`} note="Palung pesisir Batu Menyan" icon="⌁"/><Stat label="DERMAGA & WISATA" value={`${tourismCount} Titik`} note="Lokasi wisata dan fasilitas" icon="⌂"/><Stat label="JALUR EVAKUASI" value={`${evacuationCount} Fitur`} note="Data rute siap dipantau" icon="✱"/><Stat label="SISTEM KOORDINAT" value="WGS 84" note="Data spasial terkalibrasi" icon="◎"/></div></section>
