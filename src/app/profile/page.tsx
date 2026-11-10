@@ -2,9 +2,9 @@ import Link from "next/link";
 import LandingNav from "@/components/LandingNav";
 
 const stats = [
-  ["LUAS DARATAN", "1.482,6", "Ha", "Perbukitan pesisir, permukiman, dan kebun produktif", "Kepadatan: 236 jiwa/km²"],
+  ["LUAS DARATAN", "865.000", "Ha", "Perbukitan pesisir, permukiman, dan kebun produktif", "Kepadatan: 236 jiwa/km²"],
   ["LUAS PERAIRAN TELUK", "2.140,8", "Ha", "Kawasan zona tangkap, KJA, dan perlintasan pariwisata", "Garis Pantai: 9,4 km"],
-  ["JUMLAH PENDUDUK", "3.498", "Jiwa", "982 Kepala Keluarga terbagi dalam 6 Dusun aktif", "Rasio Gender: 104,2 (L/P)"],
+  ["JUMLAH PENDUDUK", "2469", "Jiwa", "663 Kepala Keluarga terbagi dalam 5 Dusun aktif", "Rasio Gender: 104,2 (L/P)"],
   ["INDEKS BAHARI", "82,4%", "Mata Pencaharian", "Tergantung langsung pada sumber daya maritim", "Potensi Unggulan Sektor Biru"],
 ];
 
@@ -23,5 +23,9 @@ export default function ProfilePage() {
 
 function ProfileImage({ title }: { title: string }) { return <div className="profile-feature-image"><img src="/logo/main_hero.png" alt="Lanskap pesisir Batu Menyan"/><div><span>KAWASAN GEOSPASIAL MARITIM TERPADU</span><strong>{title}</strong><b>Kedalaman: 0.3 - 28.5m &nbsp;•&nbsp; Substrat: Karang & Pasir</b></div></div>; }
 function Progress({ label, value, width, color }: { label: string; value: string; width: string; color?: string }) { return <div className="progress-row"><span><i className={color}/>{label}<b>{value}</b></span><em style={{ width }}/></div>; }
-function Dusun({ n, name, text }: { n: string; name: string; text: string }) { return <div><span>{n}</span><b>{name}</b><small>{text}</small></div>; }
+function Dusun({ n, name, text }: { n: string; name: string; text: string }) {
+  const names: Record<string, [string, string]> = { "Dusun I": ["Ketapang Barat", "Lokasi Balai Desa Batu Menyan"], "Dusun II": ["Ketapang Timur", "Kawasan permukiman pesisir"], "Dusun III": ["Way Sabu", "Akses dan aktivitas warga"], "Dusun IV - VI": ["Marga Dalom", "Kawasan desa dan perbukitan"] };
+  const [displayName, displayText] = names[n] ?? [name, text];
+  return <>{<div><span>{n === "Dusun IV - VI" ? "Dusun IV" : n}</span><b>{displayName}</b><small>{displayText}</small></div>}{n === "Dusun IV - VI" && <div><span>Dusun V</span><b>Ciberem</b><small>Kawasan pesisir dan permukiman</small></div>}</>;
+}
 function Tourism({ image, tag, title, subtitle, text, depth }: { image: string; tag: string; title: string; subtitle: string; text: string; depth: string }) { return <article className="tourism-card"><div className="tourism-image"><img src={image} alt={title}/><span>{tag}</span><b>{depth}</b></div><div className="tourism-body"><h3>{title}</h3><strong>{subtitle}</strong><p>{text}</p></div><footer><span>Armada: 120+ Speedboat & Kapal Kayu</span><a href="/dashboard">Lihat GIS ›</a></footer></article>; }

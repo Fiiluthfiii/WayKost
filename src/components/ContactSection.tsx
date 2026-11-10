@@ -32,5 +32,5 @@ export default function ContactSection() {
 }
 
 function Field({ label, name, placeholder, type = "text" }: { label: string; name: string; placeholder: string; type?: string }) { return <label className="contact-field"><span>{label}</span><div className="contact-input"><input name={name} type={type} required={name === "name"} placeholder={placeholder}/></div></label>; }
-function ContactInfo({ label, title, text }: { label: string; title: string; text: string }) { return <div className="contact-info"><div><span>{label}</span><strong>{title}</strong><p>{text}</p></div></div>; }
+function ContactInfo({ label, title, text }: { label: string; title: string; text: string }) { const website = /surat elektronik|email/i.test(label); return <div className="contact-info"><div><span>{website ? "Situs Web" : label}</span><strong>{website ? "WebGIS PETANG" : title}</strong><p>{website ? "Portal informasi geospasial Desa Batu Menyan" : text}</p></div></div>; }
 function Faq({ title, text }: { title: string; text: string }) { return <details className="faq-item"><summary><h3>{title}</h3><span className="faq-toggle">+</span></summary><p>{text}</p></details>; }

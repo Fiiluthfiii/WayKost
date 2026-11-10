@@ -3,6 +3,299 @@
   --dark: #0d3550; --green: #1a8f4a; --red: #c62828;
 }
 
+/* Responsive scale pass for the redesigned About page. */
+.about-page .about-page-spacer { height: 0; }
+.about-page .about-page-spacer { height: 0; }
+.about-page > .fixed-landing-nav { position: absolute; background: #d8f0f8ef; color: #12344d; border-color: #9acbdc; box-shadow: 0 8px 22px #12344d25; backdrop-filter: blur(12px); }
+.about-modern.about-reference .about-depth-panel,
+.about-modern.about-reference .about-safety,
+.about-modern.about-reference .about-wind-chart,
+.about-modern.about-reference .about-monsoon,
+.about-modern.about-reference .about-method,
+.about-modern.about-reference .about-collab-card { border-radius: 14px; box-shadow: 0 8px 22px #203b5512; }
+.about-modern.about-reference .about-depth-panel { background: linear-gradient(180deg, #fff, #fbfdff); }
+.about-modern.about-reference .about-safety h4 { letter-spacing: -.02em; }
+.about-modern.about-reference .about-method h3,
+.about-modern.about-reference .about-collab-card h3 { letter-spacing: -.02em; }
+.about-modern.about-reference .about-wind-chart,
+.about-modern.about-reference .about-monsoon { background: linear-gradient(180deg, #fff, #fcfdff); }
+.about-modern.about-reference .about-modern-subhead { margin-top: 36px; }
+.about-modern.about-reference .about-modern-hero { min-height: 680px; padding: 240px 24px 130px; background-image: linear-gradient(#ffffff32, #ffffff32), url('/logo/main_hero.png'); }
+.about-modern.about-reference .about-modern-hero { color: #fff; background-image: linear-gradient(#ffffff32, #ffffff32), url('/logo/main_hero.png'); background-position: center; background-size: cover; background-repeat: no-repeat; border-bottom: 0; }
+.about-modern.about-reference .about-modern-hero h1 { color: #fff; text-shadow: 0 3px 18px #09233acc; }
+.about-modern.about-reference .about-modern-hero p { color: #f3fbff; text-shadow: 0 2px 10px #09233acc; }
+.about-modern.about-reference .about-modern-kicker { color: #d9fbff; text-shadow: 0 2px 8px #09233acc; }
+.about-modern.about-reference .about-modern-hero h1 { font-size: clamp(40px, 4.5vw, 70px); }
+.about-modern.about-reference .about-modern-hero p { font-size: 15px; }
+.about-modern.about-reference .about-modern-section { width: min(calc(100% - 72px), 1600px); padding-top: 76px; }
+.about-modern.about-reference .about-modern-section { scroll-margin-top: 155px; }
+.about-modern.about-reference .about-modern-section h2 { font-size: clamp(30px, 2.7vw, 44px); }
+.about-modern.about-reference .about-modern-section > p { max-width: 1000px; font-size: 15px; }
+.about-modern.about-reference .about-modern-eyebrow { font-size: 11px; }
+.about-modern.about-reference .about-depth-panel { padding: 25px; }
+.about-modern.about-reference .about-depth-panel > b { font-size: 16px; }
+.about-modern.about-reference .about-depth-panel > small { font-size: 11px; }
+.about-modern.about-reference .about-gradient { height: 32px; margin-top: 20px; }
+.about-modern.about-reference .about-gradient i { font-size: 10px; }
+.about-modern.about-reference .about-depth-labels span { padding: 12px; font-size: 11px; }
+.about-modern.about-reference .about-depth-labels small { font-size: 10px; }
+.about-modern.about-reference .about-depth-labels span:nth-child(1) small,
+.about-modern.about-reference .about-depth-labels span:nth-child(2) small { display: none; }
+.about-modern.about-reference .about-modern-subhead h3 { font-size: 19px; }
+.about-modern.about-reference .about-modern-subhead small { font-size: 11px; }
+.about-modern.about-reference .about-safety { min-height: 225px; padding: 20px; }
+.about-modern.about-reference .about-safety > div { font-size: 11px; }
+.about-modern.about-reference .about-safety h4 { font-size: 16px; }
+.about-modern.about-reference .about-safety p { min-height: 55px; font-size: 12px; }
+.about-modern.about-reference .about-safety p { line-height: 1.65; }
+.about-modern.about-reference .about-safety small { font-size: 11px; }
+.about-modern.about-reference .about-wind-chart,
+.about-modern.about-reference .about-monsoon { min-height: 430px; padding: 24px; }
+.about-modern.about-reference .about-real-windrose { display: grid; width: 100%; min-height: 300px; margin: 16px auto 8px; place-items: center; overflow: hidden; }
+.about-modern.about-reference .about-real-windrose svg { display: block; width: min(100%, 560px); height: auto; max-height: 390px; }
+.about-modern.about-reference .about-wind-chart > small { display: block; width: min(100%, 310px); margin: 8px auto 0; text-align: left; white-space: pre-line; line-height: 1.65; }
+.about-modern.about-reference .about-wind-empty { display: grid; min-height: 300px; place-items: center; color: #71869b; font-size: 13px; text-align: center; }
+.about-modern.about-reference .about-wind-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #edf1f4; }
+.about-modern.about-reference .about-wind-chart-head > span { padding: 7px 12px; border-radius: 999px; color: #078bc0; background: #eef8fd; font: 10px Consolas, monospace; }
+.about-modern.about-reference .about-wind-data { display: grid; grid-template-columns: minmax(220px, .85fr) minmax(340px, 1.15fr); gap: 24px; align-items: center; padding-top: 14px; }
+.about-modern.about-reference .about-wind-visual { min-width: 0; }
+.about-modern.about-reference .about-wind-data .about-real-windrose { min-height: 260px; margin: 0; }
+.about-modern.about-reference .about-wind-data .about-real-windrose svg { width: min(100%, 330px); max-height: 300px; }
+.about-modern.about-reference .about-wind-legend { display: flex; justify-content: center; gap: 12px; color: #71869b; font: 10px Consolas, monospace; }
+.about-modern.about-reference .about-wind-legend span:first-child { color: #0c9a83; }
+.about-modern.about-reference .about-wind-legend span:nth-child(2) { color: #e59a10; }
+.about-modern.about-reference .about-wind-parameters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.about-modern.about-reference .about-wind-parameters > small { grid-column: 1 / -1; color: #61788d; font: 10px Consolas, monospace; letter-spacing: .08em; }
+.about-modern.about-reference .about-wind-param { min-height: 64px; padding: 12px; border: 1px solid #dce6ef; border-radius: 10px; background: #f7f9fb; }
+.about-modern.about-reference .about-wind-param small { display: block; margin-bottom: 7px; color: #1977a0; font: 10px Consolas, monospace; }
+.about-modern.about-reference .about-wind-param b { display: block; color: #152f47; font-size: 15px; line-height: 1.2; }
+.about-modern.about-reference .about-wind-param:nth-of-type(3n) { border-color: #b8e9dc; background: #f1fcf8; }
+.about-modern.about-reference .about-wind-param:nth-of-type(4n) { border-color: #f3dcaa; background: #fffaf0; }
+.about-modern.about-reference .about-wind-chart > b,
+.about-modern.about-reference .about-monsoon > b { font-size: 12px; }
+.about-modern.about-reference .about-polar { width: 285px; height: 285px; }
+.about-modern.about-reference .about-polar strong { top: 112px; left: 112px; width: 62px; height: 62px; }
+.about-modern.about-reference .about-method { min-height: 205px; padding: 20px; }
+.about-modern.about-reference .about-method h3 { font-size: 13px; }
+.about-modern.about-reference .about-method p,
+.about-modern.about-reference .about-collab-card p { font-size: 11px; }
+.about-modern.about-reference .about-method p,
+.about-modern.about-reference .about-collab-card p { line-height: 1.65; }
+.about-modern.about-reference .about-collab-card { min-height: 205px; padding: 21px; }
+.about-modern.about-reference .about-collab-card h3 { font-size: 15px; }
+
+/* Add a little more visual weight without making the report feel oversized. */
+.about-modern.about-reference .about-method,
+.about-modern.about-reference .about-collab-card,
+.about-modern.about-reference .about-safety { display: flex; flex-direction: column; }
+.about-modern.about-reference .about-method p,
+.about-modern.about-reference .about-collab-card p,
+.about-modern.about-reference .about-safety p { flex: 1; }
+.about-modern.about-reference .about-method h3,
+.about-modern.about-reference .about-collab-card h3 { margin-top: 20px; }
+.about-modern.about-reference .about-method { min-height: 212px; padding: 18px; display: flex; flex-direction: column; }
+.about-modern.about-reference .about-method-top { display: flex; align-items: center; justify-content: space-between; }
+.about-modern.about-reference .about-method-top b { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; color: #0799c5; background: #e9f8fc; font: 10px Consolas, monospace; }
+.about-modern.about-reference .about-method-top span { padding: 4px 7px; border-radius: 4px; color: #1489aa; background: #edfafd; font: 8px Consolas, monospace; letter-spacing: .08em; }
+.about-modern.about-reference .about-method h3 { margin: 22px 0 8px; font-size: 13px; }
+.about-modern.about-reference .about-method p { flex: 1; margin: 0; font-size: 11px; line-height: 1.55; }
+.about-modern.about-reference .about-method footer,
+.about-modern.about-reference .about-collab-card footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; padding-top: 10px; border-top: 1px solid #edf1f4; color: #71869b; font: 9px Consolas, monospace; }
+.about-modern.about-reference .about-method footer span { color: #4a7188; }
+.about-modern.about-reference .about-method footer span:first-letter { color: #10b98d; }
+.about-modern.about-reference .about-method footer small { color: #8a9aaa; }
+.about-modern.about-reference .about-method.method-03 .about-method-top b { color: #d38a00; background: #fff7df; }
+.about-modern.about-reference .about-method.method-03 .about-method-top span { color: #c67c13; background: #fff9e9; }
+.about-modern.about-reference .about-method.method-04 .about-method-top b { color: #079a77; background: #e8faf4; }
+.about-modern.about-reference .about-method.method-04 .about-method-top span { color: #088d71; background: #edfbf6; }
+.about-modern.about-reference .about-collab-card { min-height: 205px; padding: 20px; display: flex; flex-direction: column; border-top: 3px solid #0babe0; }
+.about-modern.about-reference .about-collab-card:nth-child(2) { border-top-color: #0cb987; }
+.about-modern.about-reference .about-collab-card:nth-child(3) { border-top-color: #0db5a2; }
+.about-modern.about-reference .about-collab-card > i { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 14px; border-radius: 7px; color: #0799c5; background: #eaf8fd; font-style: normal; }
+.about-modern.about-reference .about-collab-card:nth-child(2) > i { color: #079d76; background: #eafbf5; }
+.about-modern.about-reference .about-collab-card:nth-child(3) > i { color: #079c8c; background: #e9fbf8; }
+.about-modern.about-reference .about-collab-card h3 { margin: 0 0 8px; font-size: 14px; }
+.about-modern.about-reference .about-collab-tag { align-self: flex-start; padding: 4px 7px; color: #1489aa; border-radius: 3px; background: #edfafd; font: 8px Consolas, monospace; }
+.about-modern.about-reference .about-collab-card:nth-child(2) .about-collab-tag { color: #078d70; background: #edfbf6; }
+.about-modern.about-reference .about-collab-card p { flex: 1; margin: 12px 0 0; font-size: 10px; line-height: 1.55; }
+.about-modern.about-reference .about-collab-card footer { margin-top: 14px; }
+.about-modern.about-reference .about-collab-card footer small { color: #8293a3; }
+.about-modern.about-reference .about-collab-card footer b { color: #079a83; font: 9px Consolas, monospace; }
+.about-modern.about-reference .about-safety { min-height: 262px; padding: 22px; border-top-width: 3px; }
+.about-modern.about-reference .about-safety-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.about-modern.about-reference .about-safety-head b { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #d7e3ec; border-radius: 999px; background: #f7fafc; font-size: 10px; letter-spacing: .05em; }
+.about-modern.about-reference .about-safety-head b i { width: 7px; height: 7px; border-radius: 50%; background: #53677b; }
+.about-modern.about-reference .about-safety-head strong { padding: 7px 10px; border-radius: 6px; background: #f3f7fa; font-size: 10px; white-space: nowrap; }
+.about-modern.about-reference .about-safety.danger .about-safety-head b { color: #e34355; border-color: #ffcbd0; background: #fff3f4; }
+.about-modern.about-reference .about-safety.danger .about-safety-head b i { background: #f04d63; }
+.about-modern.about-reference .about-safety.danger .about-safety-head strong { color: #e34355; background: #fff0f2; }
+.about-modern.about-reference .about-safety.safe .about-safety-head b { color: #0789bf; border-color: #b9e3fa; background: #f0f9ff; }
+.about-modern.about-reference .about-safety.safe .about-safety-head b i { background: #139bd1; }
+.about-modern.about-reference .about-safety.safe .about-safety-head strong { color: #0877a9; background: #eef8fd; }
+.about-modern.about-reference .about-safety h4 { margin: 22px 0 8px; font-size: 17px; }
+.about-modern.about-reference .about-safety p { min-height: 58px; margin-bottom: 12px; }
+.about-modern.about-reference .about-safety-footer,
+.about-modern.about-reference .about-safety-detail { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; color: #58718a; font: 11px Consolas, monospace; }
+.about-modern.about-reference .about-safety-footer { border-top: 1px solid #edf1f4; border-radius: 7px; background: #f7fafc; }
+.about-modern.about-reference .about-safety-footer b,
+.about-modern.about-reference .about-safety-detail b { color: #1d344d; text-align: right; }
+.about-modern.about-reference .about-safety.danger .about-safety-footer b { color: #ed4050; }
+.about-modern.about-reference .about-safety-detail { padding: 6px 4px 0; }
+.about-modern.about-reference .about-safety-detail b { font-size: 10px; }
+
+/* Monsun and wave cards follow the two-panel reference layout. */
+.about-modern.about-reference .about-monsoon { min-height: 0; padding: 24px; border: 1px solid #dfe7ef; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px #203b5512; }
+.about-modern.about-reference .about-monsoon > b,
+.about-modern.about-reference .about-monsoon > small { display: inline-block; margin-bottom: 16px; }
+.about-modern.about-reference .about-monsoon > b { color: #172b43; font-size: 14px; font-weight: 700; font-family: inherit; }
+.about-modern.about-reference .about-monsoon > small { float: right; color: #8291a3; font: 10px Consolas, monospace; }
+.about-modern.about-reference .monsoon-card { clear: both; margin: 0 0 12px; padding: 16px 14px; border-radius: 8px; font-size: 12px; line-height: 1.55; }
+.about-modern.about-reference .monsoon-card strong { display: inline-block; margin-bottom: 3px; }
+.about-modern.about-reference .monsoon-card p { margin: 0; line-height: 1.55; }
+.about-modern.about-reference .wave-status { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; padding: 22px 0 0; border: 0; border-top: 1px solid #e3eaf0; }
+.about-modern.about-reference .wave-status b { margin-bottom: 4px; color: #58718a; font-size: 10px; letter-spacing: .08em; }
+.about-modern.about-reference .wave-status span { min-height: 68px; padding: 13px 8px; border: 1px solid #dce6ef; border-radius: 8px; background: #f7f9fb; font-size: 12px; }
+.about-modern.about-reference .wave-status span:nth-child(2) { color: #008f78; background: #f7fbfb; }
+.about-modern.about-reference .wave-status span:nth-child(3) { color: #bd6900; background: #fffaf0; }
+.about-modern.about-reference .wave-status span:nth-child(4) { color: #dc1942; background: #fff7f8; }
+.about-modern.about-reference .wave-status small { display: block; margin-top: 5px; color: #26384d; font: 11px inherit; }
+
+@media (min-width: 761px) and (max-width: 1200px) {
+  .about-modern.about-reference .about-modern-hero { min-height: 380px; padding: 140px 24px 70px; }
+  .about-modern.about-reference .about-modern-hero h1 { font-size: clamp(34px, 5vw, 54px); }
+  .about-modern.about-reference .about-modern-section { width: calc(100% - 48px); padding-top: 58px; }
+  .about-modern.about-reference .about-modern-section { scroll-margin-top: 130px; }
+  .about-modern.about-reference .about-modern-section h2 { font-size: clamp(27px, 3.5vw, 38px); }
+  .about-modern.about-reference .about-modern-section > p { font-size: 13px; }
+  .about-modern.about-reference .about-safety { min-height: 205px; padding: 17px; }
+  .about-modern.about-reference .about-safety h4 { font-size: 14px; }
+  .about-modern.about-reference .about-wind-chart,
+  .about-modern.about-reference .about-monsoon { min-height: 380px; padding: 18px; }
+  .about-modern.about-reference .about-real-windrose { min-height: 260px; }
+  .about-modern.about-reference .about-wind-data { grid-template-columns: minmax(245px, .85fr) minmax(300px, 1.15fr); gap: 16px; }
+  .about-modern.about-reference .about-wind-data .about-real-windrose { min-height: 230px; }
+  .about-modern.about-reference .about-wind-data .about-real-windrose svg { width: min(100%, 285px); }
+  .about-modern.about-reference .about-wind-param { padding: 10px; }
+  .about-modern.about-reference .about-polar { width: 235px; height: 235px; }
+  .about-modern.about-reference .about-polar strong { top: 87px; left: 87px; }
+  .about-modern.about-reference .about-method { min-height: 180px; padding: 16px; }
+  .about-modern.about-reference .about-monsoon > b { font-size: 13px; }
+  .about-modern.about-reference .monsoon-card { font-size: 11px; }
+  .about-modern.about-reference .wave-status span { font-size: 10px; }
+}
+
+@media (max-width: 760px) {
+  .about-page .about-page-spacer { height: 0; }
+  .about-page > .fixed-landing-nav { position: absolute; }
+  .about-modern.about-reference .about-modern-hero { min-height: 600px; padding: 190px 18px 85px; }
+  .about-modern.about-reference .about-modern-hero h1 { font-size: clamp(28px, 8vw, 38px); }
+  .about-modern.about-reference .about-modern-hero p { font-size: 12px; }
+  .about-modern.about-reference .about-modern-section { width: calc(100% - 30px); padding-top: 45px; }
+  .about-modern.about-reference .about-modern-section { scroll-margin-top: 108px; }
+  .about-modern.about-reference .about-modern-section h2 { font-size: clamp(25px, 7vw, 32px); }
+  .about-modern.about-reference .about-modern-section > p { font-size: 13px; }
+  .about-modern.about-reference .about-depth-panel { padding: 17px; }
+  .about-modern.about-reference .about-gradient { height: 27px; }
+  .about-modern.about-reference .about-gradient i { font-size: 8px; }
+  .about-modern.about-reference .about-depth-labels span { font-size: 10px; }
+  .about-modern.about-reference .about-safety { min-height: 0; padding: 17px; }
+  .about-modern.about-reference .about-safety h4 { font-size: 15px; }
+  .about-modern.about-reference .about-safety p { font-size: 11px; }
+  .about-modern.about-reference .about-wind-chart,
+  .about-modern.about-reference .about-monsoon { min-height: 0; padding: 18px; }
+  .about-modern.about-reference .about-real-windrose { min-height: 230px; }
+  .about-modern.about-reference .about-wind-empty { min-height: 230px; }
+  .about-modern.about-reference .about-wind-data { grid-template-columns: 1fr; gap: 16px; }
+  .about-modern.about-reference .about-wind-data .about-real-windrose { min-height: 220px; }
+  .about-modern.about-reference .about-wind-parameters { gap: 8px; }
+  .about-modern.about-reference .about-wind-param { min-height: 58px; padding: 10px; }
+  .about-modern.about-reference .about-polar { width: 245px; height: 245px; }
+  .about-modern.about-reference .about-polar strong { top: 92px; left: 92px; }
+  .about-modern.about-reference .about-method,
+  .about-modern.about-reference .about-collab-card { min-height: 0; padding: 18px; }
+  .about-modern.about-reference .about-method h3,
+  .about-modern.about-reference .about-collab-card h3 { font-size: 14px; }
+  .about-modern.about-reference .about-method p,
+  .about-modern.about-reference .about-collab-card p { font-size: 11px; }
+  .about-modern.about-reference .about-monsoon { padding: 18px; }
+  .about-modern.about-reference .about-monsoon > small { float: none; display: block; margin: -10px 0 14px; }
+  .about-modern.about-reference .wave-status { grid-template-columns: 1fr; }
+  .about-modern.about-reference .wave-status b { grid-column: auto; }
+}
+
+/* About page redesign: a clean technical report layout matching the supplied reference. */
+.about-page .landing-cta { width: min(calc(100% - 96px), 1240px); max-width: none; box-sizing: border-box; margin: 8px auto 62px; padding: 38px 48px; border: 1px solid #173b5c; border-radius: 10px; background: linear-gradient(110deg, #071529, #103c5a); box-shadow: 0 9px 20px #20334a1c; }
+.about-page .landing-cta > div > span { color: #19b7cf; background: #0d3b57; font-size: 8px; }
+.about-page .landing-cta h2 { font-size: clamp(24px, 3vw, 36px); }
+.about-page .landing-cta p { font-size: 11px; }
+.about-page .landing-cta .cta-actions a { color: #fff; background: #0596ca; font-size: 11px; }
+.about-page .landing-cta .cta-actions a + a { background: #ffffff18; }
+.about-page .landing-footer { background: #fff; }
+.profile-page .profile-stats-section .profile-section-head > b { display: none; }
+.profile-page > .fixed-landing-nav { left: 4%; right: 4%; }
+.landing-page > .fixed-landing-nav { left: 8%; right: 8%; }
+
+@media (max-width: 900px) {
+  .landing-page > .fixed-landing-nav { left: 2%; right: 2%; }
+}
+.profile-page .tourism-section .profile-section-head > p,
+.profile-page .profile-panel.dusun > small { display: none; }
+.landing-footer .copyright { font-size: 0; }
+.landing-footer .copyright::after { content: "© 2026 KKN PETANG Desa Batu Menyan"; font-size: 12px; }
+.landing-footer a[href^="mailto:"] { display: none; }
+
+@media (max-width: 600px) {
+  .profile-page .profile-cta { box-sizing: border-box; width: calc(100% - 28px); margin: 28px 14px 34px; padding: 25px 20px; border-radius: 15px; }
+  .profile-page .profile-cta h2 { margin: 15px 0 9px; font-size: 25px; line-height: 1.12; }
+  .profile-page .profile-cta p { margin-bottom: 0; font-size: 12px; line-height: 1.55; }
+  .profile-page .profile-cta > a { display: block; width: 100%; box-sizing: border-box; margin-top: 17px; padding: 12px 14px; text-align: center; font-size: 12px; }
+  .profile-page .landing-footer { box-sizing: border-box; grid-template-columns: 1fr; gap: 22px; padding: 32px 18px 68px; }
+  .profile-page .landing-footer strong { font-size: 16px; }
+  .profile-page .landing-footer p { margin: 8px 0 0; font-size: 12px; line-height: 1.55; }
+  .profile-page .landing-footer b { font-size: 14px; }
+  .profile-page .landing-footer > div:not(:first-child) { gap: 7px; }
+  .profile-page .landing-footer .copyright { right: 18px; bottom: 18px; left: 18px; font-size: 10px; }
+}
+.about-modern.about-reference { padding: 0 0 76px; color: #18263d; background: #f5f8fc; }
+.about-modern-hero { padding: 116px 20px 82px; border-bottom: 1px solid #e2e8f0; background: linear-gradient(180deg, #fff, #fbfdff); text-align: center; }
+.about-modern-kicker, .about-modern-eyebrow { color: #079d91; font: 700 10px Consolas, monospace; letter-spacing: .12em; }
+.about-modern-hero h1 { margin: 18px 0 14px; color: #101c32; font-size: clamp(30px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -.045em; }
+.about-modern-hero p, .about-modern-section > p { color: #68778b; font-size: 12px; line-height: 1.65; }
+.about-modern-hero p { margin: 0 auto; max-width: 780px; }
+.about-modern-section { width: min(100% - 48px, 1500px); margin: 0 auto; padding: 54px 0 0; }
+.about-modern-section h2 { margin: 9px 0 8px; color: #14233a; font-size: clamp(22px, 2.3vw, 31px); line-height: 1.12; letter-spacing: -.035em; }
+.about-modern-section > p { max-width: 760px; margin: 0 0 25px; }
+.about-depth-panel { padding: 19px; border: 1px solid #e0e7f0; border-radius: 11px; background: #fff; box-shadow: 0 5px 16px #263a5310; }
+.about-depth-panel > b { display: block; color: #26354b; font-size: 13px; }
+.about-depth-panel > small { display: block; margin-top: 5px; color: #718094; font-size: 9px; }
+.about-gradient { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 25px; margin-top: 16px; padding: 0 8px; border-radius: 6px; background: linear-gradient(90deg, #79d4be, #5dbed4 35%, #3281ae 68%, #173a59); }
+.about-gradient i { padding: 2px 5px; border-radius: 3px; color: #fff; background: #153b5a99; font: 700 8px Consolas, monospace; font-style: normal; white-space: nowrap; }
+.about-depth-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 9px; text-align: center; }
+.about-depth-labels span { padding: 8px; border: 1px solid #c9f1e5; border-radius: 6px; color: #159b89; font: 700 9px Consolas, monospace; }
+.about-depth-labels span:nth-child(2) { color: #2187b4; border-color: #cbe5f2; background: #f4fbff; }
+.about-depth-labels span:nth-child(3) { color: #326187; border-color: #cbdcec; background: #f4f8fc; }
+.about-depth-labels small { font-size: 8px; font-weight: 400; }
+.about-modern-subhead { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 28px 0 12px; }
+.about-modern-subhead h3 { margin: 0; font-size: 15px; }
+.about-modern-subhead small { color: #8090a3; font: 9px Consolas, monospace; }
+.about-zone-grid, .about-method-grid, .about-collab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.about-safety { min-height: 178px; padding: 15px; border: 1px solid #dce5ee; border-top: 3px solid #7b9bb4; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px #263a5309; }
+.about-safety.danger { border-color: #ffc4c8; border-top-color: #f05f68; }.about-safety.safe { border-color: #bde8e3; border-top-color: #10a99d; }.about-safety.deep { border-color: #d5e0eb; border-top-color: #5c7894; }
+.about-safety > div { display: flex; justify-content: space-between; gap: 8px; color: #3d6f84; font: 700 9px Consolas, monospace; }.about-safety.danger > div { color: #e04e57; }.about-safety strong { color: inherit; }
+.about-safety h4 { margin: 18px 0 6px; font-size: 12px; }.about-safety p { min-height: 38px; margin: 0; color: #718094; font-size: 9px; line-height: 1.5; }.about-safety small { display: block; margin-top: 13px; color: #738397; font: 9px Consolas, monospace; }
+.about-modern-wind { padding-top: 63px; }
+.about-wind-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.about-wind-chart, .about-monsoon { min-height: 330px; padding: 18px; border: 1px solid #e0e7f0; border-radius: 10px; background: #fff; box-shadow: 0 5px 15px #263a5309; }.about-wind-chart > b, .about-monsoon > b { color: #2e5d77; font: 700 10px Consolas, monospace; }.about-wind-chart > small { display: block; color: #738397; font-size: 9px; text-align: center; }
+.about-polar { position: relative; width: 225px; height: 225px; margin: 20px auto 12px; border: 1px solid #dce5ee; border-radius: 50%; background: linear-gradient(90deg, transparent 49.5%, #d9e4ed 50%, transparent 50.5%), linear-gradient(0deg, transparent 49.5%, #d9e4ed 50%, transparent 50.5%); }
+.about-polar::before, .about-polar::after { position: absolute; content: ""; inset: 28px; border: 1px solid #dce5ee; border-radius: 50%; }.about-polar::after { inset: 67px; }
+.about-polar-ring { position: absolute; border: 1px solid #dce5ee; border-radius: 50%; }.ring-1 { inset: 47px; }.ring-2 { inset: 87px; display: none; }.ring-3 { inset: 108px; display: none; }
+.about-polar span { position: absolute; z-index: 2; color: #66788b; font: 8px Consolas, monospace; }.polar-n { top: -11px; left: 50%; transform: translateX(-50%); }.polar-e { top: 50%; right: -25px; transform: translateY(-50%); }.polar-s { right: 15px; bottom: 9px; }.polar-w { top: 50%; left: -25px; transform: translateY(-50%); }
+.polar-sector { position: absolute; z-index: 1; display: block; width: 88px; height: 102px; border: 1px solid #168eaa; background: #3eb8c955; clip-path: polygon(50% 50%, 98% 5%, 98% 95%); transform: rotate(18deg); }.sector-a { top: 15px; right: 10px; }.sector-b { bottom: 13px; left: 17px; background: #f05c7566; border-color: #df5b72; transform: rotate(198deg); }.about-polar strong { position: absolute; z-index: 3; top: 82px; left: 82px; display: grid; width: 60px; height: 60px; place-items: center; border-radius: 50%; color: #fff; background: #17263d; font: 700 8px Consolas, monospace; text-align: center; }.about-polar strong em { color: #8fe1e7; font-size: 10px; font-style: normal; }
+.about-monsoon > small { float: right; color: #8291a3; font: 8px Consolas, monospace; }.monsoon-card { clear: both; margin-top: 17px; padding: 10px; border-radius: 6px; font-size: 9px; }.monsoon-card.good { color: #147c70; background: #e7fbf3; border: 1px solid #bcebdc; }.monsoon-card.warn { color: #956126; background: #fff8e8; border: 1px solid #f1dda5; }.monsoon-card p { margin: 5px 0 0; line-height: 1.45; }.wave-status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #e4eaf0; color: #748397; font: 8px Consolas, monospace; }.wave-status b { grid-column: 1 / -1; }.wave-status span { padding: 7px 3px; border-radius: 5px; color: #159687; background: #effbf8; text-align: center; }.wave-status span:nth-child(3) { color: #ad7b27; background: #fff9ea; }.wave-status span:nth-child(4) { color: #df5361; background: #fff0f2; }.wave-status small { font-size: 8px; }
+.about-method-grid { grid-template-columns: repeat(4, 1fr); }.about-method { min-height: 155px; padding: 15px; border: 1px solid #e1e8ef; border-radius: 8px; background: #fff; box-shadow: 0 4px 11px #263a5308; }.about-method > b { display: inline-grid; width: 25px; height: 25px; place-items: center; color: #158fa0; border-radius: 5px; background: #e5f7f7; font: 700 9px Consolas, monospace; }.about-method > span { float: right; color: #a1afbd; font: 8px Consolas, monospace; }.about-method h3 { margin: 16px 0 7px; font-size: 10px; }.about-method p, .about-collab-card p { margin: 0; color: #718094; font-size: 9px; line-height: 1.5; }
+.about-collab-modern { padding-bottom: 58px; }.about-collab-grid { grid-template-columns: repeat(3, 1fr); }.about-collab-card { min-height: 155px; padding: 16px; border: 1px solid #e1e8ef; border-radius: 8px; background: #fff; box-shadow: 0 4px 11px #263a5308; }.about-collab-card i { display: grid; width: 28px; height: 28px; place-items: center; color: #1598a0; border-radius: 6px; background: #e5f7f7; font-style: normal; }.about-collab-card h3 { margin: 15px 0 7px; font-size: 12px; }
+@media (max-width: 800px) { .about-modern-hero { padding: 90px 18px 55px; }.about-modern-hero h1 { font-size: 29px; }.about-modern-hero p br { display: none; }.about-modern-section { width: min(100% - 30px, 680px); padding-top: 40px; }.about-depth-labels, .about-zone-grid, .about-method-grid, .about-collab-grid, .about-wind-grid { grid-template-columns: 1fr; }.about-gradient i:nth-child(even) { display: none; }.about-wind-chart, .about-monsoon { min-height: 0; }.about-modern-subhead { align-items: flex-start; flex-direction: column; gap: 5px; } }
+
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink);
@@ -2295,6 +2588,31 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 .landing-contact-route { display: none; }
 .landing-page > .landing-nav:not(.fixed-landing-nav) { display: none; }
 .fixed-landing-nav { display: flex !important; }
+
+/* Tentang: navbar berada di dalam halaman dan tidak menempel saat scroll. */
+.about-page > .fixed-landing-nav {
+  position: absolute !important;
+}
+
+/* Profile Desa menggunakan ukuran dan warna navbar standar halaman lain. */
+.profile-page > .dynamic-landing-nav {
+  position: fixed;
+  top: 12px;
+  left: 8%;
+  right: 8%;
+  margin: 0;
+  background: #d8f0f8ef;
+  color: #12344d;
+  border-color: #9acbdc;
+  box-shadow: 0 8px 22px #12344d25;
+}
+
+@media (max-width: 900px) {
+  .profile-page > .dynamic-landing-nav {
+    left: 2%;
+    right: 2%;
+  }
+}
 .contact-container { width: min(calc(100% - 120px), 1480px); margin: 0 auto; }
 .contact-hero { padding: 36px 0 32px; background: linear-gradient(105deg, #edf4ff 0%, #e8f1ff 55%, #dcecff 100%); }
 .contact-hero { position: relative; min-height: 270px; overflow: hidden; background: #edf4ff; }
