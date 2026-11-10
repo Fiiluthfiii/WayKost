@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 type Page = "layers" | "messages" | "accounts" | "activity";
 type CurrentUser = { name: string; email: string; role: "ADMIN" | "SUPER_ADMIN" };
@@ -17,7 +17,8 @@ function Icon({ name }: { name: string }) {
 
 export default function AdminShell({ children, active, superAdmin = false, user }: { children: ReactNode; active: Page; superAdmin?: boolean; user: CurrentUser }) {
   const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
   async function logout() { await fetch("/api/auth/logout", { method: "POST" }); router.push("/admin/login"); router.refresh(); }
   const link = (page: Page, href: string, icon: string, label: string) => <a href={href} className={active === page ? "side-active" : "side-link"}><Icon name={icon}/><span>{label}</span></a>;
-  return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-logo"><img className="admin-logo-image" src="/logo/logo_kkn.png" alt="Logo WebGIS PETANG"/><span>WebGIS <b>PETANG</b></span></div><p className="sidebar-label">ADMIN PANEL</p><nav className="admin-nav">{link("layers", "/admin", "layers", "Manajemen Layer")}{link("messages", superAdmin ? "/super-admin/messages" : "/admin/messages", "messages", "Pesan Masuk")}{superAdmin && link("accounts", "/super-admin/accounts", "users", "Kelola Akun Admin")}{link("activity", superAdmin ? "/super-admin/activity" : "/admin/activity", "activity", "Log Aktivitas")}</nav><div className="sidebar-bottom"><div className="sidebar-profile"><div className="sidebar-avatar">{user.name.slice(0, 1).toUpperCase()}</div><div><b>{user.name}</b><span>{user.email}</span><small>{user.role === "SUPER_ADMIN" ? "SUPER ADMIN" : "ADMIN"}</small></div></div><a href="/dashboard" className="side-link"><Icon name="layers"/><span>Dashboard Peta</span></a><button className="side-link side-logout" onClick={logout}><Icon name="logout"/><span>Keluar</span></button></div></aside>{children}</div>;
+  return <div className="admin-shell"><aside className="admin-sidebar"><button type="button" className="admin-menu-toggle" aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span>☰</span></button><div className="admin-logo"><img className="admin-logo-image" src="/logo/logo_kkn.png" alt="Logo WebGIS PETANG"/><span>WebGIS <b>PETANG</b></span></div><p className="sidebar-label">ADMIN PANEL</p><nav className={`admin-nav ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)}>{link("layers", "/admin", "layers", "Manajemen Layer")}{link("messages", superAdmin ? "/super-admin/messages" : "/admin/messages", "messages", "Pesan Masuk")}{superAdmin && link("accounts", "/super-admin/accounts", "users", "Kelola Akun Admin")}{link("activity", superAdmin ? "/super-admin/activity" : "/admin/activity", "activity", "Log Aktivitas")}</nav><div className="sidebar-bottom"><div className="sidebar-profile"><div className="sidebar-avatar">{user.name.slice(0, 1).toUpperCase()}</div><div><b>{user.name}</b><span>{user.email}</span><small>{user.role === "SUPER_ADMIN" ? "SUPER ADMIN" : "ADMIN"}</small></div></div><a href="/dashboard" className="side-link"><Icon name="layers"/><span>Dashboard Peta</span></a><button className="side-link side-logout" onClick={logout}><Icon name="logout"/><span>Keluar</span></button></div></aside>{children}</div>;
 }

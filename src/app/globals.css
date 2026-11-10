@@ -62,6 +62,188 @@ a { color: inherit; text-decoration: none; }
   .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
 }
 
+/* Admin breakpoints must be last so they are not overridden by legacy rules. */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .admin-sidebar { width: 220px !important; flex-basis: 220px !important; }
+  .admin-main { width: calc(100% - 220px) !important; margin-left: 220px !important; padding: 22px 16px 32px !important; }
+  .admin-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .upload-bottom { grid-template-columns: minmax(0, 1fr); }
+  .table-tools { flex-wrap: wrap; }
+}
+@media (max-width: 680px) {
+  .admin-shell { display: block; width: 100%; min-width: 0; overflow-x: hidden; }
+  .admin-sidebar { width: 100% !important; min-height: 0; box-sizing: border-box; }
+  .admin-main, .admin-main.activity-main { width: 100% !important; margin: 0 !important; padding: 16px 12px 28px !important; box-sizing: border-box; overflow: hidden; }
+  .admin-nav { display: flex; max-width: 100%; overflow-x: auto; }
+  .admin-nav .side-link, .admin-nav .side-active { flex: 0 0 auto; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat-card { min-width: 0 !important; padding: 10px; }
+  .upload-panel, .layers-panel, .ops-panel, .account-management { width: 100%; box-sizing: border-box; }
+  .dropzone { min-height: 190px; padding: 16px 10px; }
+  .dropzone strong { font-size: 15px; line-height: 1.35; }
+  .color-swatches { gap: 10px; justify-content: space-between; }
+  .color-swatches span { width: 38px; height: 38px; }
+  .layer-table-wrap, .message-table-wrap, .activity-table-wrap, .message-reference-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Pastikan field pemilihan ikon tetap terlihat pada form upload mobile. */
+.upload-panel .field-grid > .icon-field-host {
+  display: block !important;
+  visibility: visible !important;
+  min-width: 0;
+  min-height: 76px;
+}
+
+@media (max-width: 680px) {
+  .upload-panel .field-grid > .icon-field-host {
+    width: 100%;
+    margin-top: 2px;
+  }
+  .upload-panel .icon-field-host .category-in-form,
+  .upload-panel .icon-field-host .category-in-form label,
+  .upload-panel .icon-field-host .category-in-form select {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Activity log: compact and balanced on narrow screens. */
+@media (max-width: 680px) {
+  .activity-page-content {
+    margin-top: 12px;
+  }
+  .activity-toolbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 13px;
+  }
+  .activity-toolbar input,
+  .activity-toolbar select {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+    height: 36px;
+    box-sizing: border-box;
+    font-size: 12px;
+  }
+  .activity-toolbar button {
+    width: 100%;
+    height: 38px;
+    box-sizing: border-box;
+  }
+  .activity-toolbar .activity-refresh {
+    grid-column: 1;
+    padding: 0;
+    font-size: 20px !important;
+  }
+  .activity-toolbar .activity-export {
+    grid-column: 2;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .activity-table-card {
+    margin-top: 16px;
+    border-radius: 13px;
+  }
+  .activity-table-heading {
+    gap: 10px;
+    padding: 13px 14px;
+  }
+  .activity-table-heading > div {
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .activity-table-heading h2 {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .activity-table-heading > b {
+    align-self: flex-start;
+    font-size: 10px;
+  }
+}
+
+/* Mobile admin navbar: fixed header with a collapsible hamburger menu. */
+@media (max-width: 680px) {
+  .admin-sidebar {
+    position: sticky !important;
+    top: 0;
+    z-index: 30;
+    padding: 8px 10px !important;
+    background: #fff;
+  }
+  .admin-sidebar .admin-logo {
+    position: relative;
+    width: calc(100% - 48px);
+    height: 42px;
+    margin: 0;
+    padding: 0 8px;
+  }
+  .admin-menu-toggle {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    z-index: 2;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #b9e5d9;
+    border-radius: 9px;
+    color: #078f78;
+    background: #effcf8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .admin-nav {
+    display: none !important;
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .admin-nav.open {
+    display: grid !important;
+    gap: 5px;
+  }
+  .admin-nav .side-link,
+  .admin-nav .side-active {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    justify-content: flex-start;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+  .admin-sidebar .sidebar-bottom {
+    display: none;
+  }
+  .admin-main { padding-top: 14px !important; }
+}
+@media (min-width: 681px) {
+  .admin-menu-toggle { display: none; }
+}
+
+@media (max-width: 680px) {
+  .admin-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 100 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+  .admin-main,
+  .admin-main.activity-main { padding-top: 76px !important; }
+  .admin-nav.open { max-height: calc(100svh - 68px); overflow-y: auto; }
+}
+
 @media (min-width: 481px) and (max-width: 1100px) {
   .dash > .location-panel { top: calc(31vh + 12px) !important; }
 }
@@ -461,6 +643,65 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
 }
 @media (max-width: 680px) {
   .admin-sidebar { position: relative; }
+}
+
+/* Final admin responsive polish. */
+@media (min-width: 681px) and (max-width: 1100px) {
+  .admin-sidebar {
+    width: 220px;
+    flex-basis: 220px;
+  }
+  .admin-main {
+    width: calc(100% - 220px);
+    margin-left: 220px;
+    padding: 22px 16px 32px;
+  }
+  .admin-logo { padding-inline: 8px; }
+  .admin-logo span { font-size: 13px; }
+  .admin-nav .side-link,
+  .admin-nav .side-active { padding-inline: 12px; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .upload-bottom { grid-template-columns: minmax(0, 1fr); }
+  .validation-row { align-items: flex-start; flex-wrap: wrap; }
+  .validation-row .save-btn { margin-left: 49px; }
+  .layers-head { gap: 12px; }
+  .table-tools { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media (max-width: 680px) {
+  .admin-shell { overflow-x: hidden; }
+  .admin-main { overflow: hidden; }
+  .admin-logo { max-width: 100%; }
+  .admin-nav { margin-inline: -2px; padding-inline: 2px; }
+  .admin-nav .side-link,
+  .admin-nav .side-active { flex: 0 0 auto; }
+  .sidebar-profile b,
+  .sidebar-profile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .admin-intro { margin-inline: 0; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-card { min-width: 0; }
+  .upload-panel,
+  .layers-panel,
+  .ops-panel,
+  .account-management { width: 100%; box-sizing: border-box; }
+  .panel-title { gap: 9px; }
+  .upload-title-icon { width: 44px; height: 44px; flex: 0 0 44px; }
+  .dropzone { min-height: 190px; padding: 16px 10px; }
+  .dropzone strong { font-size: 15px; line-height: 1.35; }
+  .dropzone p { font-size: 12px; line-height: 1.4; }
+  .color-panel { min-height: 0; }
+  .color-swatches { gap: 10px; justify-content: space-between; }
+  .color-swatches span { width: 38px; height: 38px; }
+  .layer-table-wrap,
+  .message-table-wrap,
+  .activity-table-wrap,
+  .message-reference-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .layer-table,
+  .message-table,
+  .activity-table,
+  .message-reference-table { min-width: 700px; }
+  .edit-layer-modal { width: min(100%, 520px); max-height: calc(100svh - 20px); }
 }
 
 /* Light mint admin theme from the supplied dashboard reference. */
@@ -1540,4 +1781,27 @@ th { font-size: .8rem; color: var(--mute); font-weight: 600; }
   .dash > .basemap-card { top: calc(31vh + 44vh + 32px) !important; bottom: auto !important; width: 270px !important; }
   .mobile-map-tools { display: none !important; }
   .dash .maplibregl-ctrl-top-right { top: 10px !important; right: 10px !important; }
+}
+
+@media (min-width: 681px) and (max-width: 1100px) {
+  .admin-sidebar { width: 220px !important; flex-basis: 220px !important; }
+  .admin-main { width: calc(100% - 220px) !important; margin-left: 220px !important; padding: 22px 16px 32px !important; }
+  .admin-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .upload-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .admin-shell { display: block; width: 100%; min-width: 0; overflow-x: hidden; }
+  .admin-sidebar { width: 100% !important; min-height: 0; box-sizing: border-box; }
+  .admin-main, .admin-main.activity-main { width: 100% !important; margin: 0 !important; padding: 16px 12px 28px !important; box-sizing: border-box; overflow: hidden; }
+  .admin-nav { display: flex; max-width: 100%; overflow-x: auto; }
+  .admin-nav .side-link, .admin-nav .side-active { flex: 0 0 auto; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat-card { min-width: 0 !important; padding: 10px; }
+  .upload-panel, .layers-panel, .ops-panel, .account-management { width: 100%; box-sizing: border-box; }
+  .dropzone { min-height: 190px; padding: 16px 10px; }
+  .dropzone strong { font-size: 15px; line-height: 1.35; }
+  .color-swatches { gap: 10px; justify-content: space-between; }
+  .color-swatches span { width: 38px; height: 38px; }
+  .layer-table-wrap, .message-table-wrap, .activity-table-wrap, .message-reference-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
