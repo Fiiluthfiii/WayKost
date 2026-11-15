@@ -1,51 +1,6 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import AboutSection, { type AboutDepthProfile } from "@/components/AboutSection";
-import LandingNav from "@/components/LandingNav";
-
-export const dynamic = "force-dynamic";
-
-type AboutWindrose = { month: number; svgContent: string; dominantDirection: string; dominantFrequency: string; calm: string; season: string; waveHeight: string; period: string };
-
-function cleanWindroseSvg(svg: string) {
-  return svg.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/\son[a-z]+\s*=\s*(['"]).*?\1/gi, "").replace(/javascript:/gi, "");
-}
-
-function getDepthProfile(value: unknown): AboutDepthProfile | null {
-  const root = value && typeof value === "object" ? value as { features?: unknown[] } : {};
-  const features = Array.isArray(root.features) ? root.features : [];
-  const values = features.flatMap((feature) => {
-    const properties = feature && typeof feature === "object" && "properties" in feature
-      ? (feature as { properties?: unknown }).properties : null;
-    if (!properties || typeof properties !== "object") return [];
-    const props = properties as Record<string, unknown>;
-    return ["depth_min", "depth_max", "depth", "depth_m", "kedalaman", "kedalaman_m"]
-      .map((key) => Number(props[key]))
-      .filter((number) => Number.isFinite(number));
-  });
-  if (!values.length) return null;
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = Math.max(max - min, 0);
-  const marks = [min, min + span * 0.2, min + span * 0.4, min + span * 0.7, max];
-  return { min, max, marks, contours: features.length };
-}
-
-export default async function AboutPage() {
-  const datasets = await prisma.dataset.findMany({ where: { isActive: true }, select: { name: true, category: true, featureCount: true, geojson: true } });
-  const bathymetry = datasets.find((dataset) => /batimetri|kedalaman/i.test(`${dataset.name} ${dataset.category}`));
-  const depthProfile = bathymetry ? getDepthProfile(bathymetry.geojson) : null;
-  const currentMonth = new Date().getMonth() + 1;
-  const windroseRow = (await prisma.$queryRaw<Array<AboutWindrose>>`SELECT "month", "svgContent", "dominantDirection", "dominantFrequency", "calm", "season", "waveHeight", "period" FROM "Windrose" WHERE "month" = ${currentMonth} LIMIT 1`)[0] ?? null;
-  const windrose = windroseRow ? { ...windroseRow, svgContent: cleanWindroseSvg(windroseRow.svgContent) } : null;
-  const evacuationCount = datasets.filter((dataset) => /evakuasi/i.test(`${dataset.name} ${dataset.category}`)).reduce((sum, dataset) => sum + dataset.featureCount, 0);
-  const tourismCount = datasets.filter((dataset) => /wisata|dermaga|fasilitas/i.test(`${dataset.name} ${dataset.category}`)).reduce((sum, dataset) => sum + dataset.featureCount, 0);
-  return <main className="landing-page about-page">
-    <LandingNav />
-    <header className="landing-nav fixed-landing-nav"><Link href="/" className="landing-brand"><img className="brand-itera" src="/logo/logo_itera.png" alt="Logo ITERA"/><img className="brand-petang" src="/logo/logo_kkn.png" alt="Logo PETANG"/><span>WebGIS <b>PETANG</b></span></Link><nav><Link href="/">Beranda</Link><Link href="/about">Tentang</Link><Link href="/profile">Profile Desa</Link><Link href="/contact">Kontak</Link></nav><Link href="/dashboard" className="landing-nav-cta">Buka WebGIS ↗</Link></header>
-    <div className="about-page-spacer" />
-    <AboutSection depthProfile={depthProfile} windrose={windrose}/>
-    <section className="landing-cta"><div><span>AKSES LANGSUNG TANPA UNDUH</span><h2>Jelajahi Kontur Kedalaman & Koridor Maritim Sekarang</h2><p>Aktifkan layer peta interaktif dan temukan informasi spasial pesisir Desa Batu Menyan.</p></div><div className="cta-actions"><Link href="/dashboard">Buka Peta Interaktif</Link><Link href="/profile">Profil Desa</Link></div></section>
-    <footer className="landing-footer"><div><strong><img src="/logo/logo_kkn.png" alt=""/> WebGIS PETANG</strong><p>Sistem Informasi Geografis Pesisir dan Kelautan Terpadu Desa Batu Menyan, Kecamatan Teluk Pandan, Kabupaten Pesawaran, Lampung.</p></div><div><b>Tautan Pintas</b><Link href="/">Beranda Portal</Link><Link href="/about">Tentang Sistem</Link><Link href="/profile">Profil Desa Batu Menyan</Link></div><div><b>Pusat Layanan</b><p>Kantor Pemerintah Desa Batu Menyan, Kec. Teluk Pandan, Kab. Pesawaran, Lampung 35450</p><a href="mailto:gis@batumenyan.desa.id">✉ gis@batumenyan.desa.id</a></div><small className="copyright">© 2025 Pemerintah Desa Batu Menyan · Teluk Pandan, Pesawaran.</small></footer>
-  </main>;
-}
+import WayKostHeader from "@/components/WayKostHeader";
+import WayKostFooter from "@/components/WayKostFooter";
+import KostInteractiveMap from "@/components/KostInteractiveMap";
+export default function AboutPage() { return <main className="wk-page"><WayKostHeader active="about"/><section className="wk-about-hero"><div className="wk-hero-kicker">◉ PROFIL WILAYAH <span/> DUSUN 7 WAY HUWІ</div><h1>Mengenal Dusun 7<br/><b>Desa Way Huwi</b></h1><p>Kawasan permukiman strategis tempat tinggal kampus Institut Teknologi Sumatera (ITERA). Ekosistem hunian, layanan publik, dan aktivitas akademika yang terhubung secara digital.</p><div className="wk-about-facts"><span>♧ <b>3–7 Menit</b><small>Jarak ke Gerbang ITERA</small></span><span>♢ <b>Zonasi Aman</b><small>Lingkungan binaan RT/RW</small></span></div></section><section className="wk-stat-row wk-about-stats"><Stat label="Lingkungan RT/RW Terdata" value="4 RT" note="Wilayah pelayanan Dusun 7"/><Stat label="Populasi Mahasiswa" value="±1.250" note="Estimasi penghuni kost"/><Stat label="Hunian Kost" value="148+" note="Kost terdata dan aktif"/><Stat label="Aksesibilitas" value="100%" note="Terhubung jalur utama"/></section><section className="wk-about-intro"><div><div className="wk-section-label">PROFIL WILAYAH &amp; SEJARAH SINGKAT</div><h2>Dari Ranah Agraris Menuju Pusat Pendidikan Perguruan Tinggi</h2><p>Dusun 7 Way Huwi terletak di kawasan strategis dekat Institut Teknologi Sumatera. Dahulu merupakan area perkebunan dan permukiman lokal, kini berkembang menjadi lingkungan hunian mahasiswa yang dinamis dan beragam.</p><p>Pertumbuhan ini membutuhkan tata kelola informasi yang terbuka, akurat, dan mudah diakses. WayKost hadir sebagai jembatan digital antara mahasiswa, pemilik hunian, dan perangkat dusun.</p><ul><li><b>Aksesibilitas Jejaring</b> Jalan lingkungan terhubung dengan jalur utama.</li><li><b>Kemitraan Keamanan</b> Kerja sama RT/RW dan aparatur dusun.</li></ul></div><div className="wk-about-map"><KostInteractiveMap compact/></div></section><section className="wk-aparatur"><div className="wk-centered-label">STRUKTUR ORGANISASI &amp; PELAYANAN</div><h2>Aparatur Pengurus Dusun 7</h2><p>Perangkat yang hadir mendampingi masyarakat dan memastikan lingkungan hunian berjalan tertib.</p><div className="wk-aparatur-grid">{["Pak Budi Santoso", "Bpk. H. Mulyono", "Bpk. Ahmad Dahlan", "Bpk. H. Sulaiman", "Bpk. Gunawan", "Bpk. Syamsul Bahri"].map((name, i) => <article key={name}><span className="wk-avatar">{String(i + 1).padStart(2, "0")}</span><small>KEPALA {i < 2 ? "DUSUN / RT" : "SEKSI"}</small><h3>{name}</h3><p>Pelayanan masyarakat dan koordinasi wilayah Dusun 7 Way Huwi.</p><Link href="/contact">Hubungi WA ↗</Link></article>)}</div></section><section className="wk-principles"><div className="wk-centered-label">KEPATUHAN, INKLUSI &amp; KEAMANAN BERSAMA</div><h2>Tata Tertib Hunian Sewa Dusun 7</h2><p>Berdasarkan peraturan Dusun dan kesepakatan bersama demi lingkungan Way Huwi yang tertib, aman, dan nyaman.</p><div className="wk-principle-grid">{[["◷","Wajib Lapor 1×24 Jam","Setiap penghuni baru wajib melapor kepada Ketua RT/RW."],["☾","Batas Jam Malam Pukul 22.00","Menjaga ketenangan dan kenyamanan lingkungan."],["♧","Kebersihan & Sampah Terpadu","Jaga kebersihan hunian dan ikuti jadwal pengangkutan."],["!","Bebas Narkoba, Miras, & Perjudian","Ciptakan lingkungan belajar yang sehat."],["♧","Cegah Calo & Penipuan Uang Muka","Pastikan data pemilik dan hunian terverifikasi."],["⌁","Tenggang Rasa & Suara Knalpot","Hormati masyarakat sekitar dan jam istirahat."]].map(([icon,title,text]) => <article key={title}><span>{icon}</span><small>PRINSIP WAYKOST</small><h3>{title}</h3><p>{text}</p></article>)}</div></section><section className="wk-about-cta"><div><b>Infrastruktur Digital untuk Hunian Berkelanjutan</b><h2>Transformasi Smart Village: Dari Data ke Nyata Menjadi Sistem Nyata</h2><p>WayKost hadir untuk menyediakan data hunian yang transparan dan membantu pengambilan kebijakan berbasis bukti.</p></div><Link href="/kost" className="wk-dark-button">Cari Kost Terverifikasi →</Link></section><WayKostFooter/></main>; }
+function Stat({ label, value, note }: { label: string; value: string; note: string }) { return <article><span className="wk-stat-icon">♧</span><small>{note}</small><strong>{value}</strong><p>{label}</p></article>; }

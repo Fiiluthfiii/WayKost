@@ -30,6 +30,63 @@ model User {
   datasets     Dataset[]
   windroses    Windrose[]
   activities   ActivityLog[]
+  kosts        Kost[]
+}
+
+enum TipeKost {
+  PUTRA
+  PUTRI
+  CAMPUR
+}
+
+enum StatusKost {
+  DRAFT
+  TERBIT
+}
+
+// Data utama pendataan kost. GeoJSON tetap disimpan di Dataset untuk layer peta pendukung.
+model Kost {
+  id              String       @id @default(cuid())
+  nama            String
+  slug            String       @unique
+  alamat          String
+  latitude        Float
+  longitude       Float
+  tipe            TipeKost
+  hargaMin        Int
+  hargaMax        Int?
+  jumlahKamar     Int?
+  kamarTersedia   Int?
+  fasilitas       String[]
+  deskripsi       String?
+  namaPemilik     String?
+  kontak          String?
+  tampilkanKontak Boolean      @default(false)
+  catatanInternal String?
+  status          StatusKost   @default(DRAFT)
+  deletedAt       DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  createdById     String?
+  createdBy       User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  foto            KostPhoto[]
+
+  @@index([status, deletedAt])
+  @@index([tipe])
+}
+
+model KostPhoto {
+  id         String   @id @default(cuid())
+  kostId     String
+  kost       Kost     @relation(fields: [kostId], references: [id], onDelete: Cascade)
+  objectKey  String
+  url        String?
+  originalName String
+  sortOrder  Int      @default(0)
+  isUtama    Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([kostId, sortOrder])
 }
 
 // Satu baris = satu file GeoJSON yang diupload admin (satu layer di peta).
