@@ -1,2 +1,39 @@
 import Link from "next/link";
-export default function WayKostFooter() { return <footer className="wk-footer"><div className="wk-footer-main"><div><Link href="/" className="wk-logo"><span className="wk-logo-mark">WK</span><span>Way<span>Kost</span><small>Way Huwi · Dusun 7</small></span></Link><p>Sistem informasi pendataan dan pemetaan hunian kost mahasiswa di Dusun 7, Desa Way Huwi.</p><div className="wk-tags"><span>WayKost Way Huwi</span><span>Data Terverifikasi</span></div></div><div><h4>Tautan Wilayah</h4><Link href="/kost">Katalog Kost Terverifikasi</Link><Link href="/peta">Peta Persebaran Kost</Link><Link href="/about">Profil Dusun 7</Link><Link href="/admin/login">Layanan Admin</Link></div><div><h4>Kontak Aparatur</h4><p>Balai Dusun 7, Desa Way Huwi<br/>Kec. Jati Agung, Lampung Selatan</p><p>Telp / WA: +62 821-7890-1234<br/>Email: dusun7.wayhuwi@lamsel.go.id</p></div><div><h4>Kolaborasi Riset</h4><p>Dikembangkan melalui kolaborasi program pengabdian masyarakat dan Pemerintah Desa Way Huwi.</p></div></div><div className="wk-footer-bottom"><span>© 2026 WayKost · Pemerintah Dusun 7 Way Huwi</span><span>Infrastruktur Ramah Pemukiman · Verifikasi Keamanan Lingkungan</span></div></footer>; }
+
+export default function WayKostFooter() {
+  return (
+    <footer className="wk-footer">
+      <div className="wk-footer-main">
+        <div>
+          <Link href="/" className="wk-logo">
+            <span className="wk-logo-mark">WK</span>
+            <span className="wk-logo-name">Kost Way Huwi<small>Dusun 7, Lampung Selatan</small></span>
+          </Link>
+          <p className="wk-footer-intro">Sistem Informasi Geografis dan Direktori Pemetaan Hunian Indekos Dusun 7, Desa Way Huwi, Kecamatan Jati Agung, Kabupaten Lampung Selatan. Membantu mahasiswa dan pendatang menemukan hunian terdekat dan terverifikasi.</p>
+          <span className="wk-footer-badge">Mitra Resmi Pemerintah Desa Way Huwi</span>
+        </div>
+        <div>
+          <h4>Navigasi Cepat</h4>
+          <nav className="wk-footer-nav">
+            <Link href="/">Beranda</Link>
+            <Link href="/kost">Katalog Indekos</Link>
+            <Link href="/peta">Peta Geografis (GIS)</Link>
+            <Link href="/about">Profil Wilayah Dusun 7</Link>
+          </nav>
+        </div>
+        <div>
+          <h4>Kontak &amp; Layanan</h4>
+          <div className="wk-footer-contact">
+            <p>Balai Desa Way Huwi, Jl. Terusan Ryacudu, Kec. Jati Agung, Lampung Selatan 35365</p>
+            <p>Email: dusun7.wayhuwi@gmail.com</p>
+            <p>WhatsApp Layanan: +62 821-7890-0007</p>
+          </div>
+        </div>
+      </div>
+      <div className="wk-footer-bottom">
+        <span>© 2025 Pemerintah Desa Way Huwi, Lampung Selatan. Seluruh hak cipta dilindungi.</span>
+        <span>SIG Direktori Indekos Berbasis Komunitas Terbuka</span>
+      </div>
+    </footer>
+  );
+}
