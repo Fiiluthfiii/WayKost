@@ -1,0 +1,2426 @@
+{
+  "360x800": {
+    "home": {
+      "innerW": 360,
+      "scrollW": 360,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 780,
+      "footerMinFont": 12,
+      "footerCols": "328px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 360,
+        "w": 328
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 360,
+      "scrollW": 360,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 780,
+      "footerMinFont": 12,
+      "footerCols": "328px",
+      "listGridCols": "328px",
+      "listTabs": {
+        "w": 144,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 304,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "filterFormHeight": 288,
+      "pagination": {
+        "h": 60,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 360,
+      "scrollW": 360,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 520,
+        "w": 360
+      },
+      "mapControls": {
+        "w": 300,
+        "h": 126,
+        "pct": 83
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 12
+      },
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 360,
+      "scrollW": 360,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 780,
+      "footerMinFont": 12,
+      "footerCols": "328px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "328px",
+        "pillars": "328px",
+        "steps": "288px",
+        "stats": "column / none"
+      },
+      "consoleErrors": []
+    }
+  },
+  "390x844": {
+    "home": {
+      "innerW": 390,
+      "scrollW": 390,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "358px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 360,
+        "w": 358
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 390,
+      "scrollW": 390,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "358px",
+      "listGridCols": "358px",
+      "listTabs": {
+        "w": 174,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 334,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "filterFormHeight": 288,
+      "pagination": {
+        "h": 60,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 390,
+      "scrollW": 390,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 520,
+        "w": 390
+      },
+      "mapControls": {
+        "w": 300,
+        "h": 126,
+        "pct": 77
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 12
+      },
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 390,
+      "scrollW": 390,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "none",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "358px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "358px",
+        "pillars": "358px",
+        "steps": "318px",
+        "stats": "column / none"
+      },
+      "consoleErrors": []
+    }
+  },
+  "430x932": {
+    "home": {
+      "innerW": 430,
+      "scrollW": 430,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "398px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 360,
+        "w": 398
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 430,
+      "scrollW": 430,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "398px",
+      "listGridCols": "398px",
+      "listTabs": {
+        "w": 214,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 374,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "filterFormHeight": 288,
+      "pagination": {
+        "h": 60,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 430,
+      "scrollW": 430,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 532,
+        "w": 430
+      },
+      "mapControls": {
+        "w": 300,
+        "h": 126,
+        "pct": 70
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 12
+      },
+      "mapLayersVisible": false,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 430,
+      "scrollW": 430,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 762,
+      "footerMinFont": 12,
+      "footerCols": "398px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "398px",
+        "pillars": "398px",
+        "steps": "358px",
+        "stats": "column / none"
+      },
+      "consoleErrors": []
+    }
+  },
+  "768x1024": {
+    "home": {
+      "innerW": 768,
+      "scrollW": 768,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 1,
+      "tapSmallNonInline": 1,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 724,
+      "footerMinFont": 12,
+      "footerCols": "736px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 420,
+        "w": 728
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": true,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 768,
+      "scrollW": 768,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 724,
+      "footerMinFont": 12,
+      "footerCols": "736px",
+      "listGridCols": "352px 352px",
+      "listTabs": {
+        "w": 375,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 680,
+        "h": 44,
+        "wrap": "nowrap",
+        "rows": 1
+      },
+      "filterFormHeight": 272,
+      "pagination": {
+        "h": 76,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 768,
+      "scrollW": 768,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 5,
+      "tapSmallNonInline": 5,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+          "w": 53,
+          "h": 15,
+          "text": "MapLibre"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > label:nth-of-type(1) > input",
+          "w": 20,
+          "h": 20,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > label:nth-of-type(2) > input",
+          "w": 20,
+          "h": 20,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > label:nth-of-type(3) > input",
+          "w": 20,
+          "h": 20,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > label:nth-of-type(4) > input",
+          "w": 20,
+          "h": 20,
+          "text": ""
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 696,
+        "w": 768
+      },
+      "mapControls": {
+        "w": 340,
+        "h": 265,
+        "pct": 44
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 12
+      },
+      "mapLayersVisible": true,
+      "mapPillsWrap": "nowrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 768,
+      "scrollW": 768,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 0,
+      "tapSmallNonInline": 0,
+      "tapWorstNonInline": [],
+      "tapInlineExamples": [],
+      "minFont": 12,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 0,
+      "textUnder12Samples": [],
+      "headerHeight": 108,
+      "navHeight": 45,
+      "navLinkRows": 1,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 68,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 86,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Peta Kost",
+          "w": 76,
+          "h": 44,
+          "top": 57
+        },
+        {
+          "text": "Tentang",
+          "w": 67,
+          "h": 44,
+          "top": 57
+        }
+      ],
+      "logoSmallFont": 12,
+      "logoSmallDisplay": "block",
+      "footerHeight": 724,
+      "footerMinFont": 12,
+      "footerCols": "736px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "384px 320px",
+        "pillars": "352px 352px",
+        "steps": "324px 324px",
+        "stats": "row / none"
+      },
+      "consoleErrors": []
+    }
+  },
+  "1024x768": {
+    "home": {
+      "innerW": 1024,
+      "scrollW": 1024,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 32,
+      "tapSmallNonInline": 32,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(1)",
+          "w": 95,
+          "h": 40,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-hero-actions:nth-of-type(2) > a.wk-home-btn:nth-of-type(1)",
+          "w": 153,
+          "h": 36,
+          "text": "Jelajahi Kost →"
+        },
+        {
+          "selector": "main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-hero-actions:nth-of-type(2) > a.wk-home-btn.ghost:nth-of-type(2)",
+          "w": 211,
+          "h": 36,
+          "text": "Lihat Peta Persebaran ↗"
+        },
+        {
+          "selector": "input#home-q",
+          "w": 378,
+          "h": 40,
+          "text": ""
+        },
+        {
+          "selector": "select#home-harga",
+          "w": 229,
+          "h": 40,
+          "text": "Semua Rentang HargaRp 400.000 - 750.000Rp 75"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 10,
+      "minFontSel": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+      "minFontText": "© OpenStreetMap | MapLibre",
+      "textUnder12": 42,
+      "textUnder12Samples": [
+        "10px main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+        "10px main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-eyebrow:nth-of-type(1)",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > aside.wk-home-coverage > div.wk-home-coverage-head:nth-of-type(1) > b",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > aside.wk-home-coverage > p",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(1) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(2) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(3) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(4) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-featured:nth-of-type(3) > div.wk-home-rail > div.wk-home-section-head:nth-of-type(1) > div > div.wk-home-label"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 95,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "216px 216px 216px 216px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 480,
+        "w": 984
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": true,
+      "mapPillsWrap": "wrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 1024,
+      "scrollW": 1024,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 29,
+      "tapSmallNonInline": 29,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(2)",
+          "w": 116,
+          "h": 40,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab.is-active:nth-of-type(1)",
+          "w": 72,
+          "h": 28,
+          "text": "Semua"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(2)",
+          "w": 59,
+          "h": 28,
+          "text": "Putri"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(3)",
+          "w": 63,
+          "h": 28,
+          "text": "Putra"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(4)",
+          "w": 129,
+          "h": 28,
+          "text": "Pasutri / Campur"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 11,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 38,
+      "textUnder12Samples": [
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-chip:nth-of-type(1)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-sep:nth-of-type(2)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-note:nth-of-type(3)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div.wk-list-hero-card:nth-of-type(2) > div > small",
+        "11px main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-chipbox:nth-of-type(2) > span.wk-list-chipbtn > b",
+        "11px div#fasilitas > span.wk-list-chips-label",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-results:nth-of-type(1) > div.wk-list-count:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-image:nth-of-type(1) > div.wk-card-badges > span.wk-room-badge:nth-of-type(1)",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-image:nth-of-type(1) > div.wk-card-badges > span.wk-type-badge:nth-of-type(2)",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-body:nth-of-type(2) > div.wk-facility-row:nth-of-type(2) > span:nth-of-type(1)"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 116,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "216px 216px 216px 216px",
+      "listGridCols": "312px 312px 312px",
+      "listTabs": {
+        "w": 375,
+        "h": 28,
+        "wrap": "wrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 936,
+        "h": 26,
+        "wrap": "wrap",
+        "rows": 1
+      },
+      "filterFormHeight": 242,
+      "pagination": {
+        "h": 68,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 1024,
+      "scrollW": 1024,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 27,
+      "tapSmallNonInline": 27,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a.active:nth-of-type(3)",
+          "w": 104,
+          "h": 40,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-side:nth-of-type(2) > a.wk-map-cta",
+          "w": 163,
+          "h": 36,
+          "text": "Lihat Daftar Kost →"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.putra.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(1)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.putri.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(2)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.campur.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(3)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 10,
+      "minFontSel": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+      "minFontText": "© OpenStreetMap | MapLibre",
+      "textUnder12": 20,
+      "textUnder12Samples": [
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > b",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > span",
+        "11px main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-copy:nth-of-type(1) > p",
+        "11px main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-side:nth-of-type(2) > span.wk-map-badge",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button.active:nth-of-type(1)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(2)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(3)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(4)"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 104,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 560,
+        "w": 1024
+      },
+      "mapControls": {
+        "w": 400,
+        "h": 219,
+        "pct": 39
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 11
+      },
+      "mapLayersVisible": true,
+      "mapPillsWrap": "wrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 1024,
+      "scrollW": 1024,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 13,
+      "tapSmallNonInline": 13,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(4)",
+          "w": 93,
+          "h": 40,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div:nth-of-type(1) > div.wk-about-cards:nth-of-type(2) > article.wk-about-contact-card:nth-of-type(3) > div > a",
+          "w": 167,
+          "h": 18,
+          "text": "dusun7.wayhuwi@gmail.com"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div:nth-of-type(1) > div.wk-about-cards:nth-of-type(2) > article.wk-about-contact-card:nth-of-type(4) > div > a.wk-about-inline-link",
+          "w": 151,
+          "h": 24,
+          "text": "Kirim Pesan Langsung →"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div.wk-about-faq:nth-of-type(2) > div.wk-about-cta:nth-of-type(3) > a",
+          "w": 133,
+          "h": 36,
+          "text": "Registrasi Kost"
+        },
+        {
+          "selector": "main.wk-page > footer.wk-footer > div.wk-footer-main:nth-of-type(1) > div:nth-of-type(2) > nav.wk-footer-nav > a:nth-of-type(1)",
+          "w": 216,
+          "h": 18,
+          "text": "Beranda"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 11,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 26,
+      "textUnder12Samples": [
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-about-hero:nth-of-type(1) > div.wk-about-rail.wk-about-hero-grid > div:nth-of-type(1) > div.wk-about-badge",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(1) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(3) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div.wk-about-visual:nth-of-type(2) > div.wk-about-photo > div > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(1) > div.wk-about-pillar-copy:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(1) > div.wk-about-pillar-foot:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(2) > div.wk-about-pillar-copy:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(2) > div.wk-about-pillar-foot:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(3) > div.wk-about-pillar-copy:nth-of-type(1) > small"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 93,
+          "h": 40,
+          "top": 12
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "216px 216px 216px 216px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "984px",
+        "pillars": "480px 480px",
+        "steps": "452px 452px",
+        "stats": "row / none"
+      },
+      "consoleErrors": []
+    }
+  },
+  "1280x800": {
+    "home": {
+      "innerW": 1280,
+      "scrollW": 1280,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 32,
+      "tapSmallNonInline": 32,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(1)",
+          "w": 95,
+          "h": 40,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-hero-actions:nth-of-type(2) > a.wk-home-btn:nth-of-type(1)",
+          "w": 153,
+          "h": 36,
+          "text": "Jelajahi Kost →"
+        },
+        {
+          "selector": "main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-hero-actions:nth-of-type(2) > a.wk-home-btn.ghost:nth-of-type(2)",
+          "w": 211,
+          "h": 36,
+          "text": "Lihat Peta Persebaran ↗"
+        },
+        {
+          "selector": "input#home-q",
+          "w": 475,
+          "h": 40,
+          "text": ""
+        },
+        {
+          "selector": "select#home-harga",
+          "w": 288,
+          "h": 40,
+          "text": "Semua Rentang HargaRp 400.000 - 750.000Rp 75"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 10,
+      "minFontSel": "main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+      "minFontText": "© OpenStreetMap | MapLibre",
+      "textUnder12": 42,
+      "textUnder12Samples": [
+        "10px main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+        "10px main.wk-page > section.wk-home-map-section:nth-of-type(4) > div.wk-home-rail > div.wk-home-map:nth-of-type(2) > div.wk-map-shell.compact:nth-of-type(1) > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > div.wk-home-hero-copy > div.wk-home-eyebrow:nth-of-type(1)",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > aside.wk-home-coverage > div.wk-home-coverage-head:nth-of-type(1) > b",
+        "11px main.wk-page > section.wk-home-hero:nth-of-type(1) > div.wk-home-rail.wk-home-hero-grid:nth-of-type(1) > aside.wk-home-coverage > p",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(1) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(2) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(3) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-stats:nth-of-type(2) > div.wk-home-rail > article:nth-of-type(4) > div.wk-home-stat-head > small",
+        "11px main.wk-page > section.wk-home-featured:nth-of-type(3) > div.wk-home-rail > div.wk-home-section-head:nth-of-type(1) > div > div.wk-home-label"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 95,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "280px 280px 280px 280px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 480,
+        "w": 1216
+      },
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": true,
+      "mapPillsWrap": "wrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "kost": {
+      "innerW": 1280,
+      "scrollW": 1280,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 29,
+      "tapSmallNonInline": 29,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(2)",
+          "w": 116,
+          "h": 40,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab.is-active:nth-of-type(1)",
+          "w": 72,
+          "h": 28,
+          "text": "Semua"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(2)",
+          "w": 59,
+          "h": 28,
+          "text": "Putri"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(3)",
+          "w": 63,
+          "h": 28,
+          "text": "Putra"
+        },
+        {
+          "selector": "main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-tabs:nth-of-type(1) > a.wk-list-tab:nth-of-type(4)",
+          "w": 129,
+          "h": 28,
+          "text": "Pasutri / Campur"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 11,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 38,
+      "textUnder12Samples": [
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-chip:nth-of-type(1)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-sep:nth-of-type(2)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div:nth-of-type(1) > div.wk-list-kicker > span.wk-list-kicker-note:nth-of-type(3)",
+        "11px main.wk-page > section.wk-list-hero:nth-of-type(1) > div.wk-list-rail.wk-list-hero-grid > div.wk-list-hero-card:nth-of-type(2) > div > small",
+        "11px main.wk-page > form.wk-list-filters > div.wk-list-rail > div.wk-list-filter-mid:nth-of-type(2) > div.wk-list-chipbox:nth-of-type(2) > span.wk-list-chipbtn > b",
+        "11px div#fasilitas > span.wk-list-chips-label",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-results:nth-of-type(1) > div.wk-list-count:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-image:nth-of-type(1) > div.wk-card-badges > span.wk-room-badge:nth-of-type(1)",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-image:nth-of-type(1) > div.wk-card-badges > span.wk-type-badge:nth-of-type(2)",
+        "11px main.wk-page > section.wk-list-rail:nth-of-type(2) > div.wk-list-grid:nth-of-type(2) > article.wk-kost-card:nth-of-type(1) > div.wk-card-body:nth-of-type(2) > div.wk-facility-row:nth-of-type(2) > span:nth-of-type(1)"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 116,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "280px 280px 280px 280px",
+      "listGridCols": "389.328px 389.328px 389.344px",
+      "listTabs": {
+        "w": 375,
+        "h": 28,
+        "wrap": "wrap",
+        "rows": 1
+      },
+      "listChips": {
+        "w": 1168,
+        "h": 26,
+        "wrap": "wrap",
+        "rows": 1
+      },
+      "filterFormHeight": 182,
+      "pagination": {
+        "h": 68,
+        "rows": 2
+      },
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "peta": {
+      "innerW": 1280,
+      "scrollW": 1280,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 27,
+      "tapSmallNonInline": 27,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a.active:nth-of-type(3)",
+          "w": 104,
+          "h": 40,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > nav > a:nth-of-type(4)",
+          "w": 87,
+          "h": 36,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-side:nth-of-type(2) > a.wk-map-cta",
+          "w": 163,
+          "h": 36,
+          "text": "Lihat Daftar Kost →"
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.putra.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(1)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.putri.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(2)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        },
+        {
+          "selector": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-canvas-container.maplibregl-interactive.maplibregl-touch-drag-pan.maplibregl-touch-zoom-rotate:nth-of-type(1) > button.wk-map-marker.campur.maplibregl-marker.maplibregl-marker-anchor-center:nth-of-type(3)",
+          "w": 24,
+          "h": 24,
+          "text": ""
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 10,
+      "minFontSel": "main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+      "minFontText": "© OpenStreetMap | MapLibre",
+      "textUnder12": 20,
+      "textUnder12Samples": [
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-canvas.maplibregl-map:nth-of-type(1) > div.maplibregl-control-container:nth-of-type(2) > div.maplibregl-ctrl-bottom-right:nth-of-type(4) > details.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show > div.maplibregl-ctrl-attrib-inner > a",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > b",
+        "10px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-layers:nth-of-type(2) > span",
+        "11px main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page.wk-map-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-copy:nth-of-type(1) > p",
+        "11px main.wk-page.wk-map-page > section.wk-map-heading:nth-of-type(1) > div.wk-map-heading-side:nth-of-type(2) > span.wk-map-badge",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button.active:nth-of-type(1)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(2)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(3)",
+        "11px main.wk-page.wk-map-page > div.wk-map-shell > div.wk-map-controls:nth-of-type(2) > div.wk-map-pills:nth-of-type(1) > button:nth-of-type(4)"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 104,
+          "h": 40,
+          "top": 12
+        },
+        {
+          "text": "Tentang",
+          "w": 87,
+          "h": 36,
+          "top": 14
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": null,
+      "footerMinFont": null,
+      "footerCols": null,
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": {
+        "h": 568,
+        "w": 1280
+      },
+      "mapControls": {
+        "w": 400,
+        "h": 219,
+        "pct": 31
+      },
+      "mapLegend": {
+        "h": 30,
+        "font": 11
+      },
+      "mapLayersVisible": true,
+      "mapPillsWrap": "wrap",
+      "aboutGrids": {
+        "context": null,
+        "pillars": null,
+        "steps": null,
+        "stats": null
+      },
+      "consoleErrors": []
+    },
+    "about": {
+      "innerW": 1280,
+      "scrollW": 1280,
+      "overflow": false,
+      "overflowEls": [],
+      "tapSmallTotal": 13,
+      "tapSmallNonInline": 13,
+      "tapWorstNonInline": [
+        {
+          "selector": "main.wk-page > header.wk-header > a.wk-logo",
+          "w": 187,
+          "h": 34,
+          "text": "WKKost Way HuwiDusun 7, Lampung Selatan"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(1)",
+          "w": 88,
+          "h": 36,
+          "text": "Beranda"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(2)",
+          "w": 107,
+          "h": 36,
+          "text": "Daftar Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a:nth-of-type(3)",
+          "w": 96,
+          "h": 36,
+          "text": "Peta Kost"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > nav > a.active:nth-of-type(4)",
+          "w": 93,
+          "h": 40,
+          "text": "Tentang"
+        },
+        {
+          "selector": "main.wk-page > header.wk-header > div.wk-header-actions > a.wk-admin-link",
+          "w": 124,
+          "h": 36,
+          "text": "Masuk Admin"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div:nth-of-type(1) > div.wk-about-cards:nth-of-type(2) > article.wk-about-contact-card:nth-of-type(3) > div > a",
+          "w": 167,
+          "h": 18,
+          "text": "dusun7.wayhuwi@gmail.com"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div:nth-of-type(1) > div.wk-about-cards:nth-of-type(2) > article.wk-about-contact-card:nth-of-type(4) > div > a.wk-about-inline-link",
+          "w": 151,
+          "h": 24,
+          "text": "Kirim Pesan Langsung →"
+        },
+        {
+          "selector": "section#kontak > div.wk-about-rail.wk-about-support-grid > div.wk-about-faq:nth-of-type(2) > div.wk-about-cta:nth-of-type(3) > a",
+          "w": 133,
+          "h": 36,
+          "text": "Registrasi Kost"
+        },
+        {
+          "selector": "main.wk-page > footer.wk-footer > div.wk-footer-main:nth-of-type(1) > div:nth-of-type(2) > nav.wk-footer-nav > a:nth-of-type(1)",
+          "w": 280,
+          "h": 18,
+          "text": "Beranda"
+        }
+      ],
+      "tapInlineExamples": [],
+      "minFont": 11,
+      "minFontSel": "main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+      "minFontText": "WK",
+      "textUnder12": 26,
+      "textUnder12Samples": [
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-mark:nth-of-type(1)",
+        "11px main.wk-page > header.wk-header > a.wk-logo > span.wk-logo-name:nth-of-type(2) > small",
+        "11px main.wk-page > section.wk-about-hero:nth-of-type(1) > div.wk-about-rail.wk-about-hero-grid > div:nth-of-type(1) > div.wk-about-badge",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(1) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div:nth-of-type(1) > div.wk-about-stats:nth-of-type(2) > article:nth-of-type(3) > span",
+        "11px main.wk-page > section.wk-about-context:nth-of-type(2) > div.wk-about-rail.wk-about-context-grid > div.wk-about-visual:nth-of-type(2) > div.wk-about-photo > div > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(1) > div.wk-about-pillar-copy:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(1) > div.wk-about-pillar-foot:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(2) > div.wk-about-pillar-copy:nth-of-type(1) > small",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(2) > div.wk-about-pillar-foot:nth-of-type(2) > span",
+        "11px main.wk-page > section.wk-about-focus:nth-of-type(3) > div.wk-about-rail > div.wk-about-pillars:nth-of-type(2) > article.wk-about-pillar:nth-of-type(3) > div.wk-about-pillar-copy:nth-of-type(1) > small"
+      ],
+      "headerHeight": 64,
+      "navHeight": 40,
+      "navLinkRows": 2,
+      "navLinks": [
+        {
+          "text": "Beranda",
+          "w": 88,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Daftar Kost",
+          "w": 107,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Peta Kost",
+          "w": 96,
+          "h": 36,
+          "top": 14
+        },
+        {
+          "text": "Tentang",
+          "w": 93,
+          "h": 40,
+          "top": 12
+        }
+      ],
+      "logoSmallFont": 11,
+      "logoSmallDisplay": "block",
+      "footerHeight": 322,
+      "footerMinFont": 11,
+      "footerCols": "280px 280px 280px 280px",
+      "listGridCols": null,
+      "listTabs": null,
+      "listChips": null,
+      "filterFormHeight": null,
+      "pagination": null,
+      "mapShell": null,
+      "mapControls": null,
+      "mapLegend": null,
+      "mapLayersVisible": null,
+      "mapPillsWrap": null,
+      "aboutGrids": {
+        "context": "700.688px 491.312px",
+        "pillars": "286px 286px 286px 286px",
+        "steps": "276px 276px 276px 276px",
+        "stats": "row / none"
+      },
+      "consoleErrors": []
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { prisma } from "@/lib/prisma";
 import WayKostHeader from "@/components/WayKostHeader";
 import WayKostFooter from "@/components/WayKostFooter";
@@ -9,6 +10,127 @@ export default async function Home() {
   let total = 0, putra = 0, putri = 0, campur = 0, latest: PublicKost[] = [];
   try { [total, putra, putri, campur] = await Promise.all([prisma.kost.count({ where: { status: "TERBIT", deletedAt: null } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "PUTRA" } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "PUTRI" } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "CAMPUR" } })]); latest = await prisma.kost.findMany({ where: { status: "TERBIT", deletedAt: null }, orderBy: { createdAt: "desc" }, take: 4 }) as unknown as PublicKost[]; } catch { /* fallback visual saat database belum berisi data */ }
   const cards = latest.length ? latest : demoKosts();
-  return <main className="wk-page"><WayKostHeader active="home"/><section className="wk-home-hero"><div className="wk-hero-kicker">◉ PORTAL RESMI HUNIAN MAHASISWA ITERA <span/> DUSUN 7 WAY HUWІ</div><h1>Temukan Kost Nyaman di Dusun 7, Desa Way Huwi — <b>Dekat KAMPUS ITERA</b></h1><p>Sistem pendataan terintegrasi perangkat desa Way Huwi dengan presisi geospasial,<br/>harga transparan, dan jaminan keamanan lingkungan rukun tetangga.</p><div className="wk-hero-search"><div className="wk-search-line">⌕ <span>Cari nama kost, lorong, RT 01–04, atau dekat gerbang ITERA...</span><button>Cari Hunian <b>→</b></button></div><div className="wk-search-filters"><label>KATEGORI PENGHUNI <span>Semua</span><span>Putra</span><span>Putri</span><span>Campur</span></label><label>RENTANG BIAYA / BLN <select><option>Semua Tarif</option><option>Rp 400.000 - 1.500.000</option></select></label><label>FASILITAS UTAMA <span>☑ WiFi Cepat</span><span>□ AC Dingin</span></label><label>JARAK TEMPUH ITERA <select><option>≤ 5 Menit Jalan Kaki</option></select></label></div></div></section><section className="wk-stat-row"><Stat icon="▦" label="Kost & Rumah Sewa Terdata" value={total || 148} note="RT 01–04"/><Stat icon="♢" label="Terverifikasi Mitra Aparatur" value="92%" note="Validasi Desa"/><Stat icon="⌖" label="Rata-rata dari Kampus ITERA" value="± 500m" note="Gerbang Utama"/><Stat icon="⌁" label="Berkoordinat Geospasial" value="100%" note="Presisi GIS"/></section><section className="wk-home-map-section"><div className="wk-map-preview"><KostInteractiveMap compact/></div><div className="wk-map-info"><small>▦ PETA SPASIAL DUSUN 7</small><h2>Peta Sebaran Kost Berbasis Jarak &amp; Aksesibilitas</h2><p>Pantau visual radius 250m, 500m, dan 1km dari gedung kuliah umum ITERA. Dilengkapi zonasi keamanan gang, jalur penerangan jalan umum, dan ketersediaan toko kelontong.</p><ul><li>Fitur radius lingkar berjalan kaki (Walkability)</li><li>Pin warna: Putra, Putri, Campur</li></ul><Link href="/peta" className="wk-dark-button">Buka Peta Interaktif Lengkap →</Link></div></section><section className="wk-recommend"><div className="wk-section-label">Pilihan Mahasiswa ITERA <span>Update Mingguan</span></div><div className="wk-section-title"><div><h2>Rekomendasi Kost Terverifikasi</h2><p>Hunian yang telah divalidasi langsung oleh Kepala Dusun &amp; RT setempat terkait legalitas dan keamanan lingkungan.</p></div><Link href="/kost">Lihat Semua {total || 148}+ Kost →</Link></div><div className="wk-card-grid">{cards.map((kost, index) => <KostCard key={kost.id} kost={kost} index={index}/>)}</div></section><section className="wk-guidance"><div className="wk-centered-label">PEMBERDAYAAN WILAYAH TERPADU</div><h2>Panduan Layanan Dusun 7 Way Huwi</h2><p>Dukungan tata kelola permukiman tertib, aman, dan nyaman bagi mahasiswa akademika dan masyarakat lokal.</p><div className="wk-guidance-grid"><article><span>♧</span><h3>Panduan Mahasiswa Baru ITERA</h3><p>Langkah aman memilih kost di Dusun 7 agar terhindar dari calo, penipuan uang muka (DP), dan ketidaksesuaian fasilitas.</p><ol><li>Cek <b>Terverifikasi RT/RW</b> untuk kepastian nomor kontak pemilik.</li><li>Gunakan fitur Peta Interaktif untuk menghitung estimasi waktu jalan kaki.</li><li>Laporkan penyalahgunaan data kepada Balai Dusun.</li></ol><Link href="/about">Unduh Booklet Panduan Mahasiswa (PDF) ↓</Link></article><article><span>♧</span><h3>Bagi Mitra Pemilik Kost Dusun 7</h3><p>Daftarkan hunian kost Anda dalam sistem inventarisasi desa secara gratis untuk memperoleh jangkauan calon penghuni.</p><ol><li>Hubungi Ketua RT setempat untuk pengambilan titik koordinat.</li><li>Dapatkan stiker verifikasi sistem untuk meningkatkan kepercayaan.</li><li>Fasilitasi pelaporan tamu dan pembayaran retribusi kebersihan.</li></ol><Link href="/admin/login" className="wk-dark-button">Daftarkan Hunian / Masuk Panel</Link></article></div></section><section className="wk-sdg"><b>SDGs Desa 9</b> <b>SDGs Desa 11</b><div><h3>Infrastruktur Digital &amp; Pemukiman Berkelanjutan</h3><p>WayKost hadir menghadirkan sistem informasi geospasial inklusif, aman, dan terjangkau bagi masyarakat Dusun 7.</p></div><span>Institut Teknologi Sumatera<br/>ITERA &amp; Desa Way Huwi</span></section><WayKostFooter/></main>;
+  return <main className="wk-page"><WayKostHeader active="home"/>
+
+    <section className="wk-home-hero">
+      <div className="wk-home-rail wk-home-hero-grid">
+        <div className="wk-home-hero-copy">
+          <div className="wk-home-eyebrow"><Icon name="diamond"/> INISIATIF PEMETAAN DIGITAL WILAYAH DUSUN 7</div>
+          <h1>Sistem Informasi &amp; Direktori Kost Dusun 7, Desa<br/>Way Huwi</h1>
+          <p>Inisiatif pemetaan spasial dan pendataan digital terpadu hunian indekos di kawasan Dusun 7, Way Huwi, Jati Agung, Lampung Selatan. Menyajikan data lokasi presisi, fasilitas nyata, dan transparansi ketersediaan hunian terdekat dari koridor kampus ITERA.</p>
+          <div className="wk-home-hero-actions">
+            <Link href="/kost" className="wk-home-btn">Jelajahi Kost <span aria-hidden="true">→</span></Link>
+            <Link href="/peta" className="wk-home-btn ghost">Lihat Peta Persebaran <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+        <aside className="wk-home-coverage">
+          <div className="wk-home-coverage-head"><span>CAKUPAN WILAYAH</span><b>Live Data</b></div>
+          <div className="wk-home-coverage-title"><strong>Dusun 7</strong><small>Way Huwi, Lampung Selatan</small></div>
+          <div className="wk-home-coverage-bar"><i style={{ width: "80%" }}/></div>
+          <p>92% hunian aktif terdaftar melalui verifikasi aparatur RT 01 s/d RT 04 Desa Way Huwi.</p>
+        </aside>
+      </div>
+
+      <div className="wk-home-rail">
+        <form className="wk-home-search" action="/kost" method="get">
+          <label className="wk-home-field" htmlFor="home-q"><span>Nama Kost atau Lokasi</span><input id="home-q" name="q" placeholder="Misal: Pondok Asri, dekat ITERA, Jl. Terusan..."/></label>
+          <label className="wk-home-field" htmlFor="home-harga"><span>Rentang Harga</span><select id="home-harga" name="harga" defaultValue=""><option value="">Semua Rentang Harga</option><option>Rp 400.000 - 750.000</option><option>Rp 750.000 - 1.500.000</option></select></label>
+          <label className="wk-home-field" htmlFor="home-tipe"><span>Tipe Kost</span><select id="home-tipe" name="tipe" defaultValue=""><option value="">Semua Tipe</option><option value="PUTRA">Putra</option><option value="PUTRI">Putri</option><option value="CAMPUR">Campur</option></select></label>
+          <button className="wk-home-search-btn" type="submit"><Icon name="search"/> Cari Kost</button>
+        </form>
+      </div>
+    </section>
+
+    <section className="wk-home-stats">
+      <div className="wk-home-rail">
+        <Stat icon="building" tag="RT 01 - 04" value="48+ Kost" note="Terdata &amp; Terverifikasi Lapangan"/>
+        <Stat icon="clock" tag="Update Realtime" value="120+ Kamar" note="Tersedia Siap Huni Tahun Ajaran Baru"/>
+        <Stat icon="pin" tag="GIS Terintegrasi" value="100% Akurat" note="Titik Koordinat Spasial Dusun 7"/>
+        <Stat icon="shield" tag="Legitimasi" value="Kemitraan Resmi" note="Pemerintah Desa Way Huwi"/>
+      </div>
+    </section>
+
+    <section className="wk-home-featured">
+      <div className="wk-home-rail">
+        <div className="wk-home-section-head">
+          <div>
+            <div className="wk-home-label"><Icon name="diamond"/> PILIHAN TERVERIFIKASI</div>
+            <h2>Indekos Rekomendasi di Dusun 7</h2>
+            <p>Hunian terpilih dengan ulasan positif, legalitas pendataan warga, dan aksesibilitas prima ke kampus ITERA.</p>
+          </div>
+          <Link href="/kost">Semua Katalog (48 Indekos) <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className="wk-home-card-grid">{cards.slice(0, 3).map((kost, index) => <KostCard key={kost.id} kost={kost} index={index}/>)}</div>
+      </div>
+    </section>
+
+    <section className="wk-home-map-section">
+      <div className="wk-home-rail">
+        <div className="wk-home-section-head">
+          <div>
+            <div className="wk-home-label"><Icon name="diamond"/> SIG PERSEBARAN WILAYAH</div>
+            <h2>Peta Spasial Dusun 7 Way Huwi</h2>
+            <p>Pantau distribusi hunian indekos berdasarkan jarak riil, kepadatan jalan gang, dan orientasi strategis.</p>
+          </div>
+          <Link href="/peta" className="wk-home-btn"><Icon name="map"/> Buka Peta Interaktif Lengkap</Link>
+        </div>
+        <div className="wk-home-map">
+          <KostInteractiveMap compact/>
+          <div className="wk-home-map-legend">
+            <span><i className="pin"/>Kost Aktif</span>
+            <span><i className="border"/>Batas Dusun 7</span>
+            <span><i className="corridor"/>Koridor ITERA</span>
+          </div>
+          <article className="wk-home-map-pop">
+            <div className="wk-home-map-pop-head"><b>Pin Aktif #07</b><strong>Rp 850.000 <small>/ bln</small></strong></div>
+            <h3>Kost Graha Mahasiswa 7</h3>
+            <p><Icon name="pin"/> RT 01 Dusun 7 (350 meter dari Kampus Utama)</p>
+            <div className="wk-home-map-pop-foot"><span>Fasilitas: AC, WiFi, KM Dalam</span><Link href="/peta">Rincian ›</Link></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section className="wk-home-pillars">
+      <div className="wk-home-rail">
+        <div className="wk-home-section-head">
+          <div>
+            <div className="wk-home-label"><Icon name="diamond"/> TIGA PILAR PELAYANAN</div>
+            <h2>Mengapa Menggunakan Direktori Desa Way Huwi?</h2>
+            <p>Bukan sekadar iklan komersial umum. Platform ini dibangun atas komitmen keamanan ketertiban lingkungan dan kemudahan hidup mahasiswa di Dusun 7.</p>
+          </div>
+        </div>
+        <div className="wk-home-pillar-grid">
+          <Pillar icon="list" title="Transparansi Data &amp; Harga" body="Semua informasi harga, ketersediaan kamar, dan aturan sewa disinkronkan langsung dengan pemilik hunian tanpa perantara liar atau markup sepihak." items={["Verifikasi harga berkala tiap semester", "Foto asli kondisi interior & fasilitas"]}/>
+          <Pillar icon="search" title="Pencarian Mudah untuk Mahasiswa" body="Dilengkapi filter presisi menurut perkiraan waktu tempuh berkendara atau jalan kaki menuju gedung kuliah, rute jalan utama Ryacudu, dan opsi gender." items={["Navigasi langsung via Google Maps", "Koneksi kontak WhatsApp pengelola sah"]}/>
+          <Pillar icon="home" title="Integrasi Administrasi Desa" body="Mendukung pelaporan tertib kependudukan pendatang baru bersama Kepala Dusun 7 dan pengurus RT setempat demi menjamin keamanan warga selama tinggal." items={["Pengawasan keamanan lingkungan terpadu", "Dukungan pengaduan resmi pamong desa"]}/>
+        </div>
+        <div className="wk-home-partner">
+          <div className="wk-home-partner-copy"><span className="wk-home-partner-icon" aria-hidden="true"><Icon name="mail"/></span><div><h3>Pemilik Kost di Dusun 7 Belum Terdata?</h3><p>Daftarkan hunian sewa Anda ke sistem informasi resmi desa tanpa biaya administrasi pendaftaran.</p></div></div>
+          <Link href="/about#kontak">Hubungi Operator Desa <span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+    </section>
+
+    <WayKostFooter/>
+  </main>;
 }
-function Stat({ icon, label, value, note }: { icon: string; label: string; value: string | number; note: string }) { return <article><span className="wk-stat-icon">{icon}</span><small>{note}</small><strong>{value}</strong><p>{label}</p></article>; }
+
+type IconName = "diamond" | "building" | "clock" | "pin" | "shield" | "search" | "map" | "list" | "home" | "mail";
+const iconPaths: Record<IconName, ReactNode> = {
+  diamond: <path d="M12 3l7 9-7 9-7-9z"/>,
+  building: <><path d="M4 21V5l8-2 8 2v16"/><path d="M4 21h16"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h2M14 16h2"/></>,
+  clock: <><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></>,
+  pin: <><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></>,
+  shield: <><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></>,
+  search: <><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></>,
+  map: <><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></>,
+  list: <><path d="M5 6h14M5 12h14M5 18h9"/><path d="M19 16l2 2-2 2"/></>,
+  home: <><path d="M4 10l8-7 8 7v10h-5v-6H9v6H4z"/></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></>,
+};
+function Icon({ name }: { name: IconName }) { return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{iconPaths[name]}</svg>; }
+
+function Stat({ icon, tag, value, note }: { icon: IconName; tag: string; value: string; note: string }) { return <article><div className="wk-home-stat-head"><Icon name={icon}/><small>{tag}</small></div><strong>{value}</strong><p>{note}</p></article>; }
+
+function Pillar({ icon, title, body, items }: { icon: IconName; title: string; body: string; items: string[] }) { return <article><span className="wk-home-pillar-icon" aria-hidden="true"><Icon name={icon}/></span><h3>{title}</h3><p>{body}</p><ul>{items.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></article>; }
