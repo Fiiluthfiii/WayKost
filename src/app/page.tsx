@@ -5,6 +5,7 @@ import WayKostHeader from "@/components/WayKostHeader";
 import WayKostFooter from "@/components/WayKostFooter";
 import KostCard, { demoKosts, type PublicKost } from "@/components/KostCard";
 import KostInteractiveMap from "@/components/KostInteractiveMap";
+import "./home-map.css";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   let total = 0, putra = 0, putri = 0, campur = 0, latest: PublicKost[] = [];

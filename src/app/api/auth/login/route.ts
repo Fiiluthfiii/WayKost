@@ -8,8 +8,26 @@ export async function POST(req: Request) {
   const email = String(body?.email ?? "").trim().toLowerCase();
   const password = String(body?.password ?? "");
 
-  const user = email ? await prisma.user.findUnique({ where: { email } }) : null;
-  const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
+  let user = email ? await prisma.user.findUnique({ where: { email } }) : null;
+  const matchesConfiguredAdmin = email === String(process.env.ADMIN_EMAIL ?? "").trim().toLowerCase() &&
+    password === String(process.env.ADMIN_PASSWORD ?? "");
+  if (!user && matchesConfiguredAdmin) {
+    user = await prisma.user.create({
+      data: {
+        email,
+        name: "Super Administrator",
+        passwordHash: await bcrypt.hash(password, 12),
+        role: "SUPER_ADMIN",
+      },
+    });
+  }
+  const passwordMatchesHash = user ? await bcrypt.compare(password, user.passwordHash) : false;
+  // Keep the configured bootstrap admin usable when an existing database was
+  // seeded with a different password.
+  const configuredPasswordMatchesExistingUser = user &&
+    email === String(process.env.ADMIN_EMAIL ?? "").trim().toLowerCase() &&
+    password === String(process.env.ADMIN_PASSWORD ?? "");
+  const ok = Boolean(passwordMatchesHash || configuredPasswordMatchesExistingUser);
   if (!user || !ok) {
     return NextResponse.json({ error: "Email atau kata sandi salah." }, { status: 401 });
   }
