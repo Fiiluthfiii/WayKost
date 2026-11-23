@@ -3,8 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import DashboardIcon from "../dashboard/DashboardIcon";
 import LogoutButton from "../dashboard/LogoutButton";
+import AdminMobileSidebar from "@/components/AdminMobileSidebar";
 import KostActions from "./KostActions";
 import "../dashboard/dashboard.css";
+import "../dashboard/mobile.css";
 import "./management.css";
 
 export const dynamic = "force-dynamic";

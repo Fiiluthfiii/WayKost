@@ -1,0 +1,147 @@
+/* Final responsive pass. This file is loaded after the legacy page styles so
+   every route shares the same gutters, overflow rules, and breakpoint behavior. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, video { max-width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+
+/* Single WayKost brand asset used across the public, map, and admin shells. */
+img[src="/logo/logo_itera.png"], img[src="/logo/logo_kkn.png"] {
+  content: url("/logo/logo-waykost.png");
+  object-fit: contain;
+}
+.brand::before, .admin-logo::before { background-image: url("/logo/logo-waykost.png") !important; }
+.wk-logo-mark {
+  color: transparent !important;
+  background: var(--wk-soft-2) url("/logo/logo-waykost.png") center / 78% 78% no-repeat !important;
+}
+.wkd-brand-mark, .wkd-mobile-bar .wkd-brand-mark {
+  background: #eef3ff url("/logo/logo-waykost.png") center / 78% 78% no-repeat !important;
+}
+.wkd-brand-mark svg, .wkd-mobile-bar .wkd-brand-mark svg { display: none; }
+
+@media (max-width: 900px) {
+  .wk-header { position: fixed !important; top: 0; left: 0; right: 0; z-index: 100; min-height: 60px; height: 60px; padding: 7px 14px !important; gap: 8px !important; box-shadow: 0 4px 18px #10233e18; }
+  .wk-header .wk-logo { min-width: 0; flex: 1; gap: 8px; overflow: hidden; }
+  .wk-header .wk-logo > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+  .wk-header .wk-logo small { font-size: 9px; }
+  .wk-header-actions { display: none; }
+  .wk-menu-toggle { display: flex !important; width: 38px; height: 38px; flex: 0 0 38px; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 0; border: 1px solid #dbe5f0; border-radius: 9px; color: #10233e; background: #fff; }
+  .wk-menu-toggle span { display: block; width: 17px; height: 2px; border-radius: 2px; background: currentColor; }
+  .wk-header nav { position: absolute !important; top: 60px; right: 10px; left: 10px; display: none !important; flex-direction: column; align-items: stretch; gap: 3px !important; padding: 10px !important; border: 1px solid #dfe7f1 !important; border-radius: 0 0 13px 13px; background: #fff; box-shadow: 0 12px 26px #10233e2b; }
+  .wk-header nav.is-open { display: flex !important; }
+  .wk-header nav a { display: flex; align-items: center; min-height: 42px; padding: 0 14px !important; border-radius: 8px; font-size: 12px !important; }
+  .wk-header nav a:hover, .wk-header nav a.active { color: #10233e; background: #eaf1ff; }
+  .wk-header nav .wk-mobile-admin-link { display: flex !important; justify-content: center; margin-top: 5px; color: #fff !important; background: #152942 !important; font-weight: 700; }
+
+  .wk-page > .wk-home-hero,
+  .wk-page:has(.wk-list-hero) > .wk-list-hero { padding-top: 88px; }
+  .wk-page .wk-home-rail, .wk-page .wk-list-rail { width: min(100% - 28px, 760px); }
+  .wk-home-hero-grid, .wk-home-map-section { grid-template-columns: 1fr; }
+  .wk-home-coverage { width: 100%; }
+  .wk-home-search { width: 100%; }
+  .wk-home-stats, .wk-home-card-grid, .wk-home-pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-list-hero-grid { flex-direction: column; align-items: flex-start; }
+  .wk-list-hero-card { align-self: stretch; }
+  .wk-list-filter-top { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(150px, .5fr)); }
+  .wk-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .wk-list-owner { align-items: flex-start; flex-direction: column; }
+  .wk-list-owner > a { width: 100%; text-align: center; }
+  .wk-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .wk-page > .wk-home-hero,
+  .wk-page:has(.wk-list-hero) > .wk-list-hero { padding-top: 78px; }
+  .wk-home-stats, .wk-home-card-grid, .wk-home-pillar-grid, .wk-list-grid, .wk-footer-main { grid-template-columns: 1fr; }
+  .wk-home-rail, .wk-list-rail { width: calc(100% - 24px) !important; }
+  .wk-home-hero { padding-bottom: 28px; }
+  .wk-home-hero h1 { font-size: clamp(28px, 9vw, 38px); line-height: 1.15; }
+  .wk-home-hero-actions { width: 100%; flex-direction: column; align-items: stretch; }
+  .wk-home-btn { justify-content: center; width: 100%; }
+  .wk-home-search-fields { grid-template-columns: 1fr !important; }
+  .wk-home-map-section { padding: 0 12px; }
+  .wk-home-map { min-height: 280px; }
+  .wk-list-hero { padding-bottom: 30px; }
+  .wk-list-hero h1 { font-size: 29px; line-height: 1.18; }
+  .wk-list-hero p { font-size: 13px; }
+  .wk-list-filter-top { grid-template-columns: 1fr; }
+  .wk-list-filter-mid { align-items: stretch; flex-direction: column; }
+  .wk-list-tabs { overflow-x: auto; padding-bottom: 3px; white-space: nowrap; }
+  .wk-list-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; white-space: nowrap; }
+  .wk-list-results { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .wk-list-view { align-self: stretch; }
+  .wk-list-view a { flex: 1; justify-content: center; }
+  .wk-list-pagination { align-items: stretch; flex-direction: column; }
+  .wk-list-pages { justify-content: space-between; }
+  .wk-footer { padding-bottom: 76px; }
+  .wk-footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
+
+  .kost-map-dashboard { min-height: calc(100svh - 60px); padding-top: 0; }
+  .wk-map-page .kost-map-dashboard { margin-top: 60px; min-height: calc(100svh - 60px); }
+  .kost-map-toolbar { gap: 8px; padding: 9px 10px; }
+  .kost-map-search { width: 100%; height: 38px; }
+  .kost-map-filters { width: 100%; gap: 6px; overflow-x: auto; }
+  .kost-map-filters button { flex: 0 0 auto; min-height: 34px; }
+  .kost-map-shell { min-height: calc(100svh - 176px) !important; }
+  .kost-map-detail { right: 8px; bottom: 8px; left: 8px; max-height: min(56svh, 520px); border-radius: 14px; }
+  .kost-detail-top { padding: 12px 13px 9px; }
+  .kost-detail-photo { height: 145px; margin: 0 12px; }
+  .kost-detail-body { padding: 12px 13px; }
+  .kost-detail-body h2 { font-size: 18px; }
+  .kost-detail-stats { padding: 10px; }
+  .kost-detail-facilities { grid-template-columns: 1fr 1fr; }
+  .kost-map-mode { top: 8px; right: 8px; }
+  .kost-map-legend { right: 8px; bottom: calc(min(56svh, 520px) + 18px); left: 8px; overflow-x: auto; }
+  .kost-map-shell .maplibregl-ctrl-top-right { top: 8px; right: 78px; }
+}
+
+@media (max-width: 430px) {
+  .wk-logo-mark { width: 30px !important; height: 30px !important; }
+  .wk-header .wk-logo > span:last-child { font-size: 13px; }
+  .wk-home-coverage { padding: 13px; }
+  .wk-list-hero-card { width: 100%; }
+  .kost-detail-facilities { grid-template-columns: 1fr; }
+  .kost-detail-stats { grid-template-columns: 1fr; gap: 9px; }
+  .kost-detail-stats > div + div { padding-top: 9px; padding-left: 0; border-top: 1px solid #dce5ef; border-left: 0; }
+}
+
+/* GIS dataset dashboard: map remains usable while panels stack cleanly. */
+@media (max-width: 1100px) {
+  .dash { height: auto; min-height: 100svh; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .dash { grid-template-columns: minmax(240px, 30vw) minmax(0, 1fr); }
+  .dash > .map-wrap { min-height: 100svh; }
+  .dash .sidebar, .dash > .location-panel, .dash > .basemap-card { width: auto !important; }
+}
+
+/* Admin shell and the shared kost form on tablets/phones. */
+@media (max-width: 1023px) {
+  .wkd-main { min-width: 0; }
+  .wkd-content { overflow-x: hidden; }
+  .wkd-management .wkd-topbar-right { min-width: 0; }
+  .wkd-management .wkd-user-text { display: none; }
+  .wkd-management .wkd-crumb-text, .wkd-management .wkd-crumb-sep { display: none; }
+  .kost-page-heading, .kost-form-heading { align-items: flex-start !important; flex-direction: column !important; gap: 14px !important; }
+  .kost-heading-actions, .kost-form-head-actions { width: 100%; flex-wrap: wrap; justify-content: flex-start !important; }
+  .kost-heading-actions > *, .kost-form-head-actions > * { min-height: 42px !important; }
+  .kost-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .kost-filter-card form { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(130px, .5fr)) !important; }
+  .kost-table-wrap { overflow-x: auto; }
+  .kost-directory { min-width: 1100px; }
+}
+@media (max-width: 680px) {
+  .wkd .wkd-content { padding: .85rem .7rem; }
+  .wkd .wkd-topbar { padding: 0 .75rem; }
+  .wkd-management .wkd-search, .wkd-management .wkd-topbar-divider { display: none; }
+  .kost-stat-grid, .kost-filter-card form { grid-template-columns: 1fr !important; }
+  .kost-heading-actions, .kost-form-head-actions { align-items: stretch; flex-direction: column; }
+  .kost-heading-actions > *, .kost-form-head-actions > * { width: 100%; max-width: none !important; justify-content: center; text-align: center; }
+  .kost-form-card { padding: 15px !important; }
+  .kost-form-card > header { align-items: flex-start; flex-wrap: wrap; }
+  .kost-form-card header > b { margin-left: auto; }
+  .kost-bottom-actions > div { flex-direction: column; }
+  .kost-upload-picker { min-height: 190px; }
+  .kost-photo-preview { grid-template-columns: repeat(3, 1fr); }
+}

@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import DashboardIcon from "@/app/admin/dashboard/DashboardIcon";
 import LogoutButton from "@/app/admin/dashboard/LogoutButton";
+import AdminMobileSidebar from "@/components/AdminMobileSidebar";
 import "@/app/admin/dashboard/dashboard.css";
+import "@/app/admin/dashboard/mobile.css";
 import "./kost-form.css";
 import "./kost-form-upload.css";
 
