@@ -20,7 +20,7 @@ export default function LoginPage() {
     });
     if (res.ok) {
       const json = await res.json();
-      router.push(json.role === "SUPER_ADMIN" ? "/super-admin" : "/admin");
+      router.push(json.role === "SUPER_ADMIN" ? "/super-admin" : "/admin/dashboard");
       router.refresh();
     } else {
       const json = await res.json().catch(() => ({}));

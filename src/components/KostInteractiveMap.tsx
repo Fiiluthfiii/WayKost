@@ -1,99 +1,31 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { PublicKost } from "@/components/KostCard";
-import { demoKosts } from "@/components/KostCard";
+import "./kost-map-dashboard.css";
+import "./kost-map-dashboard-override.css";
 
-const TYPES = ["SEMUA", "PUTRA", "PUTRI", "CAMPUR"] as const;
+type MapKost = PublicKost & { deskripsi?: string | null; fasilitas?: string[]; jumlahKamar?: number | null; tampilkanKontak?: boolean; kontak?: string | null; foto?: { url?: string | null }[] };
+const TYPES = ["SEMUA", "PUTRI", "PUTRA", "CAMPUR"] as const;
 type MapType = (typeof TYPES)[number];
-const typeLabel = (type: MapType) => (type === "SEMUA" ? "Semua" : type[0] + type.slice(1).toLowerCase());
+const labels: Record<MapType, string> = { SEMUA: "Semua", PUTRI: "Putri", PUTRA: "Putra", CAMPUR: "Campur" };
+const colors: Record<string, string> = { PUTRI: "#00a884", PUTRA: "#3f7df5", CAMPUR: "#9b55e8" };
+function rupiah(value: number) { return `Rp ${value.toLocaleString("id-ID")}`; }
 
 export default function KostInteractiveMap({ compact = false }: { compact?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
-  const [activeType, setActiveType] = useState<MapType>("SEMUA");
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [query, setQuery] = useState("");
-  const [rows, setRows] = useState<PublicKost[]>(demoKosts());
-
-  useEffect(() => {
-    fetch("/api/kost", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data: PublicKost[]) => { if (data.length) setRows(data); })
-      .catch(() => undefined);
-  }, []);
-
-  useEffect(() => {
-    if (!ref.current || mapRef.current) return;
-    const map = new maplibregl.Map({
-      container: ref.current,
-      center: [105.314, -5.358],
-      zoom: 13,
-      style: {
-        version: 8,
-        sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap" } },
-        layers: [{ id: "osm", type: "raster", source: "osm" }],
-      },
-    });
-    map.addControl(new maplibregl.NavigationControl(), "bottom-right");
-    map.on("load", () => map.resize());
-    const resize = () => map.resize();
-    window.addEventListener("resize", resize);
-    mapRef.current = map;
-    return () => { window.removeEventListener("resize", resize); map.remove(); mapRef.current = null; };
-  }, []);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map) return;
-    const needle = query.trim().toLowerCase();
-    const filtered = rows.filter((kost) =>
-      (activeType === "SEMUA" || kost.tipe === activeType) &&
-      (!onlyAvailable || (kost.kamarTersedia ?? 0) > 0) &&
-      `${kost.nama} ${kost.alamat}`.toLowerCase().includes(needle));
-    const holders = map as maplibregl.Map & { __wkMarkers?: maplibregl.Marker[] };
-    (holders.__wkMarkers || []).forEach((marker) => marker.remove());
-    holders.__wkMarkers = filtered.map((kost, index) => {
-      const latitude = kost.latitude ?? -5.358 + ((index % 3) - 1) * 0.006;
-      const longitude = kost.longitude ?? 105.314 + ((index % 4) - 1.5) * 0.006;
-      const rooms = kost.kamarTersedia;
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = `wk-map-marker ${kost.tipe.toLowerCase()}${rooms != null && rooms <= 0 ? " penuh" : ""}`;
-      el.setAttribute("aria-label", `Lihat ${kost.nama}`);
-      const state = rooms == null ? "" : rooms > 0 ? `<span class="wk-map-pop-state">Tersedia ${rooms} kamar</span>` : `<span class="wk-map-pop-state full">Penuh</span>`;
-      const popup = new maplibregl.Popup({ offset: 18, closeButton: true, maxWidth: "300px" })
-        .setHTML(`<div class="wk-map-pop"><strong>${kost.nama}</strong><p>${kost.alamat}</p><b>Rp ${kost.hargaMin.toLocaleString("id-ID")}<small>/bulan</small></b>${state}</div>`);
-      return new maplibregl.Marker({ element: el }).setLngLat([longitude, latitude]).setPopup(popup).addTo(map);
-    });
-  }, [rows, activeType, onlyAvailable, query]);
-
-  const countOf = (type: MapType) => (type === "SEMUA" ? rows.length : rows.filter((kost) => kost.tipe === type).length);
-
-  return <div className={`wk-map-shell ${compact ? "compact" : ""}`}>
-    <div ref={ref} className="wk-map-canvas" aria-label="Peta persebaran kost Dusun 7, Way Huwi" />
-    <div className="wk-map-controls">
-      <label className="wk-map-search">
-        <span aria-hidden="true">⌕</span>
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari nama kost, jalan, atau fasilitas..." aria-label="Cari kost" />
-      </label>
-      <div className="wk-map-pills">
-        {TYPES.map((type) => <button type="button" key={type} className={activeType === type ? "active" : ""} aria-pressed={activeType === type} onClick={() => setActiveType(type)}>{typeLabel(type)} ({countOf(type)})</button>)}
-        <button type="button" className={`wk-map-avail${onlyAvailable ? " active" : ""}`} aria-pressed={onlyAvailable} onClick={() => setOnlyAvailable((on) => !on)}>Ada Kamar Kosong</button>
-      </div>
-      <div className="wk-map-layers">
-        <b>LAPISAN GEOSPASIAL</b><span>4 Layer Aktif</span>
-        <label><input type="checkbox" defaultChecked /> Titik Hunian Kost</label>
-        <label><input type="checkbox" defaultChecked /> Kampus ITERA</label>
-        <label><input type="checkbox" defaultChecked /> Fasilitas / Toko</label>
-        <label><input type="checkbox" defaultChecked /> Batas Dusun 7</label>
-      </div>
-    </div>
-    <div className="wk-map-legend">
-      <span><i className="putra" /> Kost Putra</span>
-      <span><i className="putri" /> Kost Putri</span>
-      <span><i className="campur" /> Kost Campur</span>
-    </div>
-  </div>;
+  const ref = useRef<HTMLDivElement>(null); const mapRef = useRef<maplibregl.Map | null>(null);
+  const [rows, setRows] = useState<MapKost[]>([]); const [activeType, setActiveType] = useState<MapType>("SEMUA"); const [onlyAvailable, setOnlyAvailable] = useState(false); const [query, setQuery] = useState(""); const [selectedId, setSelectedId] = useState<string | null>(null); const [error, setError] = useState("");
+  useEffect(() => { fetch("/api/kost", { cache: "no-store" }).then((response) => { if (!response.ok) throw new Error(); return response.json(); }).then((data: MapKost[]) => setRows(data)).catch(() => setError("Data peta belum dapat dimuat dari database.")); }, []);
+  const filtered = useMemo(() => { const needle = query.trim().toLowerCase(); return rows.filter((kost) => (activeType === "SEMUA" || kost.tipe === activeType) && (!onlyAvailable || (kost.kamarTersedia ?? 0) > 0) && `${kost.nama} ${kost.alamat} ${(kost.fasilitas ?? []).join(" ")}`.toLowerCase().includes(needle)); }, [rows, activeType, onlyAvailable, query]);
+  const selected = filtered.find((kost) => kost.id === selectedId) ?? filtered[0] ?? null;
+  useEffect(() => { if (selected && selected.id !== selectedId) setSelectedId(selected.id); }, [selected, selectedId]);
+  useEffect(() => { if (!ref.current || mapRef.current) return; const map = new maplibregl.Map({ container: ref.current, center: [105.314, -5.358], zoom: 13.4, style: { version: 8, sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap" } }, layers: [{ id: "osm", type: "raster", source: "osm" }] } }); map.addControl(new maplibregl.NavigationControl(), "top-right"); map.on("load", () => map.resize()); mapRef.current = map; return () => { map.remove(); mapRef.current = null; }; }, []);
+  useEffect(() => { const map = mapRef.current; if (!map) return; const holders = map as maplibregl.Map & { __wkMarkers?: maplibregl.Marker[] }; (holders.__wkMarkers ?? []).forEach((marker) => marker.remove()); holders.__wkMarkers = filtered.filter((kost) => Number.isFinite(kost.latitude) && Number.isFinite(kost.longitude)).map((kost) => { const element = document.createElement("button"); element.type = "button"; element.className = `wk-map-marker ${kost.tipe.toLowerCase()}${kost.id === selected?.id ? " selected" : ""}`; element.setAttribute("aria-label", `Pilih ${kost.nama}`); element.style.setProperty("--marker-color", colors[kost.tipe] ?? "#001637"); element.addEventListener("click", () => { setSelectedId(kost.id); map.flyTo({ center: [kost.longitude!, kost.latitude!], zoom: Math.max(map.getZoom(), 15), duration: 600 }); }); return new maplibregl.Marker({ element }).setLngLat([kost.longitude!, kost.latitude!]).addTo(map); }); }, [filtered, selected]);
+  useEffect(() => { const map = mapRef.current; const mapButton = document.querySelector<HTMLElement>(".kost-map-mode b"); const satelliteButton = document.querySelector<HTMLElement>(".kost-map-mode span"); if (!map || !mapButton || !satelliteButton) return; const streetStyle = { version: 8 as const, sources: { osm: { type: "raster" as const, tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap" } }, layers: [{ id: "osm", type: "raster" as const, source: "osm" }] }; const satelliteStyle = { version: 8 as const, sources: { satellite: { type: "raster" as const, tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, attribution: "© Esri" } }, layers: [{ id: "satellite", type: "raster" as const, source: "satellite" }] }; const chooseStreet = () => { map.setStyle(streetStyle); mapButton.classList.add("active"); satelliteButton.classList.remove("active"); }; const chooseSatellite = () => { map.setStyle(satelliteStyle); satelliteButton.classList.add("active"); mapButton.classList.remove("active"); }; mapButton.addEventListener("click", chooseStreet); satelliteButton.addEventListener("click", chooseSatellite); mapButton.classList.add("active"); return () => { mapButton.removeEventListener("click", chooseStreet); satelliteButton.removeEventListener("click", chooseSatellite); }; }, []);
+  useEffect(() => { const container = document.querySelector<HTMLElement>(".kost-detail-photo"); const photos = selected?.foto?.map((item) => item.url).filter((url): url is string => Boolean(url)) ?? []; if (!container || photos.length < 2) return; let index = 0; const image = container; const controls = document.createElement("div"); controls.className = "kost-photo-carousel-controls"; const previous = document.createElement("button"); const next = document.createElement("button"); const counter = document.createElement("span"); previous.type = "button"; next.type = "button"; previous.setAttribute("aria-label", "Foto sebelumnya"); next.setAttribute("aria-label", "Foto berikutnya"); previous.textContent = "‹"; next.textContent = "›"; counter.textContent = `1 / ${photos.length}`; const render = () => { image.style.backgroundImage = `url(${photos[index]})`; counter.textContent = `${index + 1} / ${photos.length}`; }; previous.addEventListener("click", () => { index = (index - 1 + photos.length) % photos.length; render(); }); next.addEventListener("click", () => { index = (index + 1) % photos.length; render(); }); controls.append(previous, counter, next); container.appendChild(controls); render(); return () => controls.remove(); }, [selected]);
+  const count = (type: MapType) => type === "SEMUA" ? rows.length : rows.filter((kost) => kost.tipe === type).length;
+  const photo = selected?.foto?.find((item) => item.url)?.url;
+  return <div className="kost-map-dashboard"><div className="kost-map-toolbar"><label className="kost-map-search">⌕<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari nama kost, jalan, atau pemilik..." /></label><div className="kost-map-filters">{TYPES.map((type) => <button key={type} type="button" className={activeType === type ? "active" : ""} onClick={() => setActiveType(type)}><i style={{ background: type === "SEMUA" ? "#00a884" : colors[type] }} />{labels[type]} ({count(type)})</button>)}<button type="button" className={`available ${onlyAvailable ? "active" : ""}`} onClick={() => setOnlyAvailable((value) => !value)}>✓ Ada Kamar Kosong</button></div></div><div className="kost-map-shell"><div ref={ref} className="wk-map-canvas" aria-label="Peta persebaran kost terverifikasi" />{selected && <aside className="kost-map-detail"><div className="kost-detail-top"><div><b>▦ &nbsp; DETAIL HUNIAN KOST</b><small>Validasi Resmi Pengurus RT Dusun 7</small></div><span>♡ &nbsp;⌯</span></div><div className="kost-detail-photo" style={photo ? { backgroundImage: `url(${photo})` } : undefined}><div><b><i style={{ background: colors[selected.tipe] }} /> Kost {labels[selected.tipe]} (Terverifikasi)</b><span>{selected.kamarTersedia == null ? "Kamar" : `Sisa ${selected.kamarTersedia} Kamar`}</span></div>{!photo && <strong>{selected.nama.slice(0, 2).toUpperCase()}</strong>}</div><div className="kost-detail-body"><h2>{selected.nama} <em>✓</em></h2><p className="kost-detail-address">⌖ {selected.alamat}</p><p className="kost-distance">⌁ Titik koordinat tersimpan di database WebGIS</p><div className="kost-detail-stats"><div><small>TARIF SEWA KAMAR</small><strong>{rupiah(selected.hargaMin)} <i>/ bulan</i></strong><span>{selected.hargaMax ? `Maks. ${rupiah(selected.hargaMax)}` : "Harga mulai per bulan"}</span></div><div><small>KETERSEDIAAN</small><strong>{selected.kamarTersedia ?? "-"} <i>/ {selected.jumlahKamar ?? "-"} Total</i></strong><span className="ready">{(selected.kamarTersedia ?? 0) > 0 ? "Siap huni" : "Penuh"}</span></div></div><h3>FASILITAS BANGUNAN &amp; KAMAR <small>{selected.fasilitas?.length ?? 0} fasilitas tercatat</small></h3><div className="kost-detail-facilities">{(selected.fasilitas ?? []).slice(0, 12).map((facility) => <span key={facility}>✓ &nbsp;{facility}</span>)}{!selected.fasilitas?.length && <span>Belum ada fasilitas tercatat.</span>}</div><h3>DESKRIPSI &amp; PERATURAN DUSUN</h3><p className="kost-description">{selected.deskripsi || "Belum ada deskripsi atau peraturan yang dicatat untuk hunian ini."}</p><div className="kost-geo"><div><small>LATITUDE (LINTANG)</small><b>{selected.latitude?.toFixed(6)}</b></div><div><small>LONGITUDE (BUJUR)</small><b>{selected.longitude?.toFixed(6)}</b></div></div>{selected.tampilkanKontak && selected.kontak && <a className="kost-contact-button" href={`https://wa.me/${selected.kontak.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">◉ &nbsp; Hubungi Pengelola ({selected.kontak})</a>}<Link className="kost-detail-link" href={`/kost/${selected.slug}`}>Lihat halaman detail kost →</Link></div></aside>}{!selected && <div className="kost-map-empty">{error || "Belum ada kost terpublikasi pada peta."}</div>}<div className="kost-map-mode"><b>Peta</b><span>Satelit</span></div><div className="kost-map-legend"><b>LEGENDA:</b><span><i style={{ background: colors.PUTRI }} /> Kost Putri</span><span><i style={{ background: colors.PUTRA }} /> Kost Putra</span><span><i style={{ background: colors.CAMPUR }} /> Campur / Pasutri</span><span className="boundary">┄ Batas Dusun 7</span></div></div></div>;
 }

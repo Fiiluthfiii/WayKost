@@ -97,6 +97,13 @@ const ICONS = {
       <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
     </>
   ),
+  trash: (
+    <>
+      <path d="M3 6h18" />
+      <path d="M8 6V4h8v2M19 6l-1 15H6L5 6" />
+      <path d="M10 10v7M14 10v7" />
+    </>
+  ),
   pieChart: (
     <>
       <path d="M21.2 15.9A10 10 0 1 1 8.1 2.8" />

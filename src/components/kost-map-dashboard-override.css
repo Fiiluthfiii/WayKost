@@ -1,0 +1,14 @@
+.kost-detail-link{display:none!important}
+.wk-map-marker::before{background:var(--marker-color)!important}
+.wk-map-marker.putri::before{background:#00a884!important}
+.wk-map-marker.putra::before{background:#3f7df5!important}
+.wk-map-marker.campur::before{background:#9b55e8!important}
+.wk-map-marker.penuh::before{background:#71839b!important}
+.kost-map-mode b,.kost-map-mode span{cursor:pointer}.kost-map-mode span.active{background:#152942;color:#fff}.kost-map-mode b.active{background:#152942;color:#fff}
+.kost-map-mode{right:76px!important}
+@media(max-width:650px){.kost-map-mode{right:64px!important}}
+.kost-map-mode b:hover,.kost-map-mode span:hover{background:#e9f1ff;color:#193452}.kost-map-mode b.active:hover,.kost-map-mode span.active:hover{background:#193452;color:#fff}
+.kost-distance{display:none!important}
+.kost-detail-photo>.kost-photo-carousel-controls{position:absolute;z-index:3;top:10px;right:10px;bottom:auto;display:flex;align-items:center;gap:5px;width:auto;padding:4px 6px;border-radius:8px;background:#10233ed9;color:#fff}.kost-photo-carousel-controls button{display:grid;place-items:center;width:25px;height:25px;padding:0;border:0;border-radius:5px;background:#fff;color:#10233e;font-size:20px;line-height:1;cursor:pointer}.kost-photo-carousel-controls button:hover{background:#dff7f0}.kost-photo-carousel-controls span{min-width:34px;text-align:center;font:10px Arial;color:#fff}
+.kost-detail-facilities span{position:relative;padding-left:18px}.kost-detail-facilities span::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;border-radius:50%;background:#00a884;transform:translateY(-50%)}.kost-detail-facilities span::first-letter{color:transparent;font-size:0}
+.kost-detail-top>span{display:none!important}
