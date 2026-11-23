@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import AdminMobileSidebar from "@/components/AdminMobileSidebar";
 import DashboardIcon, { type IconName } from "./DashboardIcon";
 import LogoutButton from "./LogoutButton";
 import "./dashboard.css";
+import "./mobile.css";
 
 export const dynamic = "force-dynamic";
 
@@ -236,6 +238,7 @@ export default async function AdminDashboardPage({
 
   return (
     <div className="wkd">
+      <AdminMobileSidebar />
       <aside className="wkd-sidebar">
         <div>
           <div className="wkd-brand">
