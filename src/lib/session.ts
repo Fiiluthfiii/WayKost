@@ -23,8 +23,3 @@ export async function requireUser() {
   return user;
 }
 
-export async function requireSuperAdmin() {
-  const user = await requireUser();
-  if (user.role !== "SUPER_ADMIN") throw new Error("FORBIDDEN");
-  return user;
-}

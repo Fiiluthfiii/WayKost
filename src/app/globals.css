@@ -250,7 +250,7 @@
 .profile-page .tourism-section .profile-section-head > p,
 .profile-page .profile-panel.dusun > small { display: none; }
 .landing-footer .copyright { font-size: 0; }
-.landing-footer .copyright::after { content: "© 2026 KKN PETANG Desa Batu Menyan"; font-size: 12px; }
+.landing-footer .copyright::after { content: "© 2026 WayKost"; font-size: 12px; }
 .landing-footer a[href^="mailto:"] { display: none; }
 
 @media (max-width: 600px) {

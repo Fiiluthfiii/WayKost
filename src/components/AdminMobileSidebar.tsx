@@ -11,7 +11,7 @@ const ITEMS = [
   ["/admin/kost", "apartment", "Manajemen Kost"],
   ["/admin/kost/baru", "addCircle", "Tambah Kost Baru"],
   ["/peta", "map", "Peta Spasial GIS"],
-  ["/contact", "settings", "Pengaturan & Bantuan"],
+  ["/admin/settings", "settings", "Pengaturan & Bantuan"],
 ] as const;
 
 export default function AdminMobileSidebar({ active }: { active?: string }) {

@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 
-export const COOKIE = "petang_session";
+export const COOKIE = "waykost_session";
 export const SESSION_SECONDS = 60 * 60 * 8; // 8 jam
 
 function secret() {

@@ -1025,6 +1025,41 @@
   overflow: hidden;
 }
 
+.wkd-gis > .kost-map-dashboard {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  background: transparent;
+}
+
+.wkd-gis .kost-map-toolbar,
+.wkd-gis .kost-map-detail,
+.wkd-gis .kost-map-mode,
+.wkd-gis .kost-map-legend {
+  display: none;
+}
+
+.wkd-gis .kost-map-shell,
+.wkd-gis .wk-map-canvas,
+.wkd-gis .wk-map-canvas .maplibregl-map,
+.wkd-gis .wk-map-canvas .maplibregl-canvas-container,
+.wkd-gis .wk-map-canvas .maplibregl-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.wkd-gis .kost-map-shell {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.wkd-gis .wkd-gis-overlay {
+  z-index: 5;
+}
+
 .wkd-gis-art {
   position: absolute;
   inset: 0;

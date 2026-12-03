@@ -1,0 +1,4 @@
+CREATE TYPE "PeriodeSewa" AS ENUM ('BULANAN', 'TAHUNAN');
+
+ALTER TABLE "Kost"
+ADD COLUMN "periodeSewa" "PeriodeSewa" NOT NULL DEFAULT 'BULANAN';
