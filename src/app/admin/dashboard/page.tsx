@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import AdminMobileSidebar from "@/components/AdminMobileSidebar";
+import KostInteractiveMap from "@/components/KostInteractiveMap";
 import DashboardIcon, { type IconName } from "./DashboardIcon";
 import LogoutButton from "./LogoutButton";
 import "./dashboard.css";
@@ -22,7 +23,7 @@ const NAV_ITEMS: { href: string; label: string; icon: IconName; active?: boolean
   { href: "/admin/kost", label: "Manajemen Kost", icon: "apartment" },
   { href: "/admin/kost/baru", label: "Tambah Kost Baru", icon: "addCircle" },
   { href: "/peta", label: "Peta Spasial GIS", icon: "map" },
-  { href: "/contact", label: "Pengaturan & Bantuan", icon: "settings" },
+  { href: "/admin/settings", label: "Pengaturan & Bantuan", icon: "settings" },
 ];
 
 const STATUS_LABEL: Record<string, string> = {
@@ -110,7 +111,6 @@ export default async function AdminDashboardPage({
   searchParams?: DashboardSearchParams;
 }) {
   const user = await requireUser();
-  const isSuperAdmin = user.role === "SUPER_ADMIN";
   const initial = user.name.trim().charAt(0).toUpperCase() || "A";
 
   const rawStatus = (searchParams?.status ?? "").toUpperCase();
@@ -224,9 +224,9 @@ export default async function AdminDashboardPage({
   const occupancyLabel =
     occupancyPct >= 75 ? "Tinggi" : occupancyPct >= 40 ? "Sedang" : "Rendah";
 
-  const roleLabel = isSuperAdmin ? "Super Admin" : "Operator Dusun 7";
-  const roleBadge = isSuperAdmin ? "Super Admin" : "Admin RT/RW";
-  const activityHref = isSuperAdmin ? "/super-admin/activity" : "/admin/activity";
+  const roleLabel = "Administrator WayKost";
+  const roleBadge = "Admin WayKost";
+  const activityHref = "/admin/settings";
 
   function tabHref(status: "TERBIT" | "DRAFT" | null) {
     const params = new URLSearchParams();
@@ -655,62 +655,7 @@ export default async function AdminDashboardPage({
 
             <div className="wkd-workspace-side">
               <section className="wkd-gis" aria-label="Pratinjau Spasial GIS">
-                <svg
-                  className="wkd-gis-art"
-                  viewBox="0 0 400 224"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <pattern
-                      id="wkdGisGrid"
-                      width="26"
-                      height="26"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <path
-                        d="M26 0H0v26"
-                        fill="none"
-                        stroke="#ffffff"
-                        strokeOpacity=".6"
-                      />
-                    </pattern>
-                  </defs>
-                  <rect width="400" height="224" fill="url(#wkdGisGrid)" />
-                  <path
-                    d="M-20 178C58 152 112 166 168 122c56-44 118-52 250-92"
-                    fill="none"
-                    stroke="#b7c9ea"
-                    strokeWidth="16"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M-20 178C58 152 112 166 168 122c56-44 118-52 250-92"
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="2"
-                    strokeDasharray="9 9"
-                  />
-                  <path
-                    d="M84-20c6 58 34 84 26 128-8 44 20 70 22 136"
-                    fill="none"
-                    stroke="#c9d8f2"
-                    strokeWidth="10"
-                    strokeLinecap="round"
-                  />
-                  <g fill="#00322e">
-                    <circle cx="98" cy="150" r="4" />
-                    <circle cx="156" cy="132" r="4" />
-                    <circle cx="214" cy="100" r="4" />
-                    <circle cx="282" cy="76" r="4" />
-                  </g>
-                  <g fill="#ffffff" stroke="#00322e" strokeWidth="2">
-                    <circle cx="98" cy="150" r="8" />
-                    <circle cx="156" cy="132" r="8" />
-                    <circle cx="214" cy="100" r="8" />
-                    <circle cx="282" cy="76" r="8" />
-                  </g>
-                </svg>
+                <KostInteractiveMap compact />
                 <div className="wkd-gis-overlay">
                   <div>
                     <p className="wkd-gis-title">Pratinjau Spasial GIS</p>

@@ -1,5 +1,5 @@
 // Uji otomatis pemrosesan GeoJSON: npm run test:all
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import proj4 from "proj4";
 import { GeoJSONError, processGeoJSON } from "../src/lib/geojson";
 
@@ -102,6 +102,7 @@ throws("CRS tak didukung", () => processGeoJSON({ type: "FeatureCollection", crs
 
 console.log("File contoh");
 for (const file of ["BATIMETRI.geojson", "FASILITAS_titik.geojson", "JALUR_garis.geojson", "CAMPURAN.geojson"]) {
+  if (!existsSync(`sample/${file}`)) { console.log(`  lewati ${file} (file contoh tidak tersedia)`); continue; }
   try {
     const r = processGeoJSON(JSON.parse(readFileSync(`sample/${file}`, "utf8")));
     check(`${file}: ${r.featureCount} fitur ${JSON.stringify(r.typeCounts)}`, r.featureCount > 0);

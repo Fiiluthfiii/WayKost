@@ -44,6 +44,11 @@ enum StatusKost {
   TERBIT
 }
 
+enum PeriodeSewa {
+  BULANAN
+  TAHUNAN
+}
+
 // Data utama pendataan kost. GeoJSON tetap disimpan di Dataset untuk layer peta pendukung.
 model Kost {
   id              String       @id @default(cuid())
@@ -55,6 +60,7 @@ model Kost {
   tipe            TipeKost
   hargaMin        Int
   hargaMax        Int?
+  periodeSewa    PeriodeSewa  @default(BULANAN)
   jumlahKamar     Int?
   kamarTersedia   Int?
   fasilitas       String[]

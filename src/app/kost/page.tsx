@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import WayKostHeader from "@/components/WayKostHeader";
 import WayKostFooter from "@/components/WayKostFooter";
-import KostCard, { demoKosts, type PublicKost } from "@/components/KostCard";
+import KostCard, { type PublicKost } from "@/components/KostCard";
 import KostFilterBar, { type KostFilterState } from "@/components/KostFilterBar";
 
 export const dynamic = "force-dynamic";
@@ -35,24 +35,6 @@ function hargaRange(value: string): Prisma.IntFilter | null {
   return { ...(bucket.min != null ? { gte: bucket.min } : {}), ...(bucket.max != null ? { lt: bucket.max } : {}) };
 }
 
-// Demo fallback stores short facility names; map chips onto them so filters stay observable without DB rows.
-const DEMO_ALIASES: Record<string, string[]> = {
-  "Kamar Mandi Dalam": ["Kamar Mandi Dalam", "KM Dalam"],
-  "Dapur Bersama": ["Dapur Bersama", "Dapur"],
-  "Parkir Motor/Mobil": ["Parkir Motor/Mobil", "Parkir"],
-};
-
-function demoResults(filters: KostFilterState): PublicKost[] {
-  const q = filters.q.toLowerCase();
-  const range = hargaRange(filters.harga);
-  return demoKosts()
-    .filter((kost) => !q || kost.nama.toLowerCase().includes(q) || kost.alamat.toLowerCase().includes(q))
-    .filter((kost) => !filters.tipe || kost.tipe === filters.tipe)
-    .filter((kost) => !range || ((range.gte != null ? kost.hargaMin >= range.gte : true) && (range.lt != null ? kost.hargaMin < range.lt : true)))
-    .filter((kost) => !filters.fasilitas.length || filters.fasilitas.every((chip) => (kost.fasilitas ?? []).some((value) => value === chip || (DEMO_ALIASES[chip] ?? []).includes(value))))
-    .sort((a, b) => (filters.sort === "harga-desc" ? b.hargaMin - a.hargaMin : filters.sort === "harga-asc" ? a.hargaMin - b.hargaMin : 0));
-}
-
 export default async function KostPage({ searchParams }: { searchParams: SearchParams }) {
   const q = (first(searchParams.q) ?? "").trim();
   const tipeParam = first(searchParams.tipe) ?? "";
@@ -78,19 +60,15 @@ export default async function KostPage({ searchParams }: { searchParams: SearchP
   let rows: PublicKost[] = [];
   try { total = await prisma.kost.count({ where }); } catch { /* fallback visual saat database belum berisi data */ }
 
-  const demo = total === 0;
-  const demoRows = demo ? demoResults(filters) : [];
-  const count = demo ? demoRows.length : total;
+  const count = total;
   const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
 
-  if (!demo) {
-    try {
-      rows = await prisma.kost.findMany({ where, orderBy, skip: (currentPage - 1) * PAGE_SIZE, take: PAGE_SIZE }) as unknown as PublicKost[];
-    } catch { /* fallback visual saat database belum berisi data */ }
-  }
+  try {
+    rows = await prisma.kost.findMany({ where, orderBy, skip: (currentPage - 1) * PAGE_SIZE, take: PAGE_SIZE }) as unknown as PublicKost[];
+  } catch { /* database error is represented by an empty result */ }
 
-  const cards = demo ? demoRows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE) : rows;
+  const cards = rows;
 
   const pageHref = (target: number) => {
     const params = new URLSearchParams();
@@ -155,7 +133,7 @@ export default async function KostPage({ searchParams }: { searchParams: SearchP
         </div>
 
         {cards.length ? (
-          <div className="wk-list-grid">{cards.map((kost, index) => <KostCard key={kost.id} kost={kost} index={index}/>)}</div>
+          <div className="wk-list-grid">{cards.map((kost) => <KostCard key={kost.id} kost={kost}/>)}</div>
         ) : (
           <div className="wk-list-empty">
             <b>Tidak ada kost yang cocok</b>

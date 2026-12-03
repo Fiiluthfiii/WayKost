@@ -3,14 +3,33 @@ import type { ReactNode } from "react";
 import { prisma } from "@/lib/prisma";
 import WayKostHeader from "@/components/WayKostHeader";
 import WayKostFooter from "@/components/WayKostFooter";
-import KostCard, { demoKosts, type PublicKost } from "@/components/KostCard";
+import KostCard, { type PublicKost } from "@/components/KostCard";
 import KostInteractiveMap from "@/components/KostInteractiveMap";
 import "./home-map.css";
 export const dynamic = "force-dynamic";
 export default async function Home() {
-  let total = 0, putra = 0, putri = 0, campur = 0, latest: PublicKost[] = [];
-  try { [total, putra, putri, campur] = await Promise.all([prisma.kost.count({ where: { status: "TERBIT", deletedAt: null } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "PUTRA" } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "PUTRI" } }), prisma.kost.count({ where: { status: "TERBIT", deletedAt: null, tipe: "CAMPUR" } })]); latest = await prisma.kost.findMany({ where: { status: "TERBIT", deletedAt: null }, orderBy: { createdAt: "desc" }, take: 4 }) as unknown as PublicKost[]; } catch { /* fallback visual saat database belum berisi data */ }
-  const cards = latest.length ? latest : demoKosts();
+  const publishedWhere = { status: "TERBIT" as const, deletedAt: null };
+  let total = 0, putra = 0, putri = 0, campur = 0, totalRooms = 0, availableRooms = 0, coordinateCount = 0, rtLabels: string[] = [], latest: PublicKost[] = [];
+  try {
+    const [counts, roomTotals, coordinateRows, latestRows] = await Promise.all([
+      prisma.kost.groupBy({ by: ["tipe"], where: publishedWhere, _count: { _all: true } }),
+      prisma.kost.aggregate({ where: publishedWhere, _sum: { jumlahKamar: true, kamarTersedia: true } }),
+      prisma.kost.findMany({ where: publishedWhere, select: { alamat: true, latitude: true, longitude: true } }),
+      prisma.kost.findMany({ where: publishedWhere, orderBy: { createdAt: "desc" }, take: 4 }),
+    ]);
+    total = counts.reduce((sum, row) => sum + row._count._all, 0);
+    putra = counts.find((row) => row.tipe === "PUTRA")?._count._all ?? 0;
+    putri = counts.find((row) => row.tipe === "PUTRI")?._count._all ?? 0;
+    campur = counts.find((row) => row.tipe === "CAMPUR")?._count._all ?? 0;
+    totalRooms = roomTotals._sum.jumlahKamar ?? 0;
+    availableRooms = roomTotals._sum.kamarTersedia ?? 0;
+    coordinateCount = coordinateRows.filter((row) => Number.isFinite(row.latitude) && Number.isFinite(row.longitude)).length;
+    rtLabels = [...new Set(coordinateRows.flatMap((row) => row.alamat.match(/\bRT\s*0?(\d{1,2})\b/gi) ?? []))].sort();
+    latest = latestRows as unknown as PublicKost[];
+  } catch { /* angka tetap 0 jika database sedang tidak tersedia */ }
+  const rtSummary = rtLabels.length ? rtLabels.join(" - ").replace(/RT\s*0?(\d+)/gi, "RT $1") : "Dusun 7";
+  const coordinateAccuracy = total ? Math.round((coordinateCount / total) * 100) : 0;
+  const cards = latest;
   return <main className="wk-page"><WayKostHeader active="home"/>
 
     <section className="wk-home-hero">
@@ -28,7 +47,7 @@ export default async function Home() {
           <div className="wk-home-coverage-head"><span>CAKUPAN WILAYAH</span><b>Live Data</b></div>
           <div className="wk-home-coverage-title"><strong>Dusun 7</strong><small>Way Huwi, Lampung Selatan</small></div>
           <div className="wk-home-coverage-bar"><i style={{ width: "80%" }}/></div>
-          <p>92% hunian aktif terdaftar melalui verifikasi aparatur RT 01 s/d RT 04 Desa Way Huwi.</p>
+          <p>{coordinateAccuracy}% data hunian memiliki koordinat dan tercatat di database.</p>
         </aside>
       </div>
 
@@ -44,10 +63,10 @@ export default async function Home() {
 
     <section className="wk-home-stats">
       <div className="wk-home-rail">
-        <Stat icon="building" tag="RT 01 - 04" value="48+ Kost" note="Terdata &amp; Terverifikasi Lapangan"/>
-        <Stat icon="clock" tag="Update Realtime" value="120+ Kamar" note="Tersedia Siap Huni Tahun Ajaran Baru"/>
-        <Stat icon="pin" tag="GIS Terintegrasi" value="100% Akurat" note="Titik Koordinat Spasial Dusun 7"/>
-        <Stat icon="shield" tag="Legitimasi" value="Kemitraan Resmi" note="Pemerintah Desa Way Huwi"/>
+        <Stat icon="building" tag={rtSummary} value={`${total.toLocaleString("id-ID")} Kost`} note="Terdata &amp; terverifikasi lapangan"/>
+        <Stat icon="clock" tag="Update Realtime" value={`${totalRooms.toLocaleString("id-ID")} Kamar`} note={`${availableRooms.toLocaleString("id-ID")} kamar tersedia siap huni`}/>
+        <Stat icon="pin" tag="GIS Terintegrasi" value={`${coordinateAccuracy}% Akurat`} note={`${coordinateCount} dari ${total} kost memiliki koordinat`}/>
+        <Stat icon="shield" tag="Legitimasi" value={`${total.toLocaleString("id-ID")} Terbit`} note="Data kost berstatus publikasi resmi"/>
       </div>
     </section>
 
@@ -59,9 +78,10 @@ export default async function Home() {
             <h2>Indekos Rekomendasi di Dusun 7</h2>
             <p>Hunian terpilih dengan ulasan positif, legalitas pendataan warga, dan aksesibilitas prima ke kampus ITERA.</p>
           </div>
-          <Link href="/kost">Semua Katalog (48 Indekos) <span aria-hidden="true">→</span></Link>
+          <Link href="/kost">Semua Katalog ({total.toLocaleString("id-ID")} Indekos) <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="wk-home-card-grid">{cards.slice(0, 3).map((kost, index) => <KostCard key={kost.id} kost={kost} index={index}/>)}</div>
+        <div className="wk-home-card-grid">{cards.slice(0, 3).map((kost) => <KostCard key={kost.id} kost={kost}/>)}</div>
+        {!cards.length && <p className="wk-home-empty">Belum ada data kost terbit.</p>}
       </div>
     </section>
 
@@ -82,12 +102,6 @@ export default async function Home() {
             <span><i className="border"/>Batas Dusun 7</span>
             <span><i className="corridor"/>Koridor ITERA</span>
           </div>
-          <article className="wk-home-map-pop">
-            <div className="wk-home-map-pop-head"><b>Pin Aktif #07</b><strong>Rp 850.000 <small>/ bln</small></strong></div>
-            <h3>Kost Graha Mahasiswa 7</h3>
-            <p><Icon name="pin"/> RT 01 Dusun 7 (350 meter dari Kampus Utama)</p>
-            <div className="wk-home-map-pop-foot"><span>Fasilitas: AC, WiFi, KM Dalam</span><Link href="/peta">Rincian ›</Link></div>
-          </article>
         </div>
       </div>
     </section>

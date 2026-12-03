@@ -1,0 +1,13 @@
+.kost-period-field select { cursor: pointer; }
+.kost-period-field { min-width: 0; }
+.kost-four-col:has(.kost-period-field) { width: 100%; max-width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
+.kost-four-col:has(.kost-period-field) .kost-field { min-width: 0; }
+.kost-four-col:has(.kost-period-field) .kost-field > label { min-height: 88px; line-height: 1.35; }
+.kost-four-col:has(.kost-period-field) .kost-field input,
+.kost-four-col:has(.kost-period-field) .kost-field select { width: 100%; min-width: 0 !important; max-width: 100%; padding-right: 8px; }
+.kost-period-field select { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .kost-four-col:has(.kost-period-field) { grid-template-columns: 1fr; }
+  .kost-four-col:has(.kost-period-field) .kost-field > label { min-height: 0; }
+}
