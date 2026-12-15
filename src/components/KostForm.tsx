@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import DashboardIcon from "@/app/admin/dashboard/DashboardIcon";
 import LogoutButton from "@/app/admin/dashboard/LogoutButton";
 import AdminMobileSidebar from "@/components/AdminMobileSidebar";
+import { FASILITAS } from "@/lib/site";
 import "@/app/admin/dashboard/dashboard.css";
 import "@/app/admin/dashboard/mobile.css";
 import "./kost-form.css";
@@ -13,7 +14,7 @@ import "./kost-form-upload.css";
 import "./kost-period.css";
 
 type Initial = { id: string; nama: string; alamat: string; tipe: string; status: string; hargaMin: number; hargaMax: number | null; periodeSewa?: "BULANAN" | "TAHUNAN"; latitude: number; longitude: number; jumlahKamar: number | null; kamarTersedia: number | null; fasilitas: string[]; deskripsi: string | null; namaPemilik: string | null; kontak: string | null; tampilkanKontak: boolean };
-const facilities = ["Kamar Mandi Dalam", "AC (Air Conditioner)", "Kasur Busa & Bantal", "Lemari Pakaian Kayu", "Meja & Kursi Belajar", "WiFi Fiber 100 Mbps", "Dapur Bersama Gas", "Garasi Motor Pagar", "Keamanan CCTV 24 Jam", "Token Listrik Tiap Kamar", "Air Sumur Bor Bersih", "Tempat Jemuran Teduh"];
+const facilities = FASILITAS;
 const textValue = (initial: Initial | undefined, key: keyof Initial) => { const value = initial?.[key]; return typeof value === "string" || typeof value === "number" ? String(value) : ""; };
 
 export default function KostForm({ initial }: { initial?: Initial }) {

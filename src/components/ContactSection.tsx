@@ -2,36 +2,73 @@
 
 import { useState } from "react";
 
+const CATEGORIES = ["Pertanyaan Umum", "Pendaftaran Kost", "Koreksi Data Kost", "Pengaduan"];
+
+// Formulir pesan ke operator dusun. Disimpan lewat /api/contact.
 export default function ContactSection() {
-  const [notice, setNotice] = useState("");
-  const [error, setError] = useState(false);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    setBusy(true); setNotice(""); setError(false);
+    const data = new FormData(form);
+    if (!String(data.get("phone") ?? "").trim() && !String(data.get("email") ?? "").trim()) {
+      setNotice({ ok: false, text: "Isi nomor WhatsApp atau email supaya operator bisa membalas." });
+      return;
+    }
+    setBusy(true); setNotice(null);
     try {
-      const response = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const response = await fetch("/api/contact", { method: "POST", body: data });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error ?? "Pesan gagal dikirim.");
-      form.reset(); setNotice("Pesan berhasil dikirim.");
+      form.reset();
+      setNotice({ ok: true, text: "Pesan terkirim. Operator akan membalas lewat WhatsApp atau email yang Anda isi." });
     } catch (reason) {
-      setError(true); setNotice(reason instanceof Error ? reason.message : "Pesan belum dapat dikirim.");
-    } finally { setBusy(false); }
+      setNotice({ ok: false, text: reason instanceof Error ? reason.message : "Pesan belum dapat dikirim." });
+    } finally {
+      setBusy(false);
+    }
   }
 
-  return <section className="contact-page" id="kontak">
-    {notice && <div className={`contact-toast ${error ? "error" : "success"}`} role="status"><span>{error ? "!" : "✓"}</span><p>{notice}</p><button type="button" onClick={() => setNotice("")} aria-label="Tutup notifikasi">×</button></div>}
-    <div className="contact-hero"><div className="contact-container"><span className="contact-kicker">LAYANAN INFORMASI KOST WAY HUWI</span><h1>Hubungi Pengelola Kost Way Huwi</h1><p>Sampaikan pertanyaan, koreksi data hunian, atau informasi pendaftaran kost di Dusun 7 Way Huwi.</p></div></div>
-    <div className="contact-container contact-layout">
-      <form className="contact-form" onSubmit={submit}><div className="contact-form-head"><div><span>FORMULIR INTERAKTIF</span><h2>Kirim Pesan</h2></div><b>Data tersimpan di sistem</b></div><div className="contact-form-body"><div className="contact-fields-two"><Field label="Nama Lengkap" name="name" placeholder="Nama Anda"/><Field label="Nomor WhatsApp" name="phone" placeholder="08xx-xxxx-xxxx"/><Field label="Email" name="email" type="email" placeholder="nama@email.com"/></div><label className="contact-field"><span>Kategori</span><div className="contact-input"><select name="category" defaultValue="Pertanyaan Umum"><option>Pertanyaan Umum</option><option>Koreksi Data Kost</option><option>Pendaftaran Kost</option><option>Pengaduan</option></select></div></label><label className="contact-field"><span>Judul Pesan</span><input name="subject" required placeholder="Ringkasan pesan"/></label><label className="contact-field contact-message"><span>Isi Pesan</span><textarea name="body" required placeholder="Tuliskan pesan Anda..."/></label><div className="contact-submit-row"><span>Mohon sertakan nama kost atau lokasi bila relevan.</span><button type="submit" disabled={busy}>{busy ? "Mengirim..." : "Kirim Pesan"}</button></div></div></form>
-      <div className="contact-side"><section className="contact-card official-card"><div className="contact-card-title"><div><span>SALURAN RESMI</span><h2>Pengelola WayKost</h2></div><b>✦</b></div><ContactInfo label="Wilayah Layanan" title="Dusun 7, Desa Way Huwi" text="Kecamatan Jati Agung, Kabupaten Lampung Selatan"/><ContactInfo label="Jam Operasional" title="Senin - Jumat, 08.00 - 16.00 WIB" text="Pertanyaan publik ditinjau oleh operator."/><ContactInfo label="Kontak Pengelola" title="Gunakan formulir di samping" text="Sertakan nama kost atau lokasi agar mudah diverifikasi."/></section></div>
-    </div>
-    <section className="contact-faq"><div className="contact-container"><span className="contact-kicker">PUSAT BANTUAN CEPAT</span><h2>Pertanyaan Umum WayKost</h2><p className="faq-intro">Gunakan formulir untuk koreksi data, pertanyaan hunian, atau pendaftaran kost baru.</p><div className="faq-grid"><Faq title="Bagaimana mendaftarkan kost?" text="Kirim data hunian melalui formulir atau gunakan menu tambah kost pada panel admin."/><Faq title="Bagaimana mengoreksi data kost?" text="Sertakan nama kost dan detail perubahan agar operator dapat memverifikasi data."/><Faq title="Apakah data peta berasal dari database?" text="Ya. Titik dan informasi kost yang tampil berasal dari data yang sudah dipublikasikan."/></div></div></section>
-  </section>;
-}
+  return (
+    <form className="s-form" onSubmit={submit} noValidate={false}>
+      <h2>Kirim pesan</h2>
+      <p className="s-muted">Tanda <span aria-hidden="true">*</span> wajib diisi.</p>
 
-function Field({ label, name, placeholder, type = "text" }: { label: string; name: string; placeholder: string; type?: string }) { return <label className="contact-field"><span>{label}</span><div className="contact-input"><input name={name} type={type} required={name === "name"} placeholder={placeholder}/></div></label>; }
-function ContactInfo({ label, title, text }: { label: string; title: string; text: string }) { return <div className="contact-info"><div><span>{label}</span><strong>{title}</strong><p>{text}</p></div></div>; }
-function Faq({ title, text }: { title: string; text: string }) { return <details className="faq-item"><summary><h3>{title}</h3><span className="faq-toggle">+</span></summary><p>{text}</p></details>; }
+      <label className="s-input-label">
+        <span>Nama lengkap *</span>
+        <input name="name" required autoComplete="name" />
+      </label>
+      <div className="s-form-row">
+        <label className="s-input-label">
+          <span>Nomor WhatsApp</span>
+          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="08xx xxxx xxxx" />
+        </label>
+        <label className="s-input-label">
+          <span>Email</span>
+          <input name="email" type="email" autoComplete="email" placeholder="nama@email.com" />
+        </label>
+      </div>
+      <p className="s-hint">Isi salah satu: WhatsApp atau email, untuk balasan dari operator.</p>
+
+      <label className="s-input-label">
+        <span>Keperluan</span>
+        <select name="category" defaultValue={CATEGORIES[0]}>
+          {CATEGORIES.map((item) => <option key={item}>{item}</option>)}
+        </select>
+      </label>
+      <label className="s-input-label">
+        <span>Judul *</span>
+        <input name="subject" required maxLength={150} placeholder="Contoh: Mendaftarkan Kost Melati" />
+      </label>
+      <label className="s-input-label">
+        <span>Pesan *</span>
+        <textarea name="body" required rows={6} maxLength={5000} placeholder="Sebutkan nama kost dan alamatnya bila pesan Anda tentang kost tertentu." />
+      </label>
+
+      {notice && <p className={`s-notice ${notice.ok ? "is-ok" : "is-err"}`} role={notice.ok ? "status" : "alert"}>{notice.text}</p>}
+      <button type="submit" className="s-btn s-btn-blue" disabled={busy}>{busy ? "Mengirim…" : "Kirim pesan"}</button>
+    </form>
+  );
+}
