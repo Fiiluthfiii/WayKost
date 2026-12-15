@@ -8,9 +8,18 @@ export async function POST(req: Request) {
   const email = String(body?.email ?? "").trim().toLowerCase();
   const password = String(body?.password ?? "");
 
-  let user = email ? await prisma.user.findUnique({ where: { email } }) : null;
-  const matchesConfiguredAdmin = email === String(process.env.ADMIN_EMAIL ?? "").trim().toLowerCase() &&
-    password === String(process.env.ADMIN_PASSWORD ?? "");
+  if (!email || !password) {
+    return NextResponse.json({ error: "Email dan kata sandi wajib diisi." }, { status: 400 });
+  }
+
+  const configuredEmail = String(process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+  const configuredPassword = String(process.env.ADMIN_PASSWORD ?? "");
+  // Akun bootstrap hanya berlaku jika kedua variabel env benar-benar diisi;
+  // tanpa ini, email & sandi kosong akan dianggap cocok dengan env yang kosong.
+  const matchesConfiguredAdmin = Boolean(configuredEmail && configuredPassword) &&
+    email === configuredEmail && password === configuredPassword;
+
+  let user = await prisma.user.findUnique({ where: { email } });
   if (!user && matchesConfiguredAdmin) {
     user = await prisma.user.create({
       data: {
@@ -24,9 +33,7 @@ export async function POST(req: Request) {
   const passwordMatchesHash = user ? await bcrypt.compare(password, user.passwordHash) : false;
   // Keep the configured bootstrap admin usable when an existing database was
   // seeded with a different password.
-  const configuredPasswordMatchesExistingUser = user &&
-    email === String(process.env.ADMIN_EMAIL ?? "").trim().toLowerCase() &&
-    password === String(process.env.ADMIN_PASSWORD ?? "");
+  const configuredPasswordMatchesExistingUser = user && matchesConfiguredAdmin;
   const ok = Boolean(passwordMatchesHash || configuredPasswordMatchesExistingUser);
   if (!user || !ok) {
     return NextResponse.json({ error: "Email atau kata sandi salah." }, { status: 401 });

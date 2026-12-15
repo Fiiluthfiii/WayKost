@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { PublicKost } from "@/components/KostCard";
+type PublicKost = { id: string; slug: string; nama: string; alamat: string; tipe: "PUTRA" | "PUTRI" | "CAMPUR"; hargaMin: number; hargaMax?: number | null; periodeSewa?: "BULANAN" | "TAHUNAN"; kamarTersedia?: number | null; latitude?: number; longitude?: number };
 import "./kost-map-dashboard.css";
 import "./kost-map-dashboard-override.css";
 
