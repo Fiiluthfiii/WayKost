@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { FASILITAS, SITE, TIPE_LABEL } from "@/lib/site";
+import { FASILITAS, SITE, TIPE_LABEL, monthlyPriceWhere } from "@/lib/site";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import OwnerCallout from "@/components/site/OwnerCallout";
@@ -47,7 +47,7 @@ export default async function KostPage({ searchParams }: { searchParams: SearchP
   const where: Prisma.KostWhereInput = { ...published };
   if (q) where.OR = [{ nama: { contains: q, mode: "insensitive" } }, { alamat: { contains: q, mode: "insensitive" } }];
   if (tipe) where.tipe = tipe;
-  if (bucket) where.hargaMin = { ...(bucket.min != null ? { gte: bucket.min } : {}), ...(bucket.max != null ? { lt: bucket.max } : {}) };
+  if (bucket) where.AND = [monthlyPriceWhere(bucket.min, bucket.max)];
   if (kosong) where.kamarTersedia = { gt: 0 };
   if (fasilitas.length) where.fasilitas = { hasEvery: fasilitas };
   const orderBy: Prisma.KostOrderByWithRelationInput = sort === "terbaru" ? { createdAt: "desc" } : { hargaMin: sort === "harga-desc" ? "desc" : "asc" };
@@ -70,8 +70,23 @@ export default async function KostPage({ searchParams }: { searchParams: SearchP
   const currentPage = Math.min(page, pages);
   if (!failed) {
     try {
-      const found = await prisma.kost.findMany({ where, orderBy, skip: (currentPage - 1) * PAGE_SIZE, take: PAGE_SIZE, select: KOST_CARD_SELECT });
-      rows = found.map(toSiteKost);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      if (sort === "terbaru") {
+        const found = await prisma.kost.findMany({ where, orderBy, skip: start, take: PAGE_SIZE, select: KOST_CARD_SELECT });
+        rows = found.map(toSiteKost);
+      } else {
+        // Urut harga: kost yang harganya belum didata (0) selalu di akhir, bukan dianggap "termurah".
+        const pricedWhere: Prisma.KostWhereInput = { AND: [where, { hargaMin: { gt: 0 } }] };
+        const pricedCount = await prisma.kost.count({ where: pricedWhere });
+        const priced = start < pricedCount
+          ? await prisma.kost.findMany({ where: pricedWhere, orderBy, skip: start, take: PAGE_SIZE, select: KOST_CARD_SELECT })
+          : [];
+        const remaining = PAGE_SIZE - priced.length;
+        const unpriced = remaining > 0
+          ? await prisma.kost.findMany({ where: { AND: [where, { hargaMin: { lte: 0 } }] }, orderBy: { nama: "asc" }, skip: Math.max(0, start - pricedCount), take: remaining, select: KOST_CARD_SELECT })
+          : [];
+        rows = [...priced, ...unpriced].map(toSiteKost);
+      }
     } catch { failed = true; }
   }
 

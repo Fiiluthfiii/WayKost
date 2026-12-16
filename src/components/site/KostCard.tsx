@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TIPE_LABEL, type TipeKey, distanceToItera, periodLabel, rupiah } from "@/lib/site";
+import { TIPE_LABEL, type TipeKey, distanceToItera, hasPrice, periodLabel, rupiah } from "@/lib/site";
 
 export type SiteKost = {
   id: string; slug: string; nama: string; alamat: string; tipe: TipeKey;
@@ -33,7 +33,7 @@ export default function KostCard({ kost }: { kost: SiteKost }) {
         <em className={`s-tag t-${kost.tipe.toLowerCase()}`}>Kost {TIPE_LABEL[kost.tipe].toLowerCase()}</em>
       </div>
       <div className="s-card-body">
-        <p className="s-price">{rupiah(kost.hargaMin)}<small>/{periodLabel(kost.periodeSewa)}</small></p>
+        {hasPrice(kost.hargaMin) ? <p className="s-price">{rupiah(kost.hargaMin)}<small>/{periodLabel(kost.periodeSewa)}</small></p> : <p className="s-price s-price-none">Harga belum didata</p>}
         <h3>{kost.nama}</h3>
         <p className="s-addr">{kost.alamat}</p>
         {!!kost.fasilitas?.length && (

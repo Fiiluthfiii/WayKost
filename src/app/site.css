@@ -531,3 +531,7 @@ button.s-btn { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
   .s-login-main { justify-content: flex-start; padding: 24px 16px 40px; }
   .s-login-form { padding: 26px 20px; }
 }
+
+/* Harga belum didata (hasil impor yang belum dilengkapi) */
+.s-price.s-price-none { color: var(--s-mute); font-size: 16px; font-weight: 600; }
+.s-price-big.s-price-none { color: var(--s-mute); font-size: 24px; }
