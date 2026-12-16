@@ -1,0 +1,8 @@
+.kost-maps-link { display: grid; gap: 8px; margin-bottom: 17px; padding: 13px; border: 1px solid #c7d9ff; border-radius: 9px; background: #eef4ff; }
+.kost-maps-link label { color: #0c2547; font-size: 13px; font-weight: 650; }
+.kost-maps-link > div { display: flex; gap: 8px; }
+.kost-maps-link input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid #c7d9ff; border-radius: 8px; background: #fff; color: #182c4a; font: inherit; font-size: 13px; outline: 0; }
+.kost-maps-link input:focus { border-color: #5ca9aa; box-shadow: 0 0 0 3px #7bc8c526; }
+.kost-maps-link button { flex: none; padding: 0 14px; border: 0; border-radius: 8px; background: #062448; color: #fff; font-weight: 700; cursor: pointer; }
+.kost-maps-link button:disabled { opacity: .6; cursor: progress; }
+.kost-maps-link small { color: #506887; font-size: 11px; line-height: 1.45; }

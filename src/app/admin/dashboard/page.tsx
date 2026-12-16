@@ -6,6 +6,7 @@ import AdminMobileSidebar from "@/components/AdminMobileSidebar";
 import KostInteractiveMap from "@/components/KostInteractiveMap";
 import DashboardIcon, { type IconName } from "./DashboardIcon";
 import LogoutButton from "./LogoutButton";
+import { hasPrice, tariffStats } from "@/lib/site";
 import "./dashboard.css";
 import "./mobile.css";
 
@@ -147,7 +148,7 @@ export default async function AdminDashboardPage({
     completeKost,
     geoCount,
     roomAggregate,
-    tariffAggregate,
+    tariffRows,
     recentActivities,
     activityCount,
     recentKost,
@@ -168,11 +169,9 @@ export default async function AdminDashboardPage({
       where: { deletedAt: null },
       _sum: { jumlahKamar: true, kamarTersedia: true },
     }),
-    prisma.kost.aggregate({
+    prisma.kost.findMany({
       where: { deletedAt: null },
-      _avg: { hargaMin: true },
-      _min: { hargaMin: true },
-      _max: { hargaMin: true, hargaMax: true },
+      select: { hargaMin: true, hargaMax: true, periodeSewa: true },
     }),
     prisma.activityLog.findMany({
       where: activityWhere,
@@ -192,6 +191,7 @@ export default async function AdminDashboardPage({
         alamat: true,
         tipe: true,
         hargaMin: true,
+        periodeSewa: true,
         jumlahKamar: true,
         kamarTersedia: true,
         namaPemilik: true,
@@ -211,9 +211,11 @@ export default async function AdminDashboardPage({
   const geoPct = totalKost > 0 ? (geoCount / totalKost) * 100 : 0;
   const completePct = totalKost > 0 ? (completeKost / totalKost) * 100 : 0;
 
-  const averageTariff = tariffAggregate._avg.hargaMin ?? 0;
-  const minimumTariff = tariffAggregate._min.hargaMin ?? 0;
-  const maximumTariff = tariffAggregate._max.hargaMax ?? tariffAggregate._max.hargaMin ?? 0;
+  // Rata-rata per bulan: kost tanpa harga tidak dihitung, sewa tahunan dibagi 12.
+  const tariff = tariffStats(tariffRows);
+  const averageTariff = tariff.average;
+  const minimumTariff = tariff.min;
+  const maximumTariff = tariff.max;
 
   const rtCount = new Set(
     addressRows
@@ -465,7 +467,7 @@ export default async function AdminDashboardPage({
                         <th scope="col">Tipe</th>
                         <th scope="col">Pemilik / Kontak</th>
                         <th scope="col">Kamar</th>
-                        <th scope="col">Tarif / Bulan</th>
+                        <th scope="col">Tarif Sewa</th>
                         <th scope="col">Status</th>
                         <th scope="col">Tindakan</th>
                       </tr>
@@ -522,9 +524,16 @@ export default async function AdminDashboardPage({
                                 )}
                               </td>
                               <td>
-                                <span className="wkd-price">
-                                  {formatRupiah(kost.hargaMin)}
-                                </span>
+                                {hasPrice(kost.hargaMin) ? (
+                                  <span className="wkd-price">
+                                    {formatRupiah(kost.hargaMin)}
+                                    <small>{kost.periodeSewa === "TAHUNAN" ? " /thn" : " /bln"}</small>
+                                  </span>
+                                ) : (
+                                  <span className="wkd-price">
+                                    <small>Belum didata</small>
+                                  </span>
+                                )}
                               </td>
                               <td>
                                 <span

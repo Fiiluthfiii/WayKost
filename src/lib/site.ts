@@ -37,8 +37,51 @@ export function rupiah(value: number) {
   return `Rp ${value.toLocaleString("id-ID")}`;
 }
 
+/** Harga 0 berarti belum didata (mis. hasil impor yang belum dilengkapi). */
+export function hasPrice(hargaMin?: number | null) {
+  return typeof hargaMin === "number" && hargaMin > 0;
+}
+export function priceText(hargaMin: number | null | undefined, periode?: string | null) {
+  return hasPrice(hargaMin) ? `${rupiah(hargaMin!)}/${periodLabel(periode)}` : "Harga belum didata";
+}
 export function periodLabel(periode?: string | null) {
   return periode === "TAHUNAN" ? "tahun" : "bulan";
+}
+
+/** Harga setara per bulan: sewa tahunan dibagi 12. */
+export function monthlyPrice(hargaMin: number, periode?: string | null) {
+  return periode === "TAHUNAN" ? Math.round(hargaMin / 12) : hargaMin;
+}
+
+/**
+ * Rata-rata dan rentang tarif per bulan. Kost yang harganya belum didata (0)
+ * tidak ikut dihitung, dan sewa tahunan dibagi 12 dulu.
+ */
+export function tariffStats(rows: { hargaMin: number; hargaMax?: number | null; periodeSewa?: string | null }[]) {
+  const priced = rows.filter((row) => hasPrice(row.hargaMin));
+  if (!priced.length) return { count: 0, average: 0, min: 0, max: 0 };
+  const mins = priced.map((row) => monthlyPrice(row.hargaMin, row.periodeSewa));
+  const maxes = priced.map((row) => monthlyPrice(row.hargaMax ?? row.hargaMin, row.periodeSewa));
+  return {
+    count: priced.length,
+    average: Math.round(mins.reduce((sum, value) => sum + value, 0) / priced.length),
+    min: Math.min(...mins),
+    max: Math.max(...maxes),
+  };
+}
+
+/** Filter Prisma untuk rentang harga per bulan; sewa tahunan dibandingkan dengan batas x12. */
+export function monthlyPriceWhere(min: number | null | undefined, max: number | null | undefined, maxInclusive = false) {
+  const range = (factor: number) => ({
+    gte: Math.max((min ?? 0) * factor, 1),
+    ...(max != null ? (maxInclusive ? { lte: max * factor } : { lt: max * factor }) : {}),
+  });
+  return {
+    OR: [
+      { periodeSewa: "BULANAN" as const, hargaMin: range(1) },
+      { periodeSewa: "TAHUNAN" as const, hargaMin: range(12) },
+    ],
+  };
 }
 
 export function distanceToItera(lat: number, lon: number) {

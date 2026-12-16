@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { SITE, TIPE_LABEL, distanceToItera, periodLabel, rupiah, whatsappLink } from "@/lib/site";
+import { SITE, TIPE_LABEL, distanceToItera, hasPrice, periodLabel, rupiah, whatsappLink } from "@/lib/site";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import PointMap from "@/components/site/PointMap";
@@ -21,7 +21,7 @@ function findKost(slug: string) {
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const kost = await findKost(params.slug).catch(() => null);
-  return kost ? { title: `${kost.nama} · WayKost`, description: `Kost ${TIPE_LABEL[kost.tipe].toLowerCase()} di ${kost.alamat}. Mulai ${rupiah(kost.hargaMin)} per ${periodLabel(kost.periodeSewa)}.` } : {};
+  return kost ? { title: `${kost.nama} · WayKost`, description: `Kost ${TIPE_LABEL[kost.tipe].toLowerCase()} di ${kost.alamat}. ${hasPrice(kost.hargaMin) ? `Mulai ${rupiah(kost.hargaMin)} per ${periodLabel(kost.periodeSewa)}.` : "Info harga tanyakan ke pemilik atau operator."}` } : {};
 }
 
 export default async function KostDetail({ params }: { params: { slug: string } }) {
@@ -102,9 +102,15 @@ export default async function KostDetail({ params }: { params: { slug: string } 
 
           <aside className="s-detail-side">
             <div className="s-price-card">
-              <p className="s-muted">Harga sewa mulai</p>
-              <p className="s-price-big">{rupiah(kost.hargaMin)}<small>/{period}</small></p>
-              {kost.hargaMax && kost.hargaMax > kost.hargaMin && <p className="s-muted">Hingga {rupiah(kost.hargaMax)} tergantung tipe kamar</p>}
+              {hasPrice(kost.hargaMin) ? <>
+                <p className="s-muted">Harga sewa mulai</p>
+                <p className="s-price-big">{rupiah(kost.hargaMin)}<small>/{period}</small></p>
+              </> : <>
+                <p className="s-muted">Harga sewa</p>
+                <p className="s-price-big s-price-none">Belum didata</p>
+                <p className="s-muted">Tanyakan harga langsung ke pemilik atau operator dusun.</p>
+              </>}
+              {hasPrice(kost.hargaMin) && kost.hargaMax && kost.hargaMax > kost.hargaMin && <p className="s-muted">Hingga {rupiah(kost.hargaMax)} tergantung tipe kamar</p>}
               <p className={`s-room-status ${rooms && rooms > 0 ? "is-open" : rooms === 0 ? "is-full" : ""}`}>
                 {rooms == null ? "Ketersediaan kamar belum dicatat" : rooms > 0 ? `Masih ada ${rooms} kamar kosong` : "Saat ini kamar penuh"}
               </p>
@@ -129,7 +135,7 @@ export default async function KostDetail({ params }: { params: { slug: string } 
 
       {/* Bar bawah khusus ponsel: harga + tombol hubungi selalu terlihat. */}
       <div className="s-mobile-cta">
-        <p><b>{rupiah(kost.hargaMin)}</b><small>/{period}</small></p>
+        {hasPrice(kost.hargaMin) ? <p><b>{rupiah(kost.hargaMin)}</b><small>/{period}</small></p> : <p><b>Harga belum didata</b></p>}
         {showContact
           ? <a href={whatsappLink(kost.kontak!)} target="_blank" rel="noreferrer" className="s-btn s-btn-wa">Chat pemilik</a>
           : <a href={whatsappLink()} target="_blank" rel="noreferrer" className="s-btn s-btn-blue">Tanya operator</a>}

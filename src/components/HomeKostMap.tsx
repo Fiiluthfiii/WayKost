@@ -57,7 +57,7 @@ export default function HomeKostMap() {
           const title = document.createElement("b");
           title.textContent = kost.nama;
           const price = document.createElement("span");
-          price.textContent = `Rp ${kost.hargaMin.toLocaleString("id-ID")} / ${kost.periodeSewa === "TAHUNAN" ? "tahun" : "bulan"}`;
+          price.textContent = kost.hargaMin > 0 ? `Rp ${kost.hargaMin.toLocaleString("id-ID")} / ${kost.periodeSewa === "TAHUNAN" ? "tahun" : "bulan"}` : "Harga belum didata";
           const link = document.createElement("a");
           link.href = `/kost/${kost.slug}`;
           link.textContent = "Lihat detail →";

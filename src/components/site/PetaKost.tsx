@@ -19,7 +19,7 @@ const STYLES: Record<"peta" | "satelit", StyleSpecification> = {
   satelit: { version: 8, sources: { base: { type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, attribution: "© Esri" } }, layers: [{ id: "base", type: "raster", source: "base" }] },
 };
 
-const rupiah = (value: number) => `Rp ${value.toLocaleString("id-ID")}`;
+const priceText = (value: number, periode?: string) => (value > 0 ? `Rp ${value.toLocaleString("id-ID")}/${periode === "TAHUNAN" ? "tahun" : "bulan"}` : "Harga belum didata");
 const roomsLabel = (rooms: number | null) => (rooms == null ? "Kamar belum dicatat" : rooms > 0 ? `${rooms} kamar kosong` : "Kamar penuh");
 
 export default function PetaKost() {
@@ -68,15 +68,17 @@ export default function PetaKost() {
     if (!map || !rows.length) return;
     const bounds = new maplibregl.LngLatBounds();
     for (const kost of rows) {
+      // Selalu masukkan ke area peta, juga untuk penanda yang sudah ada,
+      // supaya fitBounds tidak menerima area kosong (penyebab crash).
+      bounds.extend([kost.longitude, kost.latitude]);
       if (markers.current.has(kost.id)) continue;
       const el = document.createElement("button");
       el.type = "button";
       el.className = "s-dot";
       el.style.background = COLORS[kost.tipe];
-      el.setAttribute("aria-label", `${kost.nama}, ${rupiah(kost.hargaMin)}`);
+      el.setAttribute("aria-label", `${kost.nama}, ${priceText(kost.hargaMin, kost.periodeSewa)}`);
       el.addEventListener("click", (event) => { event.stopPropagation(); setSelectedId(kost.id); });
       markers.current.set(kost.id, { el, marker: new maplibregl.Marker({ element: el }).setLngLat([kost.longitude, kost.latitude]).addTo(map) });
-      bounds.extend([kost.longitude, kost.latitude]);
     }
     if (rows.length > 1) map.fitBounds(bounds, { padding: 70, maxZoom: 16, duration: 0 });
     else map.jumpTo({ center: [rows[0].longitude, rows[0].latitude], zoom: 15.5 });
@@ -135,7 +137,7 @@ export default function PetaKost() {
                 <i style={{ background: COLORS[kost.tipe] }} aria-hidden="true" />
                 <span>
                   <b>{kost.nama}</b>
-                  <small>{rupiah(kost.hargaMin)}/{kost.periodeSewa === "TAHUNAN" ? "tahun" : "bulan"} · <em className={(kost.kamarTersedia ?? 0) > 0 ? "s-green" : ""}>{roomsLabel(kost.kamarTersedia)}</em></small>
+                  <small>{priceText(kost.hargaMin, kost.periodeSewa)} · <em className={(kost.kamarTersedia ?? 0) > 0 ? "s-green" : ""}>{roomsLabel(kost.kamarTersedia)}</em></small>
                 </span>
               </button>
             </li>
@@ -160,7 +162,7 @@ export default function PetaKost() {
               <span className={`s-tag-inline t-${selected.tipe.toLowerCase()}`}>Kost {LABELS[selected.tipe].toLowerCase()}</span>
               <h2>{selected.nama}</h2>
               <p className="s-muted">{selected.alamat}</p>
-              <p><b>{rupiah(selected.hargaMin)}</b>/{selected.periodeSewa === "TAHUNAN" ? "tahun" : "bulan"} · <span className={(selected.kamarTersedia ?? 0) > 0 ? "s-green" : "s-red"}>{roomsLabel(selected.kamarTersedia)}</span></p>
+              <p><b>{priceText(selected.hargaMin, selected.periodeSewa)}</b> · <span className={(selected.kamarTersedia ?? 0) > 0 ? "s-green" : "s-red"}>{roomsLabel(selected.kamarTersedia)}</span></p>
               <div className="s-peta-card-actions">
                 <Link href={`/kost/${selected.slug}`} className="s-btn s-btn-blue">Lihat detail</Link>
                 <a href={`https://www.google.com/maps/dir/?api=1&destination=${selected.latitude},${selected.longitude}`} target="_blank" rel="noreferrer" className="s-link">Petunjuk arah ↗</a>
