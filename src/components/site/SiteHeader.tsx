@@ -18,7 +18,7 @@ export default function SiteHeader({ active }: { active?: Active }) {
       <div className="s-strip">
         <div className="s-rail s-strip-inner">
           <span>Layanan informasi kost Pemerintah {SITE.village}, {SITE.hamlet}</span>
-          <a href={whatsappLink()} target="_blank" rel="noreferrer">Butuh bantuan? WhatsApp operator {SITE.whatsappDisplay}</a>
+          <a href={whatsappLink()} target="_blank" rel="noreferrer"><span className="s-strip-long">Butuh bantuan? </span>WhatsApp operator {SITE.whatsappDisplay}</a>
         </div>
       </div>
       <header className="s-header">

@@ -641,7 +641,7 @@ export default async function AdminDashboardPage({
                         <h3>{humanizeAction(log.action)}</h3>
                         <p>
                           <strong>{activityDetail(log)}</strong> ·{" "}
-                          {log.actor?.name ?? "Sistem"}
+                          {log.actor?.name ?? (log.action === "MESSAGE_RECEIVED" ? "Warga" : "Sistem")}
                         </p>
                         <time dateTime={log.createdAt.toISOString()}>
                           {relativeTime(log.createdAt)}

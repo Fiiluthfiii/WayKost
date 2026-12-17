@@ -1,7 +1,12 @@
 /* Final responsive pass. This file is loaded after the legacy page styles so
    every route shares the same gutters, overflow rules, and breakpoint behavior. */
 *, *::before, *::after { box-sizing: border-box; }
-html, body { max-width: 100%; overflow-x: hidden; }
+/* overflow-x: clip memotong konten yang kelebaran tanpa menjadikan <body> wadah scroll.
+   (overflow-x: hidden pada html+body membuat body yang di-scroll, bukan halaman: di HP
+   address bar tidak menyusut dan "ketuk status bar untuk ke atas" tidak jalan.) */
+html { max-width: 100%; overflow-x: hidden; }
+body { max-width: 100%; height: auto; min-height: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 img, svg, video { max-width: 100%; }
 button, input, select, textarea { max-width: 100%; }
 

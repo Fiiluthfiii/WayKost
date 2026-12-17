@@ -7,6 +7,7 @@ import UserManagement from "@/components/UserManagement";
 import { getCurrentUser } from "@/lib/session";
 import "../dashboard/dashboard.css";
 import "../dashboard/mobile.css";
+import "../kost/management.css";
 import "./settings.css";
 
 export const dynamic = "force-dynamic";

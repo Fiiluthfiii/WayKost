@@ -11,7 +11,9 @@ import { ADMIN_NAV } from "@/lib/admin-nav";
 
 export default function AdminMobileSidebar({ active, unread = 0 }: { active?: string; unread?: number }) {
   const pathname = usePathname();
-  const current = active ?? pathname;
+  // Halaman edit/impor kost (/admin/kost/...) menandai menu "Manajemen Kost".
+  const path = active ?? pathname ?? "";
+  const current = ADMIN_NAV.some((item) => item.href === path) ? path : path.startsWith("/admin/kost/") ? "/admin/kost" : path;
   const [open, setOpen] = useState(false);
 
   return (
