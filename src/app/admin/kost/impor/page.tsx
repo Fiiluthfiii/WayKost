@@ -1,8 +1,9 @@
 import Link from "next/link";
+import AdminSidebar from "@/components/admin/AdminSidebar";
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/session";
+import { countUnreadMessages } from "@/lib/messages";
 import DashboardIcon from "../../dashboard/DashboardIcon";
-import LogoutButton from "../../dashboard/LogoutButton";
 import ImportClient from "./ImportClient";
 import "../../dashboard/dashboard.css";
 import "../../dashboard/mobile.css";
@@ -14,16 +15,10 @@ export const metadata: Metadata = { title: "Impor Data Kost · WayKost" };
 
 export default async function ImportKostPage() {
   const user = await requireUser();
-  const nav = [["/admin/dashboard", "homeWork", "Overview", false], ["/admin/kost", "apartment", "Manajemen Kost", true], ["/admin/kost/baru", "addCircle", "Tambah Kost Baru", false], ["/peta", "map", "Peta Spasial GIS", false], ["/admin/settings", "settings", "Pengaturan & Bantuan", false]] as const;
+  const unreadMessages = await countUnreadMessages();
   return (
     <div className="wkd wkd-management">
-      <aside className="wkd-sidebar">
-        <div>
-          <div className="wkd-brand"><div className="wkd-brand-mark"><DashboardIcon name="homeWork" size={20} /></div><div className="wkd-brand-text"><p className="wkd-brand-name">Kost Way Huwi</p><p className="wkd-brand-sub">Admin Dusun 7</p></div></div>
-          <div className="wkd-nav-wrap"><p className="wkd-nav-label">Navigasi Utama</p><nav className="wkd-nav">{nav.map(([href, icon, label, active]) => <Link key={href} href={href} className={`wkd-nav-link${active ? " is-active" : ""}`}><DashboardIcon name={icon} size={18} /><span>{label}</span></Link>)}</nav></div>
-        </div>
-        <div className="wkd-side-foot"><div className="wkd-live"><span className="wkd-live-dot" /><div><p className="wkd-live-name">SIG Dusun 7 Live</p><p className="wkd-live-sub">Desa Way Huwi, Lamsel</p></div></div><LogoutButton /></div>
-      </aside>
+      <AdminSidebar active="/admin/kost" unread={unreadMessages} />
       <div className="wkd-main">
         <header className="wkd-topbar">
           <div className="wkd-crumb"><DashboardIcon name="apartment" size={16} /><Link href="/admin/kost" className="wkd-crumb-text">Manajemen Kost</Link><span className="wkd-crumb-sep">/</span><strong>Impor data</strong></div>

@@ -2,12 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { validType } from "@/lib/kost";
 import { getCurrentUser } from "@/lib/session";
+import { diffFields, recordActivity } from "@/lib/activity";
 
 const REQUIRED_TEXT = ["nama", "alamat"] as const;
 const OPTIONAL_TEXT = ["deskripsi", "namaPemilik", "kontak", "catatanInternal"] as const;
 const REQUIRED_NUMBERS = ["latitude", "longitude", "hargaMin"] as const;
 const OPTIONAL_NUMBERS = ["hargaMax", "jumlahKamar", "kamarTersedia"] as const;
 const INT_FIELDS = new Set(["hargaMin", "hargaMax", "jumlahKamar", "kamarTersedia"]);
+const LOGGED_FIELDS = ["nama", "tipe", "status", "hargaMin", "hargaMax", "periodeSewa", "jumlahKamar", "kamarTersedia", "alamat", "latitude", "longitude", "fasilitas", "deskripsi", "namaPemilik", "kontak", "tampilkanKontak", "catatanInternal"];
 
 export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
   const user = await getCurrentUser();
@@ -38,16 +40,27 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   if (body.status === "DRAFT" || body.status === "TERBIT") data.status = body.status;
   if (body.tampilkanKontak !== undefined) data.tampilkanKontak = Boolean(body.tampilkanKontak);
 
-  const existing = await prisma.kost.findFirst({ where: { id: params.id, deletedAt: null }, select: { id: true } });
+  const existing = await prisma.kost.findFirst({ where: { id: params.id, deletedAt: null } });
   if (!existing) return NextResponse.json({ error: "Kost tidak ditemukan." }, { status: 404 });
   const kost = await prisma.kost.update({ where: { id: params.id }, data });
+
+  // Catat hanya kolom yang benar-benar berubah, supaya admin lain bisa melihat apa yang diganti.
+  const changes = diffFields(existing, data, LOGGED_FIELDS);
+  if (changes.length) {
+    const statusChange = changes.find((change) => change.field === "status");
+    const action = statusChange ? (statusChange.to === "TERBIT" ? "KOST_PUBLISHED" : "KOST_UNPUBLISHED") : "KOST_UPDATED";
+    await recordActivity({ action, entity: "Kost", entityId: kost.id, actorId: user.id, details: { nama: kost.nama, changes } });
+  }
   return NextResponse.json(kost);
 }
 
 export async function DELETE(_: NextRequest, { params }: { params: { id: string } }) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sesi admin tidak valid." }, { status: 401 });
+  const existing = await prisma.kost.findFirst({ where: { id: params.id, deletedAt: null }, select: { id: true, nama: true, status: true } });
+  if (!existing) return NextResponse.json({ error: "Kost tidak ditemukan." }, { status: 404 });
   const result = await prisma.kost.updateMany({ where: { id: params.id, deletedAt: null }, data: { deletedAt: new Date(), status: "DRAFT" } });
   if (!result.count) return NextResponse.json({ error: "Kost tidak ditemukan." }, { status: 404 });
+  await recordActivity({ action: "KOST_DELETED", entity: "Kost", entityId: existing.id, actorId: user.id, details: { nama: existing.nama, status: existing.status } });
   return NextResponse.json({ ok: true });
 }

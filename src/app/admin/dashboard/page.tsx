@@ -1,12 +1,14 @@
 import Link from "next/link";
+import AdminSidebar from "@/components/admin/AdminSidebar";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import AdminMobileSidebar from "@/components/AdminMobileSidebar";
 import KostInteractiveMap from "@/components/KostInteractiveMap";
 import DashboardIcon, { type IconName } from "./DashboardIcon";
-import LogoutButton from "./LogoutButton";
 import { hasPrice, tariffStats } from "@/lib/site";
+import { countUnreadMessages } from "@/lib/messages";
+import { actionLabel, activitySubject, readDetails } from "@/lib/activity-format";
 import "./dashboard.css";
 import "./mobile.css";
 
@@ -19,14 +21,6 @@ type DashboardSearchParams = {
   q?: string;
 };
 
-const NAV_ITEMS: { href: string; label: string; icon: IconName; active?: boolean }[] = [
-  { href: "/admin/dashboard", label: "Overview", icon: "dashboard", active: true },
-  { href: "/admin/kost", label: "Manajemen Kost", icon: "apartment" },
-  { href: "/admin/kost/baru", label: "Tambah Kost Baru", icon: "addCircle" },
-  { href: "/peta", label: "Peta Spasial GIS", icon: "map" },
-  { href: "/admin/settings", label: "Pengaturan & Bantuan", icon: "settings" },
-];
-
 const STATUS_LABEL: Record<string, string> = {
   TERBIT: "Aktif Terverifikasi",
   DRAFT: "Menunggu Survey RT",
@@ -36,20 +30,6 @@ const TIPE_LABEL: Record<string, string> = {
   PUTRA: "Putra",
   PUTRI: "Putri",
   CAMPUR: "Campur",
-};
-
-const ACTION_LABEL: Record<string, string> = {
-  MESSAGE_RECEIVED: "Pesan Warga Masuk",
-  MESSAGE_STATUS_CHANGED: "Status Pesan Diperbarui",
-  MESSAGE_DELETED: "Pesan Dihapus",
-  DATASET_CREATED: "Layer GeoJSON Ditambahkan",
-  DATASET_UPDATED: "Layer GeoJSON Diperbarui",
-  DATASET_DELETED: "Layer GeoJSON Dihapus",
-  DATASET_PHOTOS_UPDATED: "Foto Layer Diperbarui",
-  WINDROSE_UPSERTED: "Data Windrose Diperbarui",
-  USER_CREATED: "Akun Admin Dibuat",
-  USER_UPDATED: "Akun Admin Diperbarui",
-  USER_DELETED: "Akun Admin Dihapus",
 };
 
 function formatRupiah(value: number) {
@@ -81,29 +61,11 @@ function relativeTime(date: Date) {
 }
 
 function humanizeAction(action: string) {
-  const known = ACTION_LABEL[action];
-  if (known) return known;
-  return action
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return actionLabel(action).label;
 }
 
-function activityDetail(log: { entity: string; entityId: string | null; details: unknown }) {
-  const details =
-    log.details && typeof log.details === "object"
-      ? (log.details as Record<string, unknown>)
-      : null;
-
-  if (details) {
-    for (const key of ["name", "subject", "email", "month"]) {
-      const value = details[key];
-      if (typeof value === "string" && value.trim()) return value;
-    }
-  }
-
-  return log.entityId ? `${log.entity} #${log.entityId.slice(-6)}` : log.entity;
+function activityDetail(log: { action: string; entity: string; entityId: string | null; details: unknown }) {
+  return activitySubject(log.action, readDetails(log.details)) || (log.entityId ? `${log.entity} #${log.entityId.slice(-6)}` : log.entity);
 }
 
 export default async function AdminDashboardPage({
@@ -112,6 +74,7 @@ export default async function AdminDashboardPage({
   searchParams?: DashboardSearchParams;
 }) {
   const user = await requireUser();
+  const unreadMessages = await countUnreadMessages();
   const initial = user.name.trim().charAt(0).toUpperCase() || "A";
 
   const rawStatus = (searchParams?.status ?? "").toUpperCase();
@@ -137,7 +100,8 @@ export default async function AdminDashboardPage({
   };
 
   const activityWhere: Prisma.ActivityLogWhereInput = {
-    action: { not: "DASHBOARD_VIEWED" },
+    // Login admin tetap tercatat, tetapi tidak ditampilkan di ringkasan supaya tidak menenggelamkan perubahan data.
+    action: { notIn: ["DASHBOARD_VIEWED", "USER_LOGIN"] },
   };
 
   const [
@@ -228,7 +192,7 @@ export default async function AdminDashboardPage({
 
   const roleLabel = "Administrator WayKost";
   const roleBadge = "Admin WayKost";
-  const activityHref = "/admin/settings";
+  const activityHref = "/admin/aktivitas";
 
   function tabHref(status: "TERBIT" | "DRAFT" | null) {
     const params = new URLSearchParams();
@@ -240,48 +204,8 @@ export default async function AdminDashboardPage({
 
   return (
     <div className="wkd">
-      <AdminMobileSidebar />
-      <aside className="wkd-sidebar">
-        <div>
-          <div className="wkd-brand">
-            <div className="wkd-brand-mark">
-              <DashboardIcon name="homeWork" size={20} />
-            </div>
-            <div className="wkd-brand-text">
-              <p className="wkd-brand-name">Kost Way Huwi</p>
-              <p className="wkd-brand-sub">Admin Dusun 7</p>
-            </div>
-          </div>
-
-          <div className="wkd-nav-wrap">
-            <p className="wkd-nav-label">Navigasi Utama</p>
-            <nav aria-label="Navigasi Utama" className="wkd-nav">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`wkd-nav-link${item.active ? " is-active" : ""}`}
-                  aria-current={item.active ? "page" : undefined}
-                >
-                  <DashboardIcon name={item.icon} size={18} />
-                  <span>{item.label}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-
-        <div className="wkd-side-foot">
-          <div className="wkd-live">
-            <span className="wkd-live-dot" role="status" aria-label="SIG Dusun 7 Live" />
-            <div>
-              <p className="wkd-live-name">SIG Dusun 7 Live</p>
-              <p className="wkd-live-sub">Desa Way Huwi, Lamsel</p>
-            </div>
-          </div>
-          <LogoutButton />
-        </div>
-      </aside>
+      <AdminMobileSidebar unread={unreadMessages} />
+      <AdminSidebar active="/admin/dashboard" unread={unreadMessages} />
 
       <div className="wkd-main">
         <header className="wkd-topbar">
@@ -336,10 +260,21 @@ export default async function AdminDashboardPage({
                 ini.
               </p>
             </div>
-            <Link href="/admin/kost/baru" className="wkd-btn-primary">
-              <DashboardIcon name="addCircle" size={18} />
-              <span>Tambah Kost Baru</span>
-            </Link>
+            <div className="wkd-welcome-actions">
+              <Link href="/admin/pesan?status=UNREAD" className="wkd-btn-outline">
+                <DashboardIcon name="mail" size={18} />
+                <span>Pesan Masuk</span>
+                {unreadMessages > 0 && <b className="wkd-nav-badge">{unreadMessages > 99 ? "99+" : unreadMessages}</b>}
+              </Link>
+              <Link href="/admin/settings#tambah-admin" className="wkd-btn-outline">
+                <DashboardIcon name="user" size={18} />
+                <span>Tambah Admin</span>
+              </Link>
+              <Link href="/admin/kost/baru" className="wkd-btn-primary">
+                <DashboardIcon name="addCircle" size={18} />
+                <span>Tambah Kost Baru</span>
+              </Link>
+            </div>
           </section>
 
           <section className="wkd-metrics" aria-label="Metrik Ringkasan Statistik">

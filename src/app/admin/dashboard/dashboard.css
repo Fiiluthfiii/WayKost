@@ -1302,3 +1302,55 @@
     align-self: auto;
   }
 }
+
+/* ---------------------------------------------------------------- Aksi cepat & badge pesan */
+.wkd-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wkd-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--wkd-border);
+  border-radius: 8px;
+  background: var(--wkd-surface);
+  color: var(--wkd-ink-strong);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wkd-btn-outline:hover {
+  border-color: var(--wkd-teal);
+  color: var(--wkd-navy);
+}
+
+.wkd-btn-outline:focus-visible {
+  outline: 2px solid var(--wkd-teal);
+  outline-offset: 2px;
+}
+
+.wkd-nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #c2410c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wkd-btn-outline .wkd-nav-badge {
+  margin-left: 2px;
+}

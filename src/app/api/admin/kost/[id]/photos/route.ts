@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { deleteR2Object, putR2Object } from "@/lib/r2";
 import { getCurrentUser } from "@/lib/session";
+import { recordActivity } from "@/lib/activity";
 
 export const runtime = "nodejs";
 const MAX_PHOTOS = 5;
@@ -11,7 +12,7 @@ const TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sesi admin tidak valid." }, { status: 401 });
-  const kost = await prisma.kost.findUnique({ where: { id: params.id, deletedAt: null }, select: { id: true, slug: true } });
+  const kost = await prisma.kost.findUnique({ where: { id: params.id, deletedAt: null }, select: { id: true, slug: true, nama: true } });
   if (!kost) return NextResponse.json({ error: "Kost tidak ditemukan." }, { status: 404 });
   const form = await request.formData().catch(() => null);
   const files = form?.getAll("photos").filter((item): item is File => item instanceof File && item.size > 0) ?? [];
@@ -32,6 +33,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
       await prisma.kostPhoto.update({ where: { id: photo.id }, data: { objectKey: key, url: `/api/kost/${kost.slug}/photos/${photo.id}` } });
       uploaded.push({ id: photo.id, key });
     }
+    await recordActivity({ action: "KOST_PHOTOS_ADDED", entity: "Kost", entityId: kost.id, actorId: user.id, details: { nama: kost.nama, added: uploaded.length } });
     return NextResponse.json({ ok: true, added: uploaded.length });
   } catch (error) {
     await Promise.all(uploaded.map((item) => deleteR2Object(item.key).catch(() => undefined)));
