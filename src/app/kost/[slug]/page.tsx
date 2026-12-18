@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { SITE, TIPE_LABEL, distanceToItera, hasPrice, periodLabel, rupiah, whatsappLink } from "@/lib/site";
+import { SITE, TIPE_LABEL, distanceToItera, hasPrice, periodLabel, rupiah, whatsappLink, formatPhone } from "@/lib/site";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import PointMap from "@/components/site/PointMap";
@@ -117,7 +117,7 @@ export default async function KostDetail({ params }: { params: { slug: string } 
 
               {showContact ? (
                 <div className="s-contact">
-                  <p><b>{kost.namaPemilik || "Pemilik kost"}</b><br /><span className="s-muted">{kost.kontak}</span></p>
+                  <p><b>{kost.namaPemilik || "Pemilik kost"}</b><br /><span className="s-muted">{formatPhone(kost.kontak!)}</span></p>
                   <a href={whatsappLink(kost.kontak!)} target="_blank" rel="noreferrer" className="s-btn s-btn-wa">Chat pemilik di WhatsApp</a>
                 </div>
               ) : (

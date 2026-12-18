@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { COOKIE, SESSION_SECONDS, createToken } from "@/lib/jwt";
+import { recordActivity } from "@/lib/activity";
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
@@ -39,6 +40,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Email atau kata sandi salah." }, { status: 401 });
   }
 
+  await recordActivity({ action: "USER_LOGIN", entity: "User", entityId: user.id, actorId: user.id, details: { email: user.email } });
   const res = NextResponse.json({ ok: true, role: user.role });
   res.cookies.set(COOKIE, await createToken(user.id, user.email, user.role), {
     httpOnly: true,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { slugify, validType } from "@/lib/kost";
 import { getCurrentUser } from "@/lib/session";
+import { recordActivity } from "@/lib/activity";
 
 function optionalInt(value: unknown) {
   if (value === undefined || value === null || value === "") return null;
@@ -51,5 +52,6 @@ export async function POST(request: NextRequest) {
       createdById: user.id,
     },
   });
+  await recordActivity({ action: "KOST_CREATED", entity: "Kost", entityId: kost.id, actorId: user.id, details: { nama: kost.nama, status: kost.status } });
   return NextResponse.json(kost, { status: 201 });
 }

@@ -1,8 +1,10 @@
 .wkd-mobile-sidebar { display: none; }
 
 @media (max-width: 1023px) {
-  .wkd-mobile-sidebar { display: block; }
-  .wkd-sidebar { display: none; }
+  /* Selektor lebih spesifik: layout.tsx memuat file ini SEBELUM dashboard.css milik halaman,
+     sehingga ".wkd-sidebar" biasa kalah urutan dan menu desktop ikut tampil di ponsel. */
+  body .wkd-mobile-sidebar { display: block; }
+  .wkd .wkd-sidebar { display: none; }
   .wkd .wkd-main { width: 100%; min-width: 0; padding-top: 60px; }
   .wkd .wkd-topbar { min-height: 58px; padding: 0 1rem; }
   .wkd .wkd-content { padding: 1rem; }
@@ -87,4 +89,27 @@
   .wkd .wkd-topbar { padding: 0 .75rem; }
   .wkd .wkd-search, .wkd .wkd-topbar-divider { display: none; }
   .wkd .wkd-content { padding: .85rem .7rem; }
+}
+
+/* Ponsel & tablet: tabel "Data Registrasi Kost Terbaru" di Overview jadi kartu ringkas. */
+@media (max-width: 1023px) {
+  .wkd-table, .wkd-table tbody, .wkd-table tr, .wkd-table td { display: block; }
+  .wkd-table { min-width: 0 !important; }
+  .wkd-table thead { display: none; }
+  .wkd-table-wrap { overflow: visible; }
+  .wkd-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name act" "type status" "price rooms"; gap: 8px 12px; padding: 14px 16px; border-top: 1px solid var(--wkd-soft); }
+  .wkd-table td { padding: 0 !important; border: 0 !important; white-space: normal; }
+  .wkd-table td:nth-child(1) { grid-area: name; min-width: 0; }
+  .wkd-table td:nth-child(2) { grid-area: type; }
+  .wkd-table td:nth-child(3) { display: none; }
+  .wkd-table td:nth-child(4) { grid-area: rooms; text-align: right; }
+  .wkd-table td:nth-child(5) { grid-area: price; }
+  .wkd-table td:nth-child(6) { grid-area: status; justify-self: end; }
+  .wkd-table td:nth-child(7) { grid-area: act; align-self: start; }
+  .wkd-table td[colspan] { grid-column: 1 / -1; }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .wkd-table tbody { display: grid; grid-template-columns: 1fr 1fr; }
+  .wkd-table tbody tr:nth-child(even) { border-left: 1px solid var(--wkd-soft); }
 }

@@ -5,18 +5,15 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import DashboardIcon from "@/app/admin/dashboard/DashboardIcon";
 import LogoutButton from "@/app/admin/dashboard/LogoutButton";
+import { ADMIN_NAV } from "@/lib/admin-nav";
 
-const ITEMS = [
-  ["/admin/dashboard", "dashboard", "Overview"],
-  ["/admin/kost", "apartment", "Manajemen Kost"],
-  ["/admin/kost/baru", "addCircle", "Tambah Kost Baru"],
-  ["/peta", "map", "Peta Spasial GIS"],
-  ["/admin/settings", "settings", "Pengaturan & Bantuan"],
-] as const;
 
-export default function AdminMobileSidebar({ active }: { active?: string }) {
+
+export default function AdminMobileSidebar({ active, unread = 0 }: { active?: string; unread?: number }) {
   const pathname = usePathname();
-  const current = active ?? pathname;
+  // Halaman edit/impor kost (/admin/kost/...) menandai menu "Manajemen Kost".
+  const path = active ?? pathname ?? "";
+  const current = ADMIN_NAV.some((item) => item.href === path) ? path : path.startsWith("/admin/kost/") ? "/admin/kost" : path;
   const [open, setOpen] = useState(false);
 
   return (
@@ -41,10 +38,11 @@ export default function AdminMobileSidebar({ active }: { active?: string }) {
       <div className="wkd-mobile-menu">
         <p>Navigasi Utama</p>
         <nav>
-          {ITEMS.map(([href, icon, label]) => (
-            <Link key={href} href={href} className={current === href ? "active" : ""} onClick={() => setOpen(false)}>
+          {ADMIN_NAV.map(({ href, icon, label }) => (
+            <Link key={href} href={href} className={current === href ? "active" : ""} aria-current={current === href ? "page" : undefined} onClick={() => setOpen(false)}>
               <DashboardIcon name={icon} size={17} />
               <span>{label}</span>
+              {href === "/admin/pesan" && unread > 0 && <b className="wkd-nav-badge">{unread > 99 ? "99+" : unread}</b>}
             </Link>
           ))}
         </nav>

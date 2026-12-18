@@ -38,16 +38,16 @@ export default function ContactSection() {
 
       <label className="s-input-label">
         <span>Nama lengkap *</span>
-        <input name="name" required autoComplete="name" />
+        <input name="name" required maxLength={100} autoComplete="name" />
       </label>
       <div className="s-form-row">
         <label className="s-input-label">
           <span>Nomor WhatsApp</span>
-          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="08xx xxxx xxxx" />
+          <input name="phone" type="tel" inputMode="tel" maxLength={30} autoComplete="tel" placeholder="08xx xxxx xxxx" />
         </label>
         <label className="s-input-label">
           <span>Email</span>
-          <input name="email" type="email" autoComplete="email" placeholder="nama@email.com" />
+          <input name="email" type="email" maxLength={120} autoComplete="email" placeholder="nama@email.com" />
         </label>
       </div>
       <p className="s-hint">Isi salah satu: WhatsApp atau email, untuk balasan dari operator.</p>

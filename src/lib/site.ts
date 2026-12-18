@@ -33,6 +33,15 @@ export function whatsappLink(phone: string = SITE.whatsappNumber) {
   return `https://wa.me/${digits}`;
 }
 
+/** Nomor HP untuk ditampilkan: selalu diawali 0 dan dikelompokkan 4 digit (0813-6963-0968). */
+export function formatPhone(phone: string) {
+  let digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("62")) digits = `0${digits.slice(2)}`;
+  else if (digits.startsWith("8")) digits = `0${digits}`;
+  if (digits.length < 8) return phone;
+  return digits.replace(/(\d{4})(\d{4})(\d+)/, "$1-$2-$3");
+}
+
 export function rupiah(value: number) {
   return `Rp ${value.toLocaleString("id-ID")}`;
 }
